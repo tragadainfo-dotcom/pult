@@ -1,0 +1,1240 @@
+{
+  "project": "По-домашнему",
+  "schemaVersion": 4,
+  "savedAt": "2026-12-18T11:04:02.775Z",
+  "activeCampaignId": "camp_demo_1",
+  "ui": {
+    "topbarMinimized": false,
+    "sidebarCollapsed": false
+  },
+  "catalogProducts": [
+    {
+      "id": "p1",
+      "num": "01",
+      "name": "Рулет из грудинки",
+      "raw": "Пашнина (свинина)",
+      "curingDays": 7,
+      "batchStep": 0.5,
+      "pricePerKg": 1837,
+      "tech": "Время: 5 • Себест. 837 ₽/кг, выход 75.0%",
+      "calcProductId": "prod_1797442597942",
+      "fromPriceList": true
+    },
+    {
+      "id": "p2",
+      "num": "02",
+      "name": "Праздничный карбонад",
+      "raw": "Карбонад (свинина)",
+      "curingDays": 7,
+      "batchStep": 0.5,
+      "pricePerKg": 1779,
+      "tech": "Себест. 779 ₽/кг, выход 80.0%",
+      "calcProductId": "prod_1797443905427",
+      "fromPriceList": true
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "camp_demo_1",
+      "name": "Тестовая партия",
+      "cookStart": "2026-12-20",
+      "cookEnd": "2026-12-28",
+      "defaultDelivery": "2026-12-29",
+      "bufferPercent": 15,
+      "purchasedItems": {},
+      "shoppingRows": [
+        {
+          "id": "453ab515-dbe9-4603-82e6-97336e90c345",
+          "key": "карбонад (свинина)",
+          "pos": "Карбонад (свинина)",
+          "qty": 2.3,
+          "unit": "кг",
+          "price": 450,
+          "priceUnit": "кг",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 2.3,
+          "productsLabel": "Праздничный карбонад (2,3 кг)",
+          "ord": 1
+        },
+        {
+          "id": "67930ad6-12b8-41ea-8ec6-d59af359126b",
+          "key": "пашнина (свинина)",
+          "pos": "Пашнина (свинина)",
+          "qty": 1.72,
+          "unit": "кг",
+          "price": 500,
+          "priceUnit": "кг",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 1.72,
+          "productsLabel": "Рулет из грудинки (1,72 кг)",
+          "ord": 2
+        },
+        {
+          "id": "9d8b3179-aef1-4814-baff-e796b213d525",
+          "key": "аскорбанат натрия||г",
+          "pos": "Аскорбанат натрия",
+          "qty": 2.1,
+          "unit": "г",
+          "price": 2900,
+          "priceUnit": "кг",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 2.1,
+          "productsLabel": "Рулет из грудинки (0,9 г), Праздничный карбонад (1,2 г)",
+          "ord": 3
+        },
+        {
+          "id": "7b53e1bb-bc66-4000-91da-d6248b48501f",
+          "key": "декстроза||г",
+          "pos": "Декстроза",
+          "qty": 16.7,
+          "unit": "г",
+          "price": 1890,
+          "priceUnit": "кг",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 16.7,
+          "productsLabel": "Рулет из грудинки (5,2 г), Праздничный карбонад (11,5 г)",
+          "ord": 4
+        },
+        {
+          "id": "91059704-ffbb-445c-9a70-1edd4ca33082",
+          "key": "соль нитритная||г",
+          "pos": "Соль нитритная",
+          "qty": 80.4,
+          "unit": "г",
+          "price": 202,
+          "priceUnit": "кг",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 80.4,
+          "productsLabel": "Рулет из грудинки (34,4 г), Праздничный карбонад (46 г)",
+          "ord": 5
+        },
+        {
+          "id": "19dca022-2e4b-422a-bb61-e8194548922c",
+          "key": "мексика обсыпка||г",
+          "pos": "Мексика обсыпка",
+          "qty": 34.5,
+          "unit": "г",
+          "price": 2000,
+          "priceUnit": "кг",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 34.5,
+          "productsLabel": "Праздничный карбонад (34,5 г)",
+          "ord": 6
+        },
+        {
+          "id": "a169e68a-34e6-4d00-9292-9832a0d98fbe",
+          "key": "пленка целюлозная 48 см титр 33||м",
+          "pos": "Пленка целюлозная 48 см титр 33",
+          "qty": 2.3,
+          "unit": "м",
+          "price": 38.4,
+          "priceUnit": "м",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 2.3,
+          "productsLabel": "Праздничный карбонад (2,3 м)",
+          "ord": 7
+        },
+        {
+          "id": "c7c35635-9e0d-436d-88c3-8e92ad81384b",
+          "key": "рукав для запекания 35 см||м",
+          "pos": "Рукав для запекания 35 см",
+          "qty": 0.86,
+          "unit": "м",
+          "price": 35.2,
+          "priceUnit": "м",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 0.86,
+          "productsLabel": "Рулет из грудинки (0,86 м)",
+          "ord": 8
+        },
+        {
+          "id": "9959be67-77ad-40ee-903c-ac7dd6bd4ad5",
+          "key": "сетка формовочная 125 мм||м",
+          "pos": "Сетка формовочная 125 мм",
+          "qty": 1.15,
+          "unit": "м",
+          "price": 13.5,
+          "priceUnit": "м",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 1.15,
+          "productsLabel": "Праздничный карбонад (1,15 м)",
+          "ord": 9
+        },
+        {
+          "id": "a9e4518a-bd85-47b1-b682-cef94d8cc5ab",
+          "key": "упаковка вакуумная 20 см||м",
+          "pos": "Упаковка вакуумная 20 см",
+          "qty": 2.87,
+          "unit": "м",
+          "price": 31,
+          "priceUnit": "м",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 2.87,
+          "productsLabel": "Рулет из грудинки (1,72 м), Праздничный карбонад (1,15 м)",
+          "ord": 10
+        },
+        {
+          "id": "5bd7f0f5-3eb3-4d85-a29f-8ca459105059",
+          "key": "упаковка вакуумная 28 см||м",
+          "pos": "Упаковка вакуумная 28 см",
+          "qty": 2.01,
+          "unit": "м",
+          "price": 39,
+          "priceUnit": "м",
+          "done": false,
+          "extra": false,
+          "autoQty": true,
+          "autoPrice": true,
+          "planKg": 2.01,
+          "productsLabel": "Рулет из грудинки (0,86 м), Праздничный карбонад (1,15 м)",
+          "ord": 11
+        }
+      ],
+      "checklist": [],
+      "products": [
+        {
+          "id": "p1",
+          "num": "01",
+          "name": "Рулет из грудинки",
+          "raw": "Пашнина (свинина)",
+          "curingDays": 7,
+          "batchStep": 0.5,
+          "pricePerKg": 1837,
+          "tech": "Время: 5 • Себест. 837 ₽/кг, выход 75.0%",
+          "calcProductId": "prod_1797442597942",
+          "fromPriceList": true
+        },
+        {
+          "id": "p2",
+          "num": "02",
+          "name": "Праздничный карбонад",
+          "raw": "Карбонад (свинина)",
+          "curingDays": 7,
+          "batchStep": 0.5,
+          "pricePerKg": 1779,
+          "tech": "Себест. 779 ₽/кг, выход 80.0%",
+          "calcProductId": "prod_1797443905427",
+          "fromPriceList": true
+        }
+      ],
+      "orders": [
+        {
+          "id": "demo_o1",
+          "customer": "Клиент 1 (пример)",
+          "deliveryDate": "2026-12-29",
+          "status": "Выдано",
+          "paid": true,
+          "atCost": false,
+          "note": "Обычный заказ по цене прайса",
+          "items": [
+            {
+              "productId": "p1",
+              "planKg": 1,
+              "factKg": 1.02
+            },
+            {
+              "productId": "p2",
+              "planKg": 0.5,
+              "factKg": 0.48
+            }
+          ]
+        },
+        {
+          "id": "demo_o2",
+          "customer": "Клиент 2 (пример)",
+          "deliveryDate": "2026-12-29",
+          "status": "Новый",
+          "paid": false,
+          "atCost": false,
+          "note": "Демо-заказ в работе",
+          "items": [
+            {
+              "productId": "p1",
+              "planKg": 0.5,
+              "factKg": null
+            },
+            {
+              "productId": "p2",
+              "planKg": 1,
+              "factKg": null
+            }
+          ]
+        },
+        {
+          "id": "demo_o3",
+          "customer": "Клиент 3 (себестоимость)",
+          "deliveryDate": "2026-12-29",
+          "status": "Новый",
+          "paid": false,
+          "atCost": true,
+          "note": "Пример выдачи по себестоимости",
+          "items": [
+            {
+              "productId": "p2",
+              "planKg": 0.5,
+              "factKg": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "calc": {
+    "catalog": [
+      {
+        "name": "Желатин 200 блум",
+        "category": "Специи",
+        "price": 1605,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Чесночный перец",
+        "category": "Специи",
+        "price": 2510,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Мексика обсыпка",
+        "category": "Специи",
+        "price": 2000,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Грудинка (свинина)",
+        "category": "Сырьё",
+        "price": 340,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Карбонад (свинина)",
+        "category": "Сырьё",
+        "price": 450,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Лапатка (свинина)",
+        "category": "Сырьё",
+        "price": 300,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Окорок (свинина)",
+        "category": "Сырьё",
+        "price": 300,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Шея (свинина)",
+        "category": "Сырьё",
+        "price": 610,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Пашнина (свинина)",
+        "category": "Сырьё",
+        "price": 500,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Филе грудки индейки",
+        "category": "Сырьё",
+        "price": 680,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Филе бедра индейки",
+        "category": "Сырьё",
+        "price": 656,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Телятина мякоть",
+        "category": "Сырьё",
+        "price": 900,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Говядина жилованая",
+        "category": "Сырьё",
+        "price": 1200,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Шпик (обрезь)",
+        "category": "Сырьё",
+        "price": 360,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Куриная кожа",
+        "category": "Сырьё",
+        "price": 160,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Филе бедра куриное",
+        "category": "Сырьё",
+        "price": 621.4286,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Филе грудки куриной",
+        "category": "Сырьё",
+        "price": 583.3333,
+        "unit": "кг",
+        "comment": "пример"
+      },
+      {
+        "name": "Ледяная вода",
+        "category": "Сырьё",
+        "price": 0,
+        "unit": "кг",
+        "comment": "В стоимости не учитывается"
+      },
+      {
+        "name": "Перец белый молотый",
+        "category": "Специи",
+        "price": 3220,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Перец черный молотый",
+        "category": "Специи",
+        "price": 3220,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Перец душистый молотый",
+        "category": "Специи",
+        "price": 3460,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Кардамон",
+        "category": "Специи",
+        "price": 4000,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Кориандр (молотый)",
+        "category": "Специи",
+        "price": 1193,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Кориандр (семена)",
+        "category": "Специи",
+        "price": 2677,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Чеснок молотый",
+        "category": "Специи",
+        "price": 1841.6667,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Розмарин сушёный Kotányi",
+        "category": "Специи",
+        "price": 4000,
+        "unit": "кг",
+        "comment": "60 ₽ за 15 г"
+      },
+      {
+        "name": "Тимьян сушёный Kotányi",
+        "category": "Специи",
+        "price": 5714.2857,
+        "unit": "кг",
+        "comment": "80 ₽ за 14 г"
+      },
+      {
+        "name": "Смесь перцев (4 перца)",
+        "category": "Специи",
+        "price": 2233,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Паприка",
+        "category": "Специи",
+        "price": 1000,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Смесь для шинки",
+        "category": "Специи",
+        "price": 1140,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Бабуковый уголь",
+        "category": "Специи",
+        "price": 28400,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Вино красное",
+        "category": "Специи",
+        "price": 800,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Вино белое",
+        "category": "Специи",
+        "price": 965,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Коньяк",
+        "category": "Специи",
+        "price": 1600,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Мускатный орех",
+        "category": "Специи",
+        "price": 1709.5238,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Имбирь молотый",
+        "category": "Специи",
+        "price": 1475,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Чаман",
+        "category": "Специи",
+        "price": 1181.4815,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Зеленый лук сушеный",
+        "category": "Специи",
+        "price": 3390,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Жаренный лук сушенный",
+        "category": "Специи",
+        "price": 796,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Лимоная кислота",
+        "category": "Специи",
+        "price": 1350,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Печень утиная",
+        "category": "Специи",
+        "price": 528.5714,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Можжевельник сушенный",
+        "category": "Специи",
+        "price": 2760,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Смесь сальчичон",
+        "category": "Специи",
+        "price": 3480,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Семена фенхеля",
+        "category": "Специи",
+        "price": 1782,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Корица",
+        "category": "Специи",
+        "price": 795,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Упаковка вакуумная 15 см",
+        "category": "Упаковка",
+        "price": 27.2667,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Упаковка вакуумная 20 см",
+        "category": "Упаковка",
+        "price": 31,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Упаковка вакуумная 28 см",
+        "category": "Упаковка",
+        "price": 39,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Упаковка вакуумная 12 см",
+        "category": "Упаковка",
+        "price": 20.4667,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Щепа",
+        "category": "Прочее",
+        "price": 100,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Электроэнергия",
+        "category": "Прочее",
+        "price": 9.69,
+        "unit": "шт",
+        "comment": ""
+      },
+      {
+        "name": "Соль нитритная",
+        "category": "Специи",
+        "price": 202,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Аскорбанат натрия",
+        "category": "Специи",
+        "price": 2900,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Пищевой фосфат",
+        "category": "Специи",
+        "price": 2595,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Декстроза",
+        "category": "Специи",
+        "price": 1890,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Цитрат пишевой",
+        "category": "Специи",
+        "price": 1320,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Сливки 20%",
+        "category": "Специи",
+        "price": 520,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Яйцо куриное С1",
+        "category": "Специи",
+        "price": 11,
+        "unit": "шт",
+        "comment": ""
+      },
+      {
+        "name": "Аспик",
+        "category": "Специи",
+        "price": 1716,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Семечки тыквенные",
+        "category": "Специи",
+        "price": 1333.3333,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Сыр косичка",
+        "category": "Специи",
+        "price": 722.2222,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Острый соус Йоль",
+        "category": "Специи",
+        "price": 3500,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Молоко",
+        "category": "Специи",
+        "price": 120,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Масло сливочное 82,5%",
+        "category": "Специи",
+        "price": 1111.1111,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Грецкий орех",
+        "category": "Специи",
+        "price": 1000,
+        "unit": "кг",
+        "comment": ""
+      },
+      {
+        "name": "Свиная черева 34-36 мм",
+        "category": "Упаковка",
+        "price": 24.8667,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Свиная черева 40-42 мм",
+        "category": "Упаковка",
+        "price": 34,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Пленка целюлозная 48 см титр 33",
+        "category": "Упаковка",
+        "price": 38.4,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Рукав для запекания 35 см",
+        "category": "Упаковка",
+        "price": 35.2,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Сетка формовочная 125 мм",
+        "category": "Упаковка",
+        "price": 13.5,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Полиамидная 60 мм",
+        "category": "Упаковка",
+        "price": 38.6,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Полиамидная 80 мм",
+        "category": "Упаковка",
+        "price": 42,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Фиброзная 50 мм",
+        "category": "Упаковка",
+        "price": 50,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Мембрин 40 мм",
+        "category": "Упаковка",
+        "price": 43.3,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Мембрин 50 мм",
+        "category": "Упаковка",
+        "price": 56.6,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Мембин для сосисок",
+        "category": "Упаковка",
+        "price": 35,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Сотовая цветная оболочка, калибр 65 мм, цвет копчение",
+        "category": "Упаковка",
+        "price": 35,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Форма для запекания",
+        "category": "Упаковка",
+        "price": 10,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Целлюлозная 60 мм",
+        "category": "Упаковка",
+        "price": 40,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Айцел Премиум 50 мм",
+        "category": "Упаковка",
+        "price": 62.5,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Баночки 250 мл",
+        "category": "Упаковка",
+        "price": 65.2,
+        "unit": "м",
+        "comment": ""
+      },
+      {
+        "name": "Стартовые культуры FAST START2",
+        "category": "Прочее",
+        "price": 5460,
+        "unit": "кг",
+        "comment": ""
+      }
+    ],
+    "catalogMeta": "изменён вручную",
+    "products": [
+      {
+        "id": "prod_1797443905427",
+        "name": "Праздничный карбонад",
+        "mixWeight": 1000,
+        "outputWeight": 800,
+        "laborCost": 1000,
+        "cookTime": "",
+        "portionWeight": 1000,
+        "rows": [
+          {
+            "group": "СЫРЬЕ",
+            "name": "Карбонад (свинина)",
+            "qty": 1,
+            "unit": "кг",
+            "comment": ""
+          },
+          {
+            "group": "ПИЩЕВЫЕ ДОБАВКИ",
+            "name": "Соль нитритная",
+            "qty": 20,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПИЩЕВЫЕ ДОБАВКИ",
+            "name": "Декстроза",
+            "qty": 5,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПИЩЕВЫЕ ДОБАВКИ",
+            "name": "Аскорбанат натрия",
+            "qty": 0.5,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПРЯННОСТИ",
+            "name": "Мексика обсыпка",
+            "qty": 15,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПРОЧЕЕ",
+            "name": "Упаковка вакуумная 28 см",
+            "qty": 0.5,
+            "unit": "м",
+            "comment": ""
+          },
+          {
+            "group": "ПРОЧЕЕ",
+            "name": "Упаковка вакуумная 20 см",
+            "qty": 0.5,
+            "unit": "м",
+            "comment": ""
+          },
+          {
+            "group": "РЕСУРСЫ",
+            "name": "Электроэнергия",
+            "qty": 5,
+            "unit": "шт",
+            "comment": ""
+          },
+          {
+            "group": "ПРОЧЕЕ",
+            "name": "Пленка целюлозная 48 см титр 33",
+            "qty": 1,
+            "unit": "м",
+            "comment": ""
+          },
+          {
+            "group": "ПРОЧЕЕ",
+            "name": "Сетка формовочная 125 мм",
+            "qty": 0.5,
+            "unit": "м",
+            "comment": ""
+          }
+        ]
+      },
+      {
+        "id": "prod_1797442597942",
+        "name": "Рулет из грудинки",
+        "mixWeight": 1000,
+        "outputWeight": 750,
+        "laborCost": 1000,
+        "cookTime": "5",
+        "portionWeight": 1000,
+        "rows": [
+          {
+            "group": "СЫРЬЕ",
+            "name": "Пашнина (свинина)",
+            "qty": 1000,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПИЩЕВЫЕ ДОБАВКИ",
+            "name": "Соль нитритная",
+            "qty": 20,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПИЩЕВЫЕ ДОБАВКИ",
+            "name": "Аскорбанат натрия",
+            "qty": 0.5,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПИЩЕВЫЕ ДОБАВКИ",
+            "name": "Декстроза",
+            "qty": 3,
+            "unit": "г",
+            "comment": ""
+          },
+          {
+            "group": "ПРОЧЕЕ",
+            "name": "Упаковка вакуумная 28 см",
+            "qty": 0.5,
+            "unit": "м",
+            "comment": "Засолка"
+          },
+          {
+            "group": "РЕСУРСЫ",
+            "name": "Электроэнергия",
+            "qty": 5,
+            "unit": "шт",
+            "comment": ""
+          },
+          {
+            "group": "ПРОЧЕЕ",
+            "name": "Упаковка вакуумная 20 см",
+            "qty": 1,
+            "unit": "м",
+            "comment": ""
+          },
+          {
+            "group": "ПРОЧЕЕ",
+            "name": "Рукав для запекания 35 см",
+            "qty": 0.5,
+            "unit": "м",
+            "comment": ""
+          }
+        ]
+      }
+    ]
+  },
+  "expenses": {
+    "products": [],
+    "rows": {},
+    "recipes": []
+  },
+  "labelTool": {
+    "recipeText": "Свиной окорок - 650 г\nСвиная шея - 350 г\nНитритная соль - 18 г\nАскорбат натрия - 0,5 г\nФосфат - 3 г\nДекстроза - 3 г\nФенхель (семена) - 3 г\nЧеснок сушёный - 2 г\nБелый перец - 1,5 г\nБелое сухое вино - 15 мл\nЦеллюлозная оболочка, калибр 60 мм",
+    "ingredients": [
+      {
+        "id": "ing_jivv3rc",
+        "name": "Свиной окорок",
+        "weight": 650,
+        "p": 16.5,
+        "f": 18,
+        "c": 0,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_kk7pmvt",
+        "name": "Свиная шея",
+        "weight": 350,
+        "p": 15,
+        "f": 30,
+        "c": 0,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_eo03mh0",
+        "name": "Нитритная соль",
+        "weight": 18,
+        "p": 0,
+        "f": 0,
+        "c": 0,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_htpb22j",
+        "name": "Аскорбат натрия",
+        "weight": 0.5,
+        "p": 0,
+        "f": 0,
+        "c": 0,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_yk3ry16",
+        "name": "Фосфат",
+        "weight": 3,
+        "p": 0,
+        "f": 0,
+        "c": 0,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_9x8qnsu",
+        "name": "Декстроза",
+        "weight": 3,
+        "p": 0,
+        "f": 0,
+        "c": 100,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_akz41rw",
+        "name": "Фенхель (семена)",
+        "weight": 3,
+        "p": 15.8,
+        "f": 14.9,
+        "c": 52.3,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_625v3xb",
+        "name": "Чеснок сушёный",
+        "weight": 2,
+        "p": 16.5,
+        "f": 0.7,
+        "c": 72.7,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_r6vd1bh",
+        "name": "Белый перец",
+        "weight": 1.5,
+        "p": 10.4,
+        "f": 2.1,
+        "c": 68.6,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_j48gwtq",
+        "name": "Белое сухое вино",
+        "weight": 15,
+        "p": 0.1,
+        "f": 0,
+        "c": 1.5,
+        "edible": true,
+        "casingType": null
+      },
+      {
+        "id": "ing_vfaxgji",
+        "name": "Целлюлозная оболочка, калибр 60 мм",
+        "weight": 0,
+        "p": 0,
+        "f": 0,
+        "c": 0,
+        "edible": false,
+        "casingType": "inedible"
+      }
+    ],
+    "yieldPercent": 90,
+    "shelfCategory": "cooked_smoked",
+    "shelfPackaging": "no_vacuum",
+    "shelfTemp": "0_6",
+    "shelfDays": 15,
+    "shelfAfterOpen": "72 часа (3 суток)",
+    "manualShelfOverride": false,
+    "labelStyle": "craft",
+    "labelTone": "soft",
+    "sizePreset": "100x150",
+    "customWidthMm": 90,
+    "customHeightMm": 120,
+    "printMode": "single",
+    "sections": {
+      "header": true,
+      "title": true,
+      "composition": true,
+      "nutrition": true,
+      "nutritionWhole": false,
+      "netto": true,
+      "storageAndShelf": true,
+      "afterOpen": true,
+      "dates": true,
+      "notes": true
+    },
+    "maker": "Мастерская «По-домашнему»",
+    "title": "Колбаса ветчинная с фенхелем и белым вином",
+    "subtitle": "Изделие колбасное варёно-копчёное",
+    "dateStr": "18.12.2026",
+    "batchStr": "№ 01",
+    "nettoOverride": null,
+    "storageText": "Хранить при температуре от 0 °C до +6 °C и отн. влажности 75–78%.",
+    "notesText": "Рекомендуем подавать охлаждённой тонкой нарезкой. Сделано вручную.",
+    "manualCompositionOverride": null,
+    "replacementRules": [
+      {
+        "id": "nitrite",
+        "pattern": "нитритная соль, соль нитритная",
+        "soft": "посолочная смесь (соль пищевая, фиксатор окраски нитрит натрия)",
+        "gost": "соль поваренная пищевая (с фиксатором окраски нитритом натрия E250)"
+      },
+      {
+        "id": "phosphate",
+        "pattern": "фосфат",
+        "soft": "регулятор кислотности (пищевые фосфаты)",
+        "gost": "стабилизатор и регулятор кислотности (пирофосфаты E450)"
+      },
+      {
+        "id": "ascorbate",
+        "pattern": "аскорбат, аскорбанат",
+        "soft": "витамин С (аскорбат натрия)",
+        "gost": "антиокислитель (аскорбат натрия E301)"
+      },
+      {
+        "id": "ascorbic",
+        "pattern": "аскорбиновая кислота",
+        "soft": "витамин С (аскорбиновая кислота)",
+        "gost": "антиокислитель (аскорбиновая кислота E300)"
+      },
+      {
+        "id": "dextrose",
+        "pattern": "декстроза",
+        "soft": "виноградный сахар (декстроза)",
+        "gost": "декстроза"
+      },
+      {
+        "id": "starter",
+        "pattern": "стартовые культуры",
+        "soft": "заквасочные культуры для созревания мяса",
+        "gost": "стартовые бактериальные культуры"
+      }
+    ]
+  },
+  "company": {
+    "name": "ПО-ДОМАШНЕМУ",
+    "subtitle": "Мастерская деликатесов",
+    "maker": "Мастерская «По-домашнему»",
+    "contacts": "",
+    "footer": "Спасибо за заказ! Ремесленные деликатесы ручной работы «По-домашнему»."
+  }
+}
