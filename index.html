@@ -1665,8 +1665,8 @@
     .pult-dock-btn:is([aria-current],[aria-expanded="true"]) .pult-dock-icon { background:#4b3429; color:#ffda96; }
     .pult-dock-btn:focus-visible { outline:2px solid #f4ce88; outline-offset:-2px; }
     .pult-dock-btn:active { background:#3a3028; }
-    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-screen .pult-dock [data-action="go-home"],#home-dock-settings) { position:relative; }
-    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-screen .pult-dock [data-action="go-home"],#home-dock-settings)::after {
+    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-dock-menu,#home-dock-settings) { position:relative; }
+    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-dock-menu,#home-dock-settings)::after {
       content:'!'; position:absolute; top:2px; left:calc(50% + 14px); padding:2px 4px; border-radius:10px;
       color:#211b14; background:var(--accent-gold); font-size:10px; font-weight:800;
     }
@@ -1681,6 +1681,16 @@
     #sidebar .nav-list { margin-top:8px; gap:3px; }
     #sidebar .nav-item { min-height:44px; }
     #sidebar .mobile-sidebar-close { width:44px; min-height:44px; justify-content:center; }
+    #sidebar .pult-app-settings-section {
+      display:block !important; flex:none; padding-top:12px; margin-top:8px;
+      border-top:1px solid var(--border-dark);
+    }
+    .pult-app-settings-section h2 {
+      margin:0 0 3px; padding-inline:8px; color:#b5a89d; font-size:11px; font-weight:650;
+    }
+    .pult-sheet-settings-btn svg { width:20px; height:20px; display:block; margin:auto; color:var(--accent-gold); }
+    #app-mobile-settings #app-settings-menu { position:static; width:auto; margin:4px 0 0; max-height:none; overflow:visible; box-shadow:none; }
+    #app-mobile-settings #app-settings-menu button { min-height:44px; }
     #home-mobile-settings #cs-settings-menu {
       position:fixed; top:auto;
       bottom:calc(var(--pult-dock-space) + 6px); right:max(10px,env(safe-area-inset-right));
@@ -1846,6 +1856,10 @@
           <span>⇄</span><span class="hide-collapsed">Сменить партию</span>
         </button>
       </div>
+      <section class="cs-gear-wrap pult-mobile-only pult-app-settings-section" id="app-mobile-settings" aria-labelledby="app-mobile-settings-title">
+        <h2 id="app-mobile-settings-title">Приложение</h2>
+          <button class="pult-sheet-settings-btn nav-item" id="sheet-settings-btn" type="button" data-action="toggle-app-settings" aria-controls="app-settings-menu" aria-expanded="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>Настройки</button>
+      </section>
     </aside>
 
     <nav class="pult-dock no-print" aria-label="Основная навигация">
@@ -4972,19 +4986,21 @@
   }
 
   function updateSettingsTrigger(menu, on) {
-    var trigger = document.getElementById(menu.id === 'cs-settings-menu' ? 'home-dock-settings' : 'app-settings-btn');
+    var trigger = document.getElementById(menu.id === 'cs-settings-menu' ? 'home-dock-settings' : mobileSidebarViewport.matches ? 'sheet-settings-btn' : 'app-settings-btn');
     if (trigger) trigger.setAttribute('aria-expanded',String(on));
   }
 
   function placeSettingsMenus() {
     var mobile = mobileSidebarViewport.matches;
-    var menu = document.getElementById('cs-settings-menu');
-    var container = document.getElementById(mobile ? 'home-mobile-settings' : 'home-desktop-settings');
-    if (menu && container && menu.parentNode !== container) {
-      menu.classList.remove('open');
-      updateSettingsTrigger(menu,false);
-      container.appendChild(menu);
-    }
+    ['home','app'].forEach(function(screen) {
+      var menu = document.getElementById(screen === 'home' ? 'cs-settings-menu' : 'app-settings-menu');
+      var container = document.getElementById(screen + (mobile ? '-mobile-settings' : '-desktop-settings'));
+      if (menu && container && menu.parentNode !== container) {
+        menu.classList.remove('open');
+        updateSettingsTrigger(menu,false);
+        container.appendChild(menu);
+      }
+    });
   }
 
   function setMobileSidebar(open) {
@@ -6505,6 +6521,9 @@
         document.getElementById('mobile-panel-context').textContent = !settingsToolMode && settingsCamp ? settingsCamp.name : document.getElementById('top-camp-name').textContent;
         document.getElementById('mobile-panel-dates').textContent = document.getElementById('app-screen').classList.contains('tool-mode') ? '' : document.getElementById('top-camp-dates').textContent;
         document.getElementById('mobile-panel-status').textContent = hasCloudSettings ? '' : document.getElementById('app-file-label').textContent;
+        if (mobileSidebarViewport.matches) requestAnimationFrame(function() {
+          if (am.classList.contains('open')) am.scrollIntoView({block:'nearest'});
+        });
       }
     } else if (action === 'open-tool') {
       openTool(btn.getAttribute('data-tab'));
