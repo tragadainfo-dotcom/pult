@@ -1171,6 +1171,72 @@
     color: #5c554c;
   }
 
+  @media screen and (max-width:639px) {
+    #campaign-screen {padding-inline:10px}
+    #campaign-screen .cs-section-box {padding:12px; min-width:0}
+    #campaign-cards {grid-template-columns:minmax(0,1fr); gap:8px}
+    #campaign-cards .camp-card {padding:12px; gap:10px; min-width:0}
+    #campaign-cards .camp-card h3 {font-size:17px; overflow-wrap:anywhere}
+    #campaign-cards .camp-card button {min-height:44px}
+    #campaign-cards .camp-new-card {display:grid; grid-template-columns:26px minmax(0,1fr); min-height:64px; gap:2px 8px; padding:9px 12px; text-align:left}
+    #campaign-cards .camp-new-card > :first-child {grid-row:span 2; font-size:24px!important; line-height:1}
+    #campaign-cards .camp-new-card > :last-child {font-size:11.5px!important}
+    .content:has(> :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database).active) {padding:10px}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) .panel-card {min-width:0; padding:12px}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) .panel-head {gap:8px}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) .panel-head h2 {overflow-wrap:anywhere}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) :is(.btn-sm,.btn-primary,.btn-light) {min-height:44px; max-width:100%; white-space:normal}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) :is(input:not([type="checkbox"]),select,textarea),
+    :is(#modal-campaign,#modal-product,#modal-order) :is(input:not([type="checkbox"]),select,textarea) {min-width:0; max-width:100%; min-height:42px; font-size:16px}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) .kpi-grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) .kpi-card {padding:10px; min-width:0}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) .kpi-val {font-size:17px; overflow-wrap:anywhere}
+    :is(#sec-overview,#sec-shopping,#sec-products,#sec-orders,#sec-issue,#sec-calendar,#sec-database) .kpi-sub {overflow-wrap:anywhere}
+    #sec-products .prod-grid,#sec-calendar .cal-grid,#sec-overview .shop-grid {grid-template-columns:minmax(0,1fr); gap:8px}
+    #sec-products .prod-card,#sec-calendar .cal-day {min-width:0; min-height:0; padding:12px; overflow-wrap:anywhere}
+    #sec-calendar .cal-events,#sec-database {overflow-wrap:anywhere}
+    #sec-orders #order-search {width:100%!important}
+    :is(#sec-overview,#sec-orders,#sec-issue) .table-wrap,#sec-shopping .shop-assort-body {overflow-x:visible}
+    :is(#sec-overview,#sec-orders,#sec-issue) .table-wrap :is(table,tbody),#sec-shopping .shop-assort-body :is(table,tbody) {display:block; width:100%}
+    :is(#sec-overview,#sec-orders,#sec-issue) .table-wrap thead,#sec-shopping .shop-assort-body thead {display:none}
+    :is(#purchase-tbody,#products-pieces-tbody,#orders-tbody,#issue-tbody,#sec-shopping .shop-assort-table) tr {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 10px; margin:0 0 8px; padding:9px; border:1px solid var(--border-light); border-radius:8px; background:#fffdf8}
+    :is(#purchase-tbody,#products-pieces-tbody,#orders-tbody,#issue-tbody,#sec-shopping .shop-assort-table) td {display:block; min-width:0; padding:0; border:0; text-align:left!important; white-space:normal!important; overflow-wrap:anywhere}
+    :is(#purchase-tbody,#products-pieces-tbody,#orders-tbody,#issue-tbody,#sec-shopping .shop-assort-table) tr:hover td {background:transparent!important}
+    td[data-batch-field]::before {content:attr(data-batch-field); display:block; color:var(--text-dark-muted); margin-bottom:3px; font-size:11px; font-weight:600; line-height:1.2}
+    :is(#purchase-tbody,#products-pieces-tbody) tr:not(:has(td[colspan])) td:first-child {display:none}
+    :is(#purchase-tbody,#products-pieces-tbody) tr:not(:has(td[colspan])) td:nth-child(2),
+    #purchase-tbody td:nth-child(3),
+    :is(#orders-tbody,#issue-tbody,#sec-shopping .shop-assort-table) td:first-child,
+    :is(#orders-tbody,#issue-tbody) td:nth-child(2),
+    :is(#purchase-tbody,#products-pieces-tbody,#orders-tbody,#issue-tbody) td[colspan] {grid-column:1/-1}
+    #orders-tbody td:last-child:not([colspan]) {grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px}
+    #orders-tbody td:last-child button {justify-content:center}
+    #issue-tbody [data-role="fact-weight"] {width:100%!important}
+    #issue-tbody label,#checklist-box > label,#shopping-list-box label {min-height:44px}
+    #sec-shopping .calc-subbox {min-width:0; padding:10px; overflow-wrap:anywhere}
+    #sec-shopping .shop-assort-details summary {flex-wrap:wrap; gap:4px 8px; min-height:44px}
+    #sec-shopping .shop-assort-details summary > span:first-child {flex:1 1 100%; flex-wrap:wrap}
+    #sec-shopping .shop-assort-details summary > span:last-child {margin-left:auto}
+    #sec-shopping .shop-assort-table {margin:0}
+    #sec-shopping .exp-row {grid-template-columns:repeat(2,minmax(0,1fr)); padding:8px; gap:6px}
+    #sec-shopping .exp-row > * {min-width:0}
+    #sec-shopping .exp-row > :last-child {grid-column:1/-1}
+    #sec-shopping #shop-np {min-width:0!important; flex:1 1 100%!important}
+    #sec-shopping [data-shop="extra"] {width:100%; justify-content:center}
+    #sec-shopping .table-wrap td {white-space:normal; overflow-wrap:anywhere}
+    #sec-shopping .table-wrap table {table-layout:fixed; width:100%}
+    #sec-shopping .table-wrap :is(th,td) {padding:7px 5px}
+    #sec-shopping .table-wrap :is(th,td).num {width:36%; white-space:normal; overflow-wrap:anywhere}
+    :is(#modal-order,#modal-campaign,#modal-product,#modal-order-pdf) {padding:8px}
+    :is(#modal-order,#modal-campaign,#modal-product,#modal-order-pdf) > .modal {width:100%; padding:12px; max-height:90vh; max-height:90dvh; overflow-y:auto; overscroll-behavior:contain}
+    :is(#modal-order,#modal-campaign,#modal-product) .form-row {grid-template-columns:minmax(0,1fr)}
+    :is(#modal-order,#modal-campaign,#modal-product) :is(.btn-sm,.btn-primary,.btn-light) {min-height:44px}
+    #modal-order .mo-prod-kg {width:72px!important; flex-shrink:0}
+    #modal-order #mo-items-list > div > div {min-width:0; overflow-wrap:anywhere}
+    #modal-order .mo-footer {position:sticky; bottom:0; z-index:1; padding-block:8px; flex-wrap:wrap; background:var(--bg-card); border-top:1px solid var(--border-light)}
+    #modal-order-pdf .table-wrap td {white-space:normal; overflow-wrap:anywhere}
+  }
+
   .lbl-mobile-links, .price-mobile-sort { display: none; }
 
   @media screen and (max-width: 639px) {
@@ -2932,7 +2998,7 @@
         <label>Примечание</label>
         <input type="text" id="mo-note" placeholder="Необязательно" />
       </div>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+      <div class="mo-footer" style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
         <button class="btn-light" type="button" data-action="close-modal" data-modal="modal-order">Отмена</button>
         <button class="btn-primary" type="button" id="mo-submit-btn" data-action="save-order">Добавить заказ</button>
       </div>
@@ -4990,14 +5056,14 @@
         '<tr>' +
           '<td><span class="prod-num">' + (p.num || String(i + 1).padStart(2, '0')) + '</span></td>' +
           '<td><strong>' + escapeHtml(p.name) + '</strong></td>' +
-          '<td>' + escapeHtml(p.raw) + '</td>' +
-          '<td>' + p.curingDays + ' дн.</td>' +
-          '<td>' + fmtKg(p.batchStep) + ' кг</td>' +
-          '<td><strong>' + fmtKg(p.orderedKg) + '</strong></td>' +
-          '<td><strong>' + fmtKg(p.plannedProdKg) + '</strong></td>' +
-          '<td>' + (p.surplusKg > 0 ? '<span class="badge badge-salt">+' + fmtKg(p.surplusKg) + '</span>' : '0') + '</td>' +
-          '<td><strong style="color:var(--accent-red); font-size:15px;">' + fmtKg(p.purchaseKg) + ' кг</strong></td>' +
-          '<td>' + fmtRub(p.planRevenue) + '</td>' +
+          '<td data-batch-field="Сырьё">' + escapeHtml(p.raw) + '</td>' +
+          '<td data-batch-field="Посол">' + p.curingDays + ' дн.</td>' +
+          '<td data-batch-field="Кратность">' + fmtKg(p.batchStep) + ' кг</td>' +
+          '<td data-batch-field="Заказано, кг"><strong>' + fmtKg(p.orderedKg) + '</strong></td>' +
+          '<td data-batch-field="К выпуску, кг"><strong>' + fmtKg(p.plannedProdKg) + '</strong></td>' +
+          '<td data-batch-field="Остаток, кг">' + (p.surplusKg > 0 ? '<span class="badge badge-salt">+' + fmtKg(p.surplusKg) + '</span>' : '0') + '</td>' +
+          '<td data-batch-field="Закупить с запасом"><strong style="color:var(--accent-red); font-size:15px;">' + fmtKg(p.purchaseKg) + ' кг</strong></td>' +
+          '<td data-batch-field="Плановая выручка">' + fmtRub(p.planRevenue) + '</td>' +
         '</tr>'
       );
     }).join('') : '<tr><td colspan="10" style="text-align:center; padding:20px; color:var(--text-dark-muted);">В этой партии пока нет позиций. Добавьте их в разделе «Ассортимент и цены».</td></tr>';
@@ -5044,9 +5110,9 @@
         '<tr>' +
           '<td><span class="prod-num">' + (p.num || String(idx + 1).padStart(2, '0')) + '</span></td>' +
           '<td><strong>' + escapeHtml(p.name) + '</strong></td>' +
-          '<td style="text-align:right; font-weight:700;">' + pcs + ' шт.</td>' +
-          '<td style="text-align:right; font-weight:700; color:' + (issued > 0 ? '#1b6b3a' : 'var(--text-dark-muted)') + ';">' + issued + ' шт.</td>' +
-          '<td style="text-align:right; font-weight:800; color:' + (remain > 0 ? 'var(--accent-red)' : '#1b6b3a') + '; font-size:15px;">' + remain + ' шт.</td>' +
+          '<td data-batch-field="Заказано" style="text-align:right; font-weight:700;">' + pcs + ' шт.</td>' +
+          '<td data-batch-field="Выдано" style="text-align:right; font-weight:700; color:' + (issued > 0 ? '#1b6b3a' : 'var(--text-dark-muted)') + ';">' + issued + ' шт.</td>' +
+          '<td data-batch-field="Остаток" style="text-align:right; font-weight:800; color:' + (remain > 0 ? 'var(--accent-red)' : '#1b6b3a') + '; font-size:15px;">' + remain + ' шт.</td>' +
         '</tr>'
       );
     }).join('');
@@ -5127,11 +5193,11 @@
             (o.atCost ? ' <span class="badge" style="background:#f3e5cb; color:#7b5839; font-size:10.5px; padding:1px 6px; border:1px solid #c69c53;">по себест.</span>' : '') +
             (o.note ? '<div style="font-size:12px; color:var(--accent-red);">' + escapeHtml(o.note) + '</div>' : '') +
           '</td>' +
-          '<td>' + lines + '</td>' +
-          '<td><strong>' + fmtKg(planKg) + ' кг</strong></td>' +
-          '<td><strong>' + fmtRub(Math.round(planSum)) + '</strong></td>' +
-          '<td>' + formatRuDate(o.deliveryDate) + '</td>' +
-          '<td><select data-role="order-status" data-id="' + escapeHtml(o.id) + '" style="padding:5px 8px; font-weight:600;">' + opts + '</select></td>' +
+          '<td data-batch-field="Состав заказа">' + lines + '</td>' +
+          '<td data-batch-field="Вес по плану"><strong>' + fmtKg(planKg) + ' кг</strong></td>' +
+          '<td data-batch-field="Сумма по плану"><strong>' + fmtRub(Math.round(planSum)) + '</strong></td>' +
+          '<td data-batch-field="Дата выдачи">' + formatRuDate(o.deliveryDate) + '</td>' +
+          '<td data-batch-field="Статус"><select data-role="order-status" data-id="' + escapeHtml(o.id) + '" style="padding:5px 8px; font-weight:600;">' + opts + '</select></td>' +
           '<td style="white-space:nowrap;">' +
             '<button class="btn-primary btn-sm" type="button" data-action="order-pdf" data-id="' + escapeHtml(o.id) + '" title="Сформировать заказ в PDF">PDF</button> ' +
             '<button class="btn-light btn-sm" type="button" data-action="edit-order" data-id="' + escapeHtml(o.id) + '" title="Редактировать заказ">Изменить</button> ' +
@@ -5174,13 +5240,13 @@
                 '<span>по себестоимости</span>' +
               '</label>' +
             '</td>' +
-            '<td>' + escapeHtml((p && p.name) || 'Позиция') + '</td>' +
-            '<td>' + fmtKg(plan) + ' кг</td>' +
-            '<td>' +
+            '<td data-batch-field="Позиция">' + escapeHtml((p && p.name) || 'Позиция') + '</td>' +
+            '<td data-batch-field="План">' + fmtKg(plan) + ' кг</td>' +
+            '<td data-batch-field="Факт, кг">' +
               '<input type="number" class="input-fact" step="0.005" min="0" data-role="fact-weight" data-oid="' + escapeHtml(o.id) + '" data-idx="' + idx + '" value="' + (hasFact ? it.factKg : '') + '" placeholder="' + plan + '" />' +
             '</td>' +
-            '<td>' + fmtRub(price) + '</td>' +
-            '<td><strong>' + (hasFact ? fmtRub(rub) : '—') + '</strong></td>' +
+            '<td data-batch-field="Цена за кг">' + fmtRub(price) + '</td>' +
+            '<td data-batch-field="К оплате"><strong>' + (hasFact ? fmtRub(rub) : '—') + '</strong></td>' +
             '<td>' +
               '<label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:var(--text-dark);">' +
                 '<input type="checkbox" data-role="order-paid" data-oid="' + escapeHtml(o.id) + '" ' + (o.paid ? 'checked' : '') + ' />' +
@@ -8494,9 +8560,9 @@
                 return (
                   '<tr>' +
                     '<td>' + escapeHtml(it.pos) + '</td>' +
-                    '<td class="num">' + escapeHtml(String(it.qty).replace('.', ',')) + ' ' + escapeHtml(it.unit) + '</td>' +
-                    '<td class="num">' + priceLabel + '</td>' +
-                    '<td class="num"><strong>' + (it.sum === null ? '—' : calcFmtRub(it.sum)) + '</strong></td>' +
+                    '<td data-batch-field="Количество" class="num">' + escapeHtml(String(it.qty).replace('.', ',')) + ' ' + escapeHtml(it.unit) + '</td>' +
+                    '<td data-batch-field="Цена" class="num">' + priceLabel + '</td>' +
+                    '<td data-batch-field="Сумма" class="num"><strong>' + (it.sum === null ? '—' : calcFmtRub(it.sum)) + '</strong></td>' +
                   '</tr>'
                 );
               }).join('');
@@ -8553,7 +8619,7 @@
             '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">' +
               '<div>' +
                 '<strong style="font-size:15.5px;">' + escapeHtml(g.pos) + (first.extra ? ' <span class="badge badge-salt">вне расчёта</span>' : '') + '</strong>' +
-                (first.productsLabel ? '<div style="font-size:12px; color:var(--text-dark-muted);">Для: ' + escapeHtml(first.productsLabel) + (first.planKg ? ' • По расчёту: <strong>' + fmtKg(first.planKg) + ' кг</strong>' : '') + '</div>' : '') +
+                (first.productsLabel ? '<div style="font-size:12px; color:var(--text-dark-muted);">Для: ' + escapeHtml(first.productsLabel) + (first.planKg ? ' • По расчёту: <strong>' + fmtKg(first.planKg) + ' ' + escapeHtml(String(first.key || '').split('||')[1] || 'кг') + '</strong>' : '') + '</div>' : '') +
               '</div>' +
               '<button class="btn-light btn-sm" type="button" data-shop="more" data-pos="' + escapeHtml(g.pos) + '">+ Докупка</button>' +
             '</div>' +
