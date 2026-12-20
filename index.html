@@ -1630,19 +1630,27 @@
 
   .pult-dock, .pult-mobile-only { display:none !important; }
   @media screen and (max-width:860px) {
-    :root { --pult-dock-bottom: max(9px, env(safe-area-inset-bottom)); --pult-dock-space:calc(76px + var(--pult-dock-bottom)); }
+    :root { --pult-safe-bottom:env(safe-area-inset-bottom, 0px); --pult-dock-space:calc(62px + var(--pult-safe-bottom)); }
+    body { min-height:100dvh; }
     #topbar .topbar-home-btn, #topbar #app-desktop-settings, #home-desktop-settings,
     #campaign-screen .cs-top [data-action="open-help-modal"], #app-screen:not(.tool-mode) [data-dock-tool], #app-screen.tool-mode [data-dock-batch] { display:none !important; }
-    #campaign-screen { padding-top:max(36px,env(safe-area-inset-top)); padding-bottom:var(--pult-dock-space); }
-    #app-screen .main-wrap { padding-bottom:var(--pult-dock-space); }
-    #topbar { padding-top:max(6px,env(safe-area-inset-top)); }
+    #campaign-screen, #app-screen, #app-screen .layout {
+      min-height:0; height:calc(100vh - var(--pult-dock-space)); height:calc(100dvh - var(--pult-dock-space));
+    }
+    #campaign-screen { padding-top:max(25px,env(safe-area-inset-top)); padding-bottom:14px; justify-content:flex-start; overflow-y:auto; overscroll-behavior:contain; }
+    #campaign-screen .cs-container { flex:none; }
+    #app-screen .main-wrap { height:100%; min-height:0; overflow:hidden; }
+    #app-screen .main-wrap > .content { flex:1 1 0; min-height:0; overflow-y:auto; overscroll-behavior-y:contain; scroll-padding-block:8px; }
+    html.mobile-sidebar-open #app-screen .main-wrap > .content { overflow-y:hidden; }
+    #topbar { flex-shrink:0; padding-top:max(6px,env(safe-area-inset-top)); }
+    #sec-calendar, #sec-calendar .cal-day, #sec-labels :is(#lbl-constructor,#lbl-preview-panel) { scroll-margin-top:0; }
     .pult-dock {
       display:grid !important; position:fixed; z-index:27;
-      inset-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));
-      bottom:var(--pult-dock-bottom); max-width:570px; margin-inline:auto;
-      grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; padding:5px;
-      border:1px solid #51443b; border-radius:19px;
-      background:#24201d; box-shadow:0 10px 36px #0008;
+      inset-inline:0; bottom:0; height:var(--pult-dock-space);
+      grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; align-items:center;
+      padding:3px max(5px,env(safe-area-inset-right)) calc(3px + var(--pult-safe-bottom)) max(5px,env(safe-area-inset-left));
+      border-top:1px solid #51443b; border-radius:0;
+      background:#24201d;
     }
     #campaign-screen .pult-dock { grid-template-columns:repeat(3,minmax(0,1fr)); }
     .pult-dock-btn {
@@ -1652,8 +1660,8 @@
     }
     .pult-dock-icon { display:grid; place-items:center; width:42px; height:28px; border-radius:12px; }
     .pult-dock-icon svg { display:block; width:20px; height:20px; }
-    .pult-dock-btn:is([aria-current],[aria-expanded="true"],.has-current-section) { color:#f4ce88; }
-    .pult-dock-btn:is([aria-current],[aria-expanded="true"],.has-current-section) .pult-dock-icon { background:#4b3429; color:#ffda96; }
+    .pult-dock-btn:is([aria-current],[aria-expanded="true"]) { color:#f4ce88; }
+    .pult-dock-btn:is([aria-current],[aria-expanded="true"]) .pult-dock-icon { background:#4b3429; color:#ffda96; }
     .pult-dock-btn:focus-visible { outline:2px solid #f4ce88; outline-offset:-2px; }
     .pult-dock-btn:active { background:#3a3028; }
     body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-dock-menu,#home-dock-settings) { position:relative; }
@@ -1677,13 +1685,13 @@
     #app-mobile-settings #app-settings-menu { position:static; width:auto; margin:0 0 8px; max-height:none; box-shadow:none; }
     #home-mobile-settings #cs-settings-menu {
       position:fixed; top:auto;
-      bottom:calc(68px + var(--pult-dock-bottom)); right:max(10px,env(safe-area-inset-right));
+      bottom:calc(var(--pult-dock-space) + 6px); right:max(10px,env(safe-area-inset-right));
       width:min(330px,calc(100vw - 20px)); min-width:0;
       max-height:calc(100dvh - 100px); overflow-y:auto; overscroll-behavior:contain;
     }
     #home-mobile-settings #cs-settings-menu .pult-mobile-only { display:inline-flex !important; }
     #home-mobile-settings #cs-settings-menu button, #app-mobile-settings #app-settings-menu button { min-height:44px; }
-    #toast-msg { bottom:var(--pult-dock-space); }
+    #toast-msg { bottom:calc(8px + var(--pult-dock-space)); }
     @media (max-width:359px) { .pult-dock-btn {font-size:10px;} }
   }
   @media print { .pult-dock { display:none !important; } }
@@ -4879,6 +4887,8 @@
     var activeSec = document.querySelector('.section.active');
     if (!activeSec || TOOL_TITLES[activeSec.id.replace('sec-', '')]) {
       switchTab('overview');
+    } else if (mobileSidebarViewport.matches) {
+      document.querySelector('#app-screen .main-wrap > .content').scrollTop = 0;
     }
   }
 
@@ -4929,6 +4939,7 @@
     if (targetBtn) targetBtn.classList.add('active');
     updateDockState(tab);
     setMobileSidebar(false);
+    if (mobileSidebarViewport.matches) document.querySelector('#app-screen .main-wrap > .content').scrollTop = 0;
     if (tab === 'price' && typeof calcRenderPriceTab === 'function') calcRenderPriceTab();
     if (tab === 'calc' && typeof calcRenderCalculator === 'function') calcRenderCalculator();
     if (tab === 'catalog' && typeof calcRenderCatalogTab === 'function') calcRenderCatalogTab();
@@ -4957,15 +4968,12 @@
   var mobileSidebarScroll = null;
 
   function updateDockState(tab) {
-    var shown = false;
-    var buttons = Array.from(document.querySelectorAll('#app-screen [data-dock-tab]'));
-    buttons.forEach(function(button) {
-      var on = button.dataset.dockTab === tab && (document.getElementById('app-screen').classList.contains('tool-mode') ? button.hasAttribute('data-dock-tool') : button.hasAttribute('data-dock-batch'));
-      if (on) { button.setAttribute('aria-current','page'); shown = true; }
+    var toolMode = document.getElementById('app-screen').classList.contains('tool-mode');
+    document.querySelectorAll('#app-screen [data-dock-tab]').forEach(function(button) {
+      var on = button.dataset.dockTab === tab && button.hasAttribute(toolMode ? 'data-dock-tool' : 'data-dock-batch');
+      if (on) button.setAttribute('aria-current','page');
       else button.removeAttribute('aria-current');
     });
-    var main = document.getElementById('app-dock-menu');
-    main.classList.toggle('has-current-section', !shown);
   }
 
   function updateSettingsTrigger(menu, on) {
@@ -4992,7 +5000,9 @@
     if (!sidebar) return;
     open = Boolean(open && mobileSidebarViewport.matches);
     if (open && !mobileSidebarScroll) {
-      mobileSidebarScroll = { x: window.scrollX, y: window.scrollY };
+      var appScroller = document.querySelector('#app-screen .main-wrap > .content');
+      mobileSidebarScroll = { x: window.scrollX, y: window.scrollY, contentY: appScroller.scrollTop };
+      appScroller.scrollTo({ top: mobileSidebarScroll.contentY, behavior: 'instant' });
       root.style.setProperty('--mobile-sidebar-body-top', -mobileSidebarScroll.y + 'px');
     }
     sidebar.classList.toggle('mobile-open', open);
@@ -5015,6 +5025,7 @@
       var previous = mobileSidebarScroll;
       mobileSidebarScroll = null;
       root.style.removeProperty('--mobile-sidebar-body-top');
+      if (mobileSidebarViewport.matches) document.querySelector('#app-screen .main-wrap > .content').scrollTop = previous.contentY;
       window.scrollTo({ left: previous.x, top: previous.y, behavior: 'instant' });
     }
   }
@@ -6515,7 +6526,8 @@
         if (button.dataset.homeTab === 'home-parties') button.setAttribute('aria-current','location');
         else button.removeAttribute('aria-current');
       });
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      if (mobileSidebarViewport.matches) document.getElementById('campaign-screen').scrollTop = 0;
+      else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
     else if (action === 'pull-from-price') pullPriceListIntoCampaign();
     else if (action === 'dock-home-section') {
@@ -6527,9 +6539,7 @@
       }
     }
     else if (action === 'dock-tab') {
-      var dockTab = btn.dataset.tab;
-      switchTab(dockTab);
-      if (dockTab !== 'calendar') window.scrollTo({top:0, left:0, behavior:'instant'});
+      switchTab(btn.dataset.tab);
     }
     else if (action === 'switch-tab') switchTab(btn.getAttribute('data-tab'), btn);
     else if (action === 'toggle-sidebar') toggleSidebar();
