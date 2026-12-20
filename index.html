@@ -5174,57 +5174,43 @@
    * Группировка потребности в сырье для списка покупок на партию.
    */
   function buildShoppingRows(camp, stats) {
-    if (typeof buildDetailedShoppingRawRows === 'function') {
-      var hiddenKeys = Array.isArray(camp.dismissedShoppingKeys) ? camp.dismissedShoppingKeys : [];
-      return buildDetailedShoppingRawRows(camp, stats).filter(function(row) { return hiddenKeys.indexOf(row.key) === -1; });
-    }
-    var grouped = {};
-    stats.forEach(function(p) {
-      if (!p.purchaseKg || p.purchaseKg <= 0) return;
-      var rawName = String(p.raw || p.name).trim();
-      var key = rawName.toLowerCase();
-      if (!grouped[key]) {
-        grouped[key] = {
-          key: key,
-          raw: rawName,
-          purchaseKg: 0,
-          products: []
-        };
-      }
-      grouped[key].purchaseKg = +(grouped[key].purchaseKg + Number(p.purchaseKg || 0)).toFixed(2);
-      grouped[key].products.push(p.name + ' (' + fmtKg(p.purchaseKg) + ' кг)');
-    });
-    return Object.keys(grouped).map(function(k) { return grouped[k]; });
+    syncCampaignShoppingRows(camp, stats);
+    return (camp.shoppingRows || []).slice().sort(function(a,b) { return (Number(a.ord)||0) - (Number(b.ord)||0); });
   }
 
   function fmtShoppingQuantity(row) {
-    return fmtKg(row.purchaseKg) + ' ' + (row.unit || 'кг');
+    if (row.qty === '' || row.qty == null || !Number.isFinite(Number(row.qty))) return '—';
+    return new Intl.NumberFormat('ru-RU', {maximumFractionDigits:6,useGrouping:false}).format(Number(row.qty)) + ' ' + (row.unit || 'кг');
+  }
+
+  function setShoppingRowDone(camp, row, done) {
+    row.done = done;
+    if (done && row.qty !== '' && row.qty != null) row.autoQty = false;
+    if (!row.extra && row.key) {
+      if (!camp.purchasedItems) camp.purchasedItems = {};
+      var related = (camp.shoppingRows || []).filter(function(r) { return !r.extra && r.key === row.key; });
+      camp.purchasedItems[row.key] = related.length > 0 && related.every(function(r) { return r.done; });
+    }
   }
 
   function renderShoppingList(camp, stats) {
     var box = document.getElementById('shopping-list-box');
     var counter = document.getElementById('shopping-counter');
     if (!box || !counter) return;
-
     var rows = buildShoppingRows(camp, stats);
-    var purchased = camp.purchasedItems || {};
-    var boughtCount = rows.filter(function(r) { return Boolean(purchased[r.key]); }).length;
-    counter.textContent = 'Куплено ' + boughtCount + ' из ' + rows.length;
-
+    counter.textContent = 'Куплено ' + rows.filter(function(r) { return r.done; }).length + ' из ' + rows.length;
     if (!rows.length) {
-      box.innerHTML = '<div style="color:var(--text-dark-muted); font-size:13.5px;">Пока нет заказов с потребностью в закупке сырья. Добавьте заказы или позиции в партию.</div>';
+      box.innerHTML = '<div style="color:var(--text-dark-muted); font-size:13.5px;">Пока нет позиций для закупки. Добавьте заказ или позицию в закупке.</div>';
       return;
     }
-
     box.innerHTML = rows.map(function(r) {
-      var isBought = Boolean(purchased[r.key]);
       return (
-        '<label class="shop-item ' + (isBought ? 'bought' : '') + '">' +
+        '<label class="shop-item ' + (r.done ? 'bought' : '') + '">' +
           '<div style="display:flex; align-items:flex-start; gap:10px;">' +
-            '<input type="checkbox" data-role="shop-toggle" data-key="' + escapeHtml(r.key) + '" ' + (isBought ? 'checked' : '') + ' style="width:18px; height:18px; margin-top:2px; flex-shrink:0;" />' +
+            '<input type="checkbox" data-role="shop-toggle" data-shopping-id="' + escapeHtml(r.id) + '" ' + (r.done ? 'checked' : '') + ' style="width:18px; height:18px; margin-top:2px; flex-shrink:0;" />' +
             '<div>' +
-              '<div style="font-weight:800; font-size:14.5px; ' + (isBought ? 'text-decoration:line-through;' : '') + '">' + escapeHtml(r.raw) + '</div>' +
-              '<div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">Для: ' + escapeHtml(r.products.join(', ')) + '</div>' +
+              '<div style="font-weight:800; font-size:14.5px; ' + (r.done ? 'text-decoration:line-through;' : '') + '">' + escapeHtml(r.pos) + '</div>' +
+              (r.productsLabel ? '<div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">Для: ' + escapeHtml(r.productsLabel) + '</div>' : '') +
             '</div>' +
           '</div>' +
           '<strong style="color:var(--accent-red); font-size:15px; white-space:nowrap;">' + escapeHtml(fmtShoppingQuantity(r)) + '</strong>' +
@@ -5235,17 +5221,16 @@
 
   function copyShoppingListText() {
     var camp = getActiveCampaign();
-    var stats = computeProductStats(camp);
-    var rows = buildShoppingRows(camp, stats);
+    if (!camp) return;
+    var rows = buildShoppingRows(camp, computeProductStats(camp));
     if (!rows.length) {
       showToast('Список покупок пуст');
       return;
     }
-    var purchased = camp.purchasedItems || {};
-    var lines = ['Список покупок — ' + camp.name + ' (запас на мясо +' + camp.bufferPercent + '%):'];
+    var lines = ['Список покупок: ' + camp.name];
     rows.forEach(function(r) {
-      var mark = purchased[r.key] ? '[x]' : '[ ]';
-      lines.push(mark + ' ' + r.raw + ' — ' + fmtShoppingQuantity(r) + ' (' + r.products.join(', ') + ')');
+      lines.push((r.done ? '[x]' : '[ ]') + ' ' + r.pos + ' - ' + fmtShoppingQuantity(r) +
+        (r.productsLabel ? ' (' + r.productsLabel + ')' : ''));
     });
     var ta = document.createElement('textarea');
     ta.value = lines.join('\n');
@@ -5263,6 +5248,7 @@
   function resetShoppingMarks() {
     var camp = getActiveCampaign();
     camp.purchasedItems = {};
+    (camp.shoppingRows || []).forEach(function(row) { row.done = false; });
     persistState();
     renderShoppingList(camp, computeProductStats(camp));
     showToast('Отметки покупок сброшены');
@@ -6745,9 +6731,9 @@
     } else if (el.id === 'mp-preset-select') {
       applyProductPreset(el.value);
     } else if (el.getAttribute('data-role') === 'shop-toggle') {
-      var skey = el.getAttribute('data-key');
-      if (!camp.purchasedItems) camp.purchasedItems = {};
-      camp.purchasedItems[skey] = el.checked;
+      var row = (camp.shoppingRows || []).find(function(r) { return String(r.id) === el.getAttribute('data-shopping-id'); });
+      if (!row) return;
+      setShoppingRowDone(camp, row, el.checked);
       persistState();
       renderShoppingList(camp, computeProductStats(camp));
     } else if (el.id === 'hidden-json-input') {
@@ -8905,7 +8891,7 @@
           sr.unit = sr.unit || unit;
           sr.planKg = cr.purchaseKg;
           sr.productsLabel = cr.products.join(', ');
-          if (idx === 0 && sr.autoQty !== false) {
+          if (idx === 0 && !sr.done && sr.autoQty !== false) {
             sr.qty = cr.purchaseKg;
             sr.unit = unit;
           }
@@ -8929,7 +8915,8 @@
     camp.shoppingRows = camp.shoppingRows.filter(function(sr) {
       if (sr.extra) return true;
       if (calcMap[sr.key]) return true;
-      return Boolean(sr.done || (typeof sr.price === 'number' && sr.price > 0));
+      return Boolean(sr.done || (sr.autoQty === false && sr.qty !== '' && sr.qty != null) ||
+        (typeof sr.price === 'number' && sr.price > 0));
     });
   }
 
@@ -8981,7 +8968,7 @@
     var camp = getActiveCampaign();
     if (!camp) return;
     var stats = computeProductStats(camp);
-    syncCampaignShoppingRows(camp, stats);
+    renderShoppingList(camp, stats);
 
     if (shopTabMode === 'receipt') {
       renderShoppingTabReceipt(camp);
@@ -9149,12 +9136,10 @@
       if (!camp) return;
 
       if (act === 'refresh') {
-        camp.dismissedShoppingKeys = [];
-        (camp.shoppingRows || []).forEach(function(sr) { if (!sr.extra) { sr.autoQty = true; sr.autoPrice = true; } });
         syncCampaignShoppingRows(camp, computeProductStats(camp));
         persistState();
         renderShoppingTab();
-        showToast('Список закупки и цены полностью обновлены из рецептур');
+        showToast('План обновлён. Введённые количества и цены сохранены.');
       }
       else if (act === 'copy') copyShoppingListText();
       else if (act === 'reset') {
@@ -9279,11 +9264,10 @@
         rowObj.price = expNum(t.value);
         rowObj.autoPrice = (rowObj.price === '');
       } else if (f === 'done') {
-        rowObj.done = t.checked;
-        if (!rowObj.extra && rowObj.key) {
-          if (!camp.purchasedItems) camp.purchasedItems = {};
-          camp.purchasedItems[rowObj.key] = t.checked;
-        }
+        setShoppingRowDone(camp, rowObj, t.checked);
+      } else if (f === 'unit') {
+        rowObj.unit = t.value;
+        rowObj.autoQty = false;
       } else {
         rowObj[f] = t.value;
       }
@@ -9301,7 +9285,7 @@
         boughtEl.textContent = bCnt + ' из ' + (camp.shoppingRows || []).length;
       }
       persistState();
-      if (f === 'done') renderShoppingList(camp, computeProductStats(camp));
+      if (f === 'done' || f === 'qty' || f === 'unit') renderShoppingList(camp, computeProductStats(camp));
     }
 
     root.addEventListener('change', handleShopInput);
