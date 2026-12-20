@@ -1230,6 +1230,9 @@
     #calcTbody tr[data-row-idx] td:last-child { grid-column: 2; }
     #calcTbody .calc-group-row { background: var(--bg-card-alt); border: 0; padding: 6px 8px; }
     #calcTbody .calc-group-row td { background: transparent; }
+    :is(#priceTbody, #calcTbody, #catalogTbody) tr:hover td { background: transparent !important; }
+    #sec-expenses #exp-np { flex: 1 1 100% !important; }
+    #sec-expenses [data-exp="extra"] { width: 100%; justify-content: center; }
     #sec-expenses .exp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px; }
     #sec-expenses .exp-row > :last-child { grid-column: 1 / -1; }
     #sec-expenses :is(.exp-row, .exp-item-card, .exp-irow) > * { min-width: 0; }
