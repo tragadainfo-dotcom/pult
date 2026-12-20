@@ -10575,9 +10575,6 @@
           if (!option.dataset.fullLabel) option.dataset.fullLabel = option.textContent;
           option.textContent = labelMobileLayout.matches ? option.dataset.shortLabel : option.dataset.fullLabel;
         });
-        document.querySelectorAll('#sec-labels .lbl-config-details').forEach(details => {
-          details.open = !labelMobileLayout.matches;
-        });
       }
       applyLabelMobileLayout();
       if (labelMobileLayout.addEventListener) labelMobileLayout.addEventListener('change', applyLabelMobileLayout);
