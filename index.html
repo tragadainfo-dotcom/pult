@@ -413,8 +413,71 @@
     box-shadow: var(--shadow);
   }
 
-  .mobile-menu-btn, .mobile-sidebar-close, .mobile-sidebar-backdrop,
-  .topbar-mobile-info, .topbar-mobile-help { display: none; }
+  .mobile-menu-btn, .mobile-sidebar-close, .mobile-sidebar-backdrop { display: none; }
+
+  #topbar { padding: 6px 22px; }
+  #topbar .topbar-row { flex-wrap: nowrap; gap: 8px; }
+  #topbar .topbar-context { flex: 1 1 0; min-width: 0; }
+  #topbar .topbar-context-text, #topbar .topbar-title { min-width: 0; }
+  #topbar #top-camp-name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #topbar .topbar-actions { flex: 0 0 auto; flex-wrap: nowrap !important; }
+  #topbar .topbar-actions > :is(#app-file-status, [data-action="bind-json"], #app-perm-btn, [data-action="open-help-modal"], #topbar-toggle-btn),
+  #topbar #top-context-badge,
+  #topbar #top-camp-dates { display: none !important; }
+  #topbar .topbar-actions > [data-action="open-order-modal"] {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 9px;
+    white-space: nowrap;
+  }
+  #topbar .mobile-menu-btn, #topbar #app-settings-btn,
+  #topbar .topbar-actions > [data-action="open-order-modal"] { min-height: 44px; flex-shrink: 0; }
+  #app-settings-menu {
+    width: min(315px, calc(100vw - 24px));
+    min-width: 0;
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  #app-settings-menu .topbar-panel-info { display: grid; gap: 4px; }
+  #app-settings-menu .topbar-panel-info span:empty { display: none; }
+  #app-settings-menu .topbar-panel-help { display: inline-flex; }
+
+  body > #pult-cloud-banner { display: none !important; }
+  .cs-settings-menu #pult-cloud-banner {
+    display: grid;
+    gap: 6px;
+    z-index: auto;
+    padding: 8px;
+    border-radius: 8px;
+    order: -1;
+    overflow-wrap: anywhere;
+  }
+  .cs-settings-menu #pult-cloud-banner button {
+    min-height: 32px;
+    padding-inline: 6px;
+    color: inherit;
+  }
+  body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-settings-btn, #cs-settings-btn)::after {
+    content: '!';
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    color: #211b14;
+    font-size: 11px;
+    text-align: center;
+    font-weight: 800;
+  }
   @media (max-width: 860px) {
     html.mobile-sidebar-open { overflow: hidden; overscroll-behavior: none; }
     html.mobile-sidebar-open body {
@@ -445,43 +508,12 @@
     .sidebar [data-action="toggle-sidebar"] { display: none; }
     .mobile-menu-btn, .mobile-sidebar-close { display: inline-flex; }
     #topbar { padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left)); }
-    #topbar .topbar-row { flex-wrap: nowrap; gap: 8px; }
-    #topbar .topbar-context { flex: 1 1 0; min-width: 0; }
-    #topbar .topbar-context-text, #topbar .topbar-title { min-width: 0; }
-    #topbar #top-camp-name {
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    #topbar .topbar-actions { flex: 0 0 auto; flex-wrap: nowrap !important; }
-    #topbar .topbar-actions > :is(#app-file-status, [data-action="bind-json"], #app-perm-btn, [data-action="open-help-modal"], #topbar-toggle-btn),
-    #topbar #top-context-badge,
-    #topbar #top-camp-dates { display: none !important; }
-    #topbar .topbar-actions > [data-action="open-order-modal"] {
-      display: inline-flex;
-      align-items: center;
-      padding-inline: 9px;
-      white-space: nowrap;
-    }
     #topbar .mobile-menu-btn, #topbar #app-settings-btn {
       width: 44px;
       padding: 0 !important;
       justify-content: center;
       align-items: center;
     }
-    #topbar .mobile-menu-btn, #topbar #app-settings-btn,
-    #topbar .topbar-actions > [data-action="open-order-modal"] { min-height: 44px; flex-shrink: 0; }
-    #app-settings-menu {
-      width: min(315px, calc(100vw - 24px));
-      min-width: 0;
-      max-height: calc(100dvh - 76px);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    #app-settings-menu .topbar-mobile-info { display: grid; gap: 4px; }
-    #app-settings-menu .topbar-mobile-info span:empty { display: none; }
-    #app-settings-menu .topbar-mobile-help { display: inline-flex; }
     html.mobile-sidebar-open .mobile-sidebar-backdrop {
       display: block;
       position: fixed;
@@ -1487,12 +1519,12 @@
                 <span style="width:16px; height:16px; display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
               </button>
               <div class="cs-settings-menu" id="app-settings-menu">
-                <div class="cs-settings-status topbar-mobile-info">
+                <div class="cs-settings-status topbar-panel-info">
                   <strong id="mobile-panel-context"></strong>
                   <span id="mobile-panel-dates"></span>
                   <span id="mobile-panel-status"></span>
                 </div>
-                <button class="btn-light btn-sm topbar-mobile-help" type="button" data-action="open-help-modal">Инструкция</button>
+                <button class="btn-light btn-sm topbar-panel-help" type="button" data-action="open-help-modal">Инструкция</button>
                 <button class="btn-light btn-sm" type="button" data-action="open-company-modal">Компания и печать</button>
                 <button class="btn-light btn-sm" type="button" data-action="create-json">Создать новый JSON</button>
                 <button class="btn-light btn-sm" type="button" data-action="export-json">Скачать копию JSON</button>
@@ -5930,6 +5962,13 @@
     return Number(parts[2]) + ' ' + (months[Number(parts[1]) - 1] || parts[1]);
   }
 
+  function mountCloudSettings(menu) {
+    var cloud = document.getElementById('pult-cloud-banner');
+    if (!cloud) return false;
+    if (cloud.parentNode !== menu) menu.prepend(cloud);
+    return true;
+  }
+
   // Единое делегирование кликов через data-action
   document.addEventListener('click', function(ev) {
     var obBd = document.getElementById('modal-onboarding-json');
@@ -5970,13 +6009,14 @@
     else if (action === 'reset-company-settings') resetCompanySettings();
     else if (action === 'toggle-cs-settings') {
       var sm = document.getElementById('cs-settings-menu');
-      if (sm) sm.classList.toggle('open');
+      if (sm && sm.classList.toggle('open')) mountCloudSettings(sm);
     } else if (action === 'toggle-app-settings') {
       var am = document.getElementById('app-settings-menu');
       if (am && am.classList.toggle('open')) {
+        var hasCloudSettings = mountCloudSettings(am);
         document.getElementById('mobile-panel-context').textContent = document.getElementById('top-camp-name').textContent;
         document.getElementById('mobile-panel-dates').textContent = document.getElementById('app-screen').classList.contains('tool-mode') ? '' : document.getElementById('top-camp-dates').textContent;
-        document.getElementById('mobile-panel-status').textContent = document.getElementById('app-file-label').textContent;
+        document.getElementById('mobile-panel-status').textContent = hasCloudSettings ? '' : document.getElementById('app-file-label').textContent;
       }
     } else if (action === 'open-tool') {
       openTool(btn.getAttribute('data-tab'));
