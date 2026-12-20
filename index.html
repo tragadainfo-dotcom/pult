@@ -1597,6 +1597,36 @@
     :is(#modal-order,#sec-shopping,#sec-overview,#sec-issue,#sec-expenses,#modal-campaign) label:has(> :is(#mo-paid,#mo-at-cost,[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb)) {min-height:44px; padding-inline:5px;}
     #sec-labels .lbl-mobile-links a { justify-content:center; }
   }
+
+  #sec-calendar { scroll-margin-top:68px; }
+  #sec-calendar .cal-controls { display:flex; flex-wrap:wrap; gap:8px; }
+  #sec-calendar #cal-today:disabled { opacity:.55; cursor:default; }
+  #sec-calendar .cal-grid, #sec-calendar .cal-history { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  #sec-calendar .cal-day { padding:12px 14px; gap:8px; background:#fffdf8; min-width:0; scroll-margin-top:68px; }
+  #sec-calendar .cal-day.cal-next { border-left:3px solid var(--accent-red); background:#fffbf2; }
+  #sec-calendar .cal-day:focus-visible { outline:2px solid var(--accent-red); outline-offset:-2px; }
+  #sec-calendar .cal-date-bar { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+  #sec-calendar .cal-date-bar > div { display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px; min-height:36px; }
+  #sec-calendar .cal-date { color:var(--text-dark); }
+  #sec-calendar .cal-date-tag { color:var(--accent-red); font-size:11px; font-weight:700; background:#f6e5dc; padding:3px 7px; border-radius:5px; }
+  #sec-calendar .cal-gcal { width:36px; height:36px; justify-content:center; padding:0; flex:none; }
+  #sec-calendar .cal-events { gap:7px; padding:0; margin:0; }
+  #sec-calendar .cal-event + .cal-event { border-top:1px solid var(--border-light); padding-top:7px; }
+  #sec-calendar .cal-event-details { color:var(--text-dark-muted); margin-top:3px; }
+  #sec-calendar .cal-note, #sec-calendar .cal-count { display:inline-block; padding:1px 6px; border-radius:5px; background:var(--bg-card-alt); font-size:11px; font-weight:700; }
+  #sec-calendar .cal-past { border:1px solid var(--border-light); border-radius:8px; min-width:0; }
+  #sec-calendar .cal-past summary { min-height:44px; padding:11px 12px; font-weight:700; cursor:pointer; }
+  #sec-calendar .cal-history { padding:0 8px 8px; }
+  #sec-calendar .cal-empty { padding:8px 0; color:var(--text-dark-muted); }
+  @media screen and (min-width:900px) {
+    #sec-calendar .cal-day { display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,3fr); align-items:start; gap:16px; }
+    #sec-calendar .cal-date-bar { align-items:center; }
+    #sec-calendar .cal-events { align-self:center; }
+  }
+  @media screen and (max-width:639px) {
+    #sec-calendar .cal-date-bar > div { min-height:44px; }
+    #sec-calendar .cal-gcal { width:44px; height:44px; }
+  }
 </style>
 </head>
 <body>
@@ -1941,7 +1971,10 @@
           <div class="panel-card">
             <div class="panel-head">
               <h2>Производственный календарь партии</h2>
-              <button class="btn-light" type="button" data-action="download-ics">Скачать весь график (.ics)</button>
+              <div class="cal-controls">
+                <button class="btn-light" id="cal-today" type="button" data-action="calendar-today">Сегодня</button>
+                <button class="btn-light" type="button" data-action="download-ics">Скачать весь график (.ics)</button>
+              </div>
             </div>
             <div class="cal-grid" id="calendar-grid"></div>
           </div>
@@ -4818,6 +4851,11 @@
     if (tab === 'catalog' && typeof calcRenderCatalogTab === 'function') calcRenderCatalogTab();
     if (tab === 'expenses' && typeof expRender === 'function') expRender();
     if (tab === 'shopping' && typeof renderShoppingTab === 'function') renderShoppingTab();
+    if (tab === 'calendar') {
+      var calendarCamp = getActiveCampaign();
+      if (calendarCamp) renderCalendar(calendarCamp);
+      if (sec) sec.scrollIntoView({block:'start'});
+    }
     if (tab === 'labels') { if (typeof syncLabelCalcSelectDirect === 'function') syncLabelCalcSelectDirect(); if (labelToolApi) { labelToolApi.refreshSelect(); labelToolApi.refreshPreview(); } }
     var appEl = document.getElementById('app-screen');
     if (appEl && appEl.classList.contains('tool-mode') && TOOL_TITLES[tab]) {
@@ -5369,13 +5407,13 @@
         if (d > 0) {
           var saltDate = addDays(camp.cookStart, -d);
           var buyDate = addDays(saltDate, -1);
-          events.push({ date: buyDate, title: 'Закупка сырья (посол ' + d + ' дн.)', desc: names.join(', ') });
-          events.push({ date: saltDate, title: 'Старт посола (' + d + ' дн.)', desc: names.join(', ') });
+          events.push({ date: buyDate, title: 'Закупка сырья (посол ' + d + ' дн.)', desc: names.join(', '), action: 'Закупка сырья', note: 'Посол ' + d + ' дн.' });
+          events.push({ date: saltDate, title: 'Старт посола (' + d + ' дн.)', desc: names.join(', '), action: 'Старт посола', note: d + ' дн.' });
         }
       });
-      events.push({ date: camp.cookStart, title: 'Готовка / термообработка (День 1)', desc: camp.name });
+      events.push({ date: camp.cookStart, title: 'Готовка / термообработка (День 1)', desc: camp.name, action: 'Готовка / термообработка', note: 'День 1' });
       if (camp.cookEnd && camp.cookEnd !== camp.cookStart) {
-        events.push({ date: camp.cookEnd, title: 'Готовка / термообработка (День 2)', desc: camp.name });
+        events.push({ date: camp.cookEnd, title: 'Готовка / термообработка (День 2)', desc: camp.name, action: 'Готовка / термообработка', note: 'День 2' });
       }
     }
 
@@ -5386,41 +5424,71 @@
     });
     Object.keys(byDeliv).forEach(function(date) {
       var custs = byDeliv[date];
-      events.push({ date: date, title: 'Выдача заказов (' + custs.length + ')', desc: 'Клиенты: ' + custs.join(', ') });
+      events.push({ date: date, title: 'Выдача заказов (' + custs.length + ')', desc: 'Клиенты: ' + custs.join(', '), action: 'Выдача заказов', note: 'Заказов: ' + custs.length });
     });
 
     events.sort(function(a, b) { return a.date.localeCompare(b.date); });
     return events;
   }
 
-  function renderCalendar(camp) {
-    var events = buildScheduleEvents(camp);
-    var byDate = {};
-    events.forEach(function(ev) {
-      if (!byDate[ev.date]) byDate[ev.date] = [];
-      byDate[ev.date].push(ev);
-    });
+  function calendarToday() {
+    var now = new Date();
+    return [now.getFullYear(), String(now.getMonth() + 1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+  }
 
+  function renderCalendar(camp) {
+    var byDate = new Map();
+    buildScheduleEvents(camp).forEach(function(ev) {
+      if (!byDate.has(ev.date)) byDate.set(ev.date, []);
+      byDate.get(ev.date).push(ev);
+    });
     var grid = document.getElementById('calendar-grid');
-    var dates = Object.keys(byDate);
-    grid.innerHTML = dates.length ? dates.map(function(date) {
-      var list = byDate[date];
-      return (
-        '<div class="cal-day highlight">' +
-          '<div>' +
-            '<div class="cal-date">' + formatRuDate(date) + '</div>' +
-            '<ul class="cal-events" style="margin-top:8px;">' +
-              list.map(function(e) {
-                return '<li><strong>' + escapeHtml(e.title) + '</strong><br><span style="color:var(--text-dark-muted);">' + escapeHtml(e.desc) + '</span></li>';
-              }).join('') +
-            '</ul>' +
-          '</div>' +
-          '<div style="display:flex; gap:6px; margin-top:8px;">' +
-            '<button class="btn-light btn-sm" type="button" style="flex:1;" data-action="gcal-day" data-date="' + escapeHtml(date) + '">+ Google Календарь</button>' +
-          '</div>' +
-        '</div>'
-      );
-    }).join('') : '<div style="color:var(--text-dark-muted);">Добавьте позиции и даты готовки, чтобы сформировался календарь.</div>';
+    var todayButton = document.getElementById('cal-today');
+    var previous = grid.querySelector('.cal-past');
+    var keepPastOpen = previous && previous.dataset.campaignId === String(camp.id) && previous.open;
+    var today = calendarToday();
+    var dates = Array.from(byDate.keys());
+    var current = dates.filter(function(date) { return date >= today; });
+    var past = dates.filter(function(date) { return date < today; });
+    var next = current[0] || '';
+    todayButton.disabled = !next;
+    todayButton.title = next && next !== today ? 'Перейти к ближайшему этапу' : 'Перейти к сегодняшнему дню';
+
+    function renderDay(date) {
+      var actions = new Map();
+      byDate.get(date).forEach(function(event) {
+        var key = event.action || event.title;
+        if (!actions.has(key)) actions.set(key, []);
+        actions.get(key).push(event);
+      });
+      var tag = date === today ? 'Сегодня' : date === next ? 'Ближайший этап' : '';
+      return '<article class="cal-day' + (date === next ? ' cal-next' : '') + '" tabindex="-1"' + (date === next ? ' data-cal-next' : '') + '>' +
+        '<div class="cal-date-bar"><div><time class="cal-date" datetime="' + escapeHtml(date) + '">' + escapeHtml(formatRuDate(date)) + '</time>' +
+        (tag ? '<span class="cal-date-tag"' + (date === today ? ' aria-current="date"' : '') + '>' + tag + '</span>' : '') +
+        '</div><button class="btn-light cal-gcal" type="button" data-action="gcal-day" data-date="' + escapeHtml(date) + '"' +
+        ' aria-label="Добавить ' + escapeHtml(formatRuDate(date)) + ' в Google Календарь" title="Добавить день в Google Календарь">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17M9 15.2h6M12 12.2v6"/></svg></button></div>' +
+        '<ul class="cal-events">' + Array.from(actions).map(function(group) {
+          return '<li class="cal-event"><strong>' + escapeHtml(group[0]) + '</strong>' +
+            group[1].map(function(e) {
+              return '<div class="cal-event-details">' + escapeHtml(e.desc) +
+                (e.note ? ' <span class="cal-note">' + escapeHtml(e.note) + '</span>' : '') + '</div>';
+            }).join('') + '</li>';
+        }).join('') + '</ul></article>';
+    }
+
+    grid.innerHTML = !dates.length
+      ? '<p class="cal-empty">Добавьте позиции и даты готовки, чтобы сформировался календарь.</p>'
+      : (current.length ? current.map(renderDay).join('') : '<p class="cal-empty">Предстоящих этапов нет.</p>') +
+        (past.length ? '<details class="cal-past" data-campaign-id="' + escapeHtml(String(camp.id)) + '"' + (keepPastOpen ? ' open' : '') +
+        '><summary>Прошедшие дни <span class="cal-count">' + past.length + '</span></summary><div class="cal-history">' + past.map(renderDay).join('') + '</div></details>' : '');
+  }
+
+  function jumpToCalendarDay() {
+    var target = document.querySelector('#calendar-grid [data-cal-next]');
+    if (!target) return;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   }
 
   function openGoogleCalDay(date) {
@@ -6351,6 +6419,7 @@
     else if (action === 'download-order-pdf') downloadCurrentOrderPdf();
     else if (action === 'copy-order-text') copyCurrentOrderText();
     else if (action === 'gcal-order') openGoogleCalOrder(btn.getAttribute('data-id'));
+    else if (action === 'calendar-today') jumpToCalendarDay();
     else if (action === 'gcal-day') openGoogleCalDay(btn.getAttribute('data-date'));
     else if (action === 'download-ics') downloadCampaignICS();
     else if (action === 'close-modal') closeModal(btn.getAttribute('data-modal'));
