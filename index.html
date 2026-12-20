@@ -413,11 +413,44 @@
     box-shadow: var(--shadow);
   }
 
-  .mobile-menu-btn { display: none; }
+  .mobile-menu-btn, .mobile-sidebar-close, .mobile-sidebar-backdrop { display: none; }
   @media (max-width: 860px) {
-    .sidebar { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); }
-    .sidebar.mobile-open { transform: translateX(0); }
-    .mobile-menu-btn { display: inline-flex; }
+    html.mobile-sidebar-open { overflow: hidden; overscroll-behavior: none; }
+    html.mobile-sidebar-open body {
+      position: fixed;
+      top: var(--mobile-sidebar-body-top, 0px);
+      inset-inline: 0;
+      width: 100%;
+    }
+    .sidebar, .sidebar.collapsed {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: min(264px, 85vw);
+      height: 100vh;
+      height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      padding-bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-100%);
+      visibility: hidden;
+    }
+    .sidebar > div { flex-shrink: 0; }
+    .sidebar.collapsed .hide-collapsed { display: revert; }
+    .sidebar.mobile-open { transform: translateX(0); visibility: visible; }
+    .sidebar [data-action="toggle-sidebar"] { display: none; }
+    .mobile-menu-btn, .mobile-sidebar-close { display: inline-flex; }
+    html.mobile-sidebar-open .mobile-sidebar-backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 29;
+      background: rgba(0, 0, 0, .35);
+      touch-action: none;
+    }
     .form-row { grid-template-columns: 1fr; }
   }
 
@@ -1327,6 +1360,7 @@
 <!-- Основной рабочий пульт -->
 <div id="app-screen">
   <div class="layout">
+    <div class="mobile-sidebar-backdrop" data-action="close-mobile-sidebar" aria-hidden="true"></div>
     <aside class="sidebar" id="sidebar">
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--border-dark);">
@@ -1337,6 +1371,7 @@
             </div>
           </div>
           <button class="btn-secondary btn-sm" type="button" data-action="toggle-sidebar" title="Свернуть/развернуть меню">☰</button>
+          <button class="btn-secondary btn-sm mobile-sidebar-close" type="button" data-action="close-mobile-sidebar" aria-label="Закрыть меню">×</button>
         </div>
 
         <nav class="nav-list">
@@ -1393,7 +1428,7 @@
       <header class="topbar" id="topbar">
         <div class="topbar-row">
           <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-secondary btn-sm mobile-menu-btn" type="button" data-action="toggle-mobile-sidebar">☰ Меню</button>
+            <button class="btn-secondary btn-sm mobile-menu-btn" type="button" data-action="toggle-mobile-sidebar" aria-controls="sidebar" aria-expanded="false">☰ Меню</button>
             <div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="badge-plan badge" id="top-context-badge" style="background:var(--accent-red); color:#fff;">Партия</span>
@@ -4393,6 +4428,7 @@
   }
 
   function backToCampaigns() {
+    setMobileSidebar(false);
     var app = document.getElementById('app-screen');
     app.classList.remove('tool-mode');
     app.style.display = 'none';
@@ -4421,7 +4457,7 @@
     if (sec) sec.classList.add('active');
     var targetBtn = btn || document.querySelector('.nav-item[data-tab="' + tab + '"]');
     if (targetBtn) targetBtn.classList.add('active');
-    document.getElementById('sidebar').classList.remove('mobile-open');
+    setMobileSidebar(false);
     if (tab === 'price' && typeof calcRenderPriceTab === 'function') calcRenderPriceTab();
     if (tab === 'calc' && typeof calcRenderCalculator === 'function') calcRenderCalculator();
     if (tab === 'catalog' && typeof calcRenderCatalogTab === 'function') calcRenderCatalogTab();
@@ -4442,8 +4478,41 @@
     persistState();
   }
 
+  var mobileSidebarViewport = window.matchMedia('(max-width: 860px)');
+  var mobileSidebarScroll = null;
+
+  function setMobileSidebar(open) {
+    var sidebar = document.getElementById('sidebar');
+    var root = document.documentElement;
+    if (!sidebar) return;
+    open = Boolean(open && mobileSidebarViewport.matches);
+    if (open && !mobileSidebarScroll) {
+      mobileSidebarScroll = { x: window.scrollX, y: window.scrollY };
+      root.style.setProperty('--mobile-sidebar-body-top', -mobileSidebarScroll.y + 'px');
+    }
+    sidebar.classList.toggle('mobile-open', open);
+    root.classList.toggle('mobile-sidebar-open', open);
+    var trigger = document.querySelector('.mobile-menu-btn');
+    if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    if (!open && mobileSidebarScroll) {
+      var previous = mobileSidebarScroll;
+      mobileSidebarScroll = null;
+      root.style.removeProperty('--mobile-sidebar-body-top');
+      window.scrollTo({ left: previous.x, top: previous.y, behavior: 'instant' });
+    }
+  }
+
   function toggleMobileSidebar() {
-    document.getElementById('sidebar').classList.toggle('mobile-open');
+    setMobileSidebar(!document.getElementById('sidebar').classList.contains('mobile-open'));
+  }
+
+  function closeMobileSidebarOnDesktop(event) {
+    if (!event.matches) setMobileSidebar(false);
+  }
+  if (mobileSidebarViewport.addEventListener) {
+    mobileSidebarViewport.addEventListener('change', closeMobileSidebarOnDesktop);
+  } else {
+    mobileSidebarViewport.addListener(closeMobileSidebarOnDesktop);
   }
 
   function toggleTopbar() {
@@ -5871,6 +5940,7 @@
     else if (action === 'switch-tab') switchTab(btn.getAttribute('data-tab'), btn);
     else if (action === 'toggle-sidebar') toggleSidebar();
     else if (action === 'toggle-mobile-sidebar') toggleMobileSidebar();
+    else if (action === 'close-mobile-sidebar') setMobileSidebar(false);
     else if (action === 'toggle-topbar') toggleTopbar();
     else if (action === 'open-product-modal') openProductModal('');
     else if (action === 'edit-product') openProductModal(btn.getAttribute('data-id'));
