@@ -1271,59 +1271,53 @@
     text-align: left;
     justify-content: flex-start;
   }
-  .cs-tools-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+  .cs-tools-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
-  .cs-tool-card {
-    width: 112px;
+  .cs-tool-row {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) 14px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
     background: transparent;
     color: var(--text-light);
-    border: 1px solid transparent;
-    border-radius: 14px;
-    padding: 12px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 8px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    border-radius: 9px;
+    text-align: left;
   }
-  .cs-tool-card:hover {
-    transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.04);
-    border-color: rgba(198, 156, 83, 0.55);
+  .cs-tool-row:hover, .cs-tool-row:focus-visible {
+    background: #292522;
+  }
+  .cs-tool-row:focus-visible {
+    outline: 2px solid var(--accent-gold);
+    outline-offset: -2px;
   }
   .cs-tool-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: var(--bg-card);
-    color: #1d1b19;
-    border: 1px solid rgba(198, 156, 83, 0.45);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
-    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-  }
-  .cs-tool-card:hover .cs-tool-icon {
-    background: #1d1b19;
+    display: grid;
+    place-items: center;
     color: var(--accent-gold);
-    border-color: var(--accent-gold);
   }
   .cs-tool-icon svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
   .cs-tool-title {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--text-light);
-    line-height: 1.25;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .cs-tool-row::after {
+    content: '';
+    justify-self: center;
+    width: 6px;
+    height: 6px;
+    border-top: 1.5px solid var(--text-muted);
+    border-right: 1.5px solid var(--text-muted);
+    transform: rotate(45deg);
   }
   .nav-tool-campaigns,
   .tool-nav-divider {
@@ -1402,24 +1396,24 @@
 
     <div class="cs-section-box">
       <div class="cs-section-title">Инструменты</div>
-      <div class="cs-tools-grid">
-        <button class="cs-tool-card" type="button" data-action="open-tool" data-tab="price" title="Прайс">
+      <div class="cs-tools-list">
+        <button class="cs-tool-row" type="button" data-action="open-tool" data-tab="price" title="Прайс">
           <span class="cs-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.8H5.5a1.8 1.8 0 0 0-1.8 1.8v6.1a1.8 1.8 0 0 0 .53 1.27l7.3 7.3a1.8 1.8 0 0 0 2.54 0l6.1-6.1a1.8 1.8 0 0 0 0-2.54l-7.3-7.3a1.8 1.8 0 0 0-1.27-.53Z"/><circle cx="8" cy="8" r="1.3"/></svg></span>
           <span class="cs-tool-title">Прайс</span>
         </button>
-        <button class="cs-tool-card" type="button" data-action="open-tool" data-tab="calc" title="Себестоимость">
+        <button class="cs-tool-row" type="button" data-action="open-tool" data-tab="calc" title="Себестоимость">
           <span class="cs-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><rect x="7.5" y="6.8" width="9" height="3.2" rx="0.8"/><path d="M8.5 13.5h1.5M14 13.5h1.5M8.5 17h1.5M14 17h1.5"/></svg></span>
           <span class="cs-tool-title">Себестоимость</span>
         </button>
-        <button class="cs-tool-card" type="button" data-action="open-tool" data-tab="catalog" title="Справочник (CSV)">
+        <button class="cs-tool-row" type="button" data-action="open-tool" data-tab="catalog" title="Справочник (CSV)">
           <span class="cs-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.8A2 2 0 0 1 7 3h11.5v16H7a2 2 0 0 0-2 2V4.8Z"/><path d="M5 19a2 2 0 0 1 2-2h11.5"/><path d="M9.5 7.8h5M9.5 11h3.5" opacity=".7"/></svg></span>
           <span class="cs-tool-title">Справочник</span>
         </button>
-        <button class="cs-tool-card" type="button" data-action="open-tool" data-tab="expenses" title="Учёт расходов">
+        <button class="cs-tool-row" type="button" data-action="open-tool" data-tab="expenses" title="Учёт расходов">
           <span class="cs-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3.5"/></svg></span>
           <span class="cs-tool-title">Учёт расходов</span>
         </button>
-        <button class="cs-tool-card" type="button" data-action="open-tool" data-tab="labels" title="БЖУ и этикетки">
+        <button class="cs-tool-row" type="button" data-action="open-tool" data-tab="labels" title="БЖУ и этикетки">
           <span class="cs-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7.5 12 3.5l4.5 4v11.7a1.8 1.8 0 0 1-1.8 1.8H9.3a1.8 1.8 0 0 1-1.8-1.8V7.5Z"/><circle cx="12" cy="8.2" r="1.2"/><path d="M10 12.6h4M10 15.6h2.8" opacity=".75"/></svg></span>
           <span class="cs-tool-title">БЖУ и этикетки</span>
         </button>
@@ -2872,7 +2866,7 @@
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; border:1px solid #342f2a; border-radius:6px; padding:6px 8px; margin-bottom:6px;">
           <div><strong style="color:#c69c53;">Партии</strong> <span class="help-pin">3</span> — карточки партий и кнопка <strong>+</strong></div>
-          <div><strong style="color:#c69c53;">Инструменты</strong> <span class="help-pin">4</span> — 5 иконок быстрого входа</div>
+          <div><strong style="color:#c69c53;">Инструменты</strong> <span class="help-pin">4</span> — 5 разделов быстрого доступа</div>
         </div>
       </div>
       <div class="help-legend">
