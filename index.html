@@ -413,7 +413,8 @@
     box-shadow: var(--shadow);
   }
 
-  .mobile-menu-btn, .mobile-sidebar-close, .mobile-sidebar-backdrop { display: none; }
+  .mobile-menu-btn, .mobile-sidebar-close, .mobile-sidebar-backdrop,
+  .topbar-mobile-info, .topbar-mobile-help { display: none; }
   @media (max-width: 860px) {
     html.mobile-sidebar-open { overflow: hidden; overscroll-behavior: none; }
     html.mobile-sidebar-open body {
@@ -443,6 +444,44 @@
     .sidebar.mobile-open { transform: translateX(0); visibility: visible; }
     .sidebar [data-action="toggle-sidebar"] { display: none; }
     .mobile-menu-btn, .mobile-sidebar-close { display: inline-flex; }
+    #topbar { padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left)); }
+    #topbar .topbar-row { flex-wrap: nowrap; gap: 8px; }
+    #topbar .topbar-context { flex: 1 1 0; min-width: 0; }
+    #topbar .topbar-context-text, #topbar .topbar-title { min-width: 0; }
+    #topbar #top-camp-name {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    #topbar .topbar-actions { flex: 0 0 auto; flex-wrap: nowrap !important; }
+    #topbar .topbar-actions > :is(#app-file-status, [data-action="bind-json"], #app-perm-btn, [data-action="open-help-modal"], #topbar-toggle-btn),
+    #topbar #top-context-badge,
+    #topbar #top-camp-dates { display: none !important; }
+    #topbar .topbar-actions > [data-action="open-order-modal"] {
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 9px;
+      white-space: nowrap;
+    }
+    #topbar .mobile-menu-btn, #topbar #app-settings-btn {
+      width: 44px;
+      padding: 0 !important;
+      justify-content: center;
+      align-items: center;
+    }
+    #topbar .mobile-menu-btn, #topbar #app-settings-btn,
+    #topbar .topbar-actions > [data-action="open-order-modal"] { min-height: 44px; flex-shrink: 0; }
+    #app-settings-menu {
+      width: min(315px, calc(100vw - 24px));
+      min-width: 0;
+      max-height: calc(100dvh - 76px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    #app-settings-menu .topbar-mobile-info { display: grid; gap: 4px; }
+    #app-settings-menu .topbar-mobile-info span:empty { display: none; }
+    #app-settings-menu .topbar-mobile-help { display: inline-flex; }
     html.mobile-sidebar-open .mobile-sidebar-backdrop {
       display: block;
       position: fixed;
@@ -1427,10 +1466,10 @@
     <div class="main-wrap">
       <header class="topbar" id="topbar">
         <div class="topbar-row">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <button class="btn-secondary btn-sm mobile-menu-btn" type="button" data-action="toggle-mobile-sidebar" aria-controls="sidebar" aria-expanded="false">☰ Меню</button>
-            <div>
-              <div style="display:flex; align-items:center; gap:8px;">
+          <div class="topbar-context" style="display:flex; align-items:center; gap:10px;">
+            <button class="btn-secondary btn-sm mobile-menu-btn" type="button" data-action="toggle-mobile-sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Меню" title="Меню"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <div class="topbar-context-text">
+              <div class="topbar-title" style="display:flex; align-items:center; gap:8px;">
                 <span class="badge-plan badge" id="top-context-badge" style="background:var(--accent-red); color:#fff;">Партия</span>
                 <strong id="top-camp-name" style="font-size:16px;">—</strong>
               </div>
@@ -1438,7 +1477,7 @@
             </div>
           </div>
 
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="topbar-actions" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="file-status" id="app-file-status"><span class="dot" id="app-dot"></span><span id="app-file-label">localStorage</span></span>
             <button class="btn-secondary btn-sm topbar-details" type="button" data-action="bind-json" title="Подключить файл JSON">Файл JSON</button>
             <button class="btn-secondary btn-sm topbar-details" type="button" data-action="grant-json-perm" id="app-perm-btn" style="display:none;" title="Выдать разрешение на запись в привязанный файл">Разрешить запись</button>
@@ -1448,6 +1487,12 @@
                 <span style="width:16px; height:16px; display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
               </button>
               <div class="cs-settings-menu" id="app-settings-menu">
+                <div class="cs-settings-status topbar-mobile-info">
+                  <strong id="mobile-panel-context"></strong>
+                  <span id="mobile-panel-dates"></span>
+                  <span id="mobile-panel-status"></span>
+                </div>
+                <button class="btn-light btn-sm topbar-mobile-help" type="button" data-action="open-help-modal">Инструкция</button>
                 <button class="btn-light btn-sm" type="button" data-action="open-company-modal">Компания и печать</button>
                 <button class="btn-light btn-sm" type="button" data-action="create-json">Создать новый JSON</button>
                 <button class="btn-light btn-sm" type="button" data-action="export-json">Скачать копию JSON</button>
@@ -5928,7 +5973,11 @@
       if (sm) sm.classList.toggle('open');
     } else if (action === 'toggle-app-settings') {
       var am = document.getElementById('app-settings-menu');
-      if (am) am.classList.toggle('open');
+      if (am && am.classList.toggle('open')) {
+        document.getElementById('mobile-panel-context').textContent = document.getElementById('top-camp-name').textContent;
+        document.getElementById('mobile-panel-dates').textContent = document.getElementById('app-screen').classList.contains('tool-mode') ? '' : document.getElementById('top-camp-dates').textContent;
+        document.getElementById('mobile-panel-status').textContent = document.getElementById('app-file-label').textContent;
+      }
     } else if (action === 'open-tool') {
       openTool(btn.getAttribute('data-tab'));
     } else if (action === 'select-campaign') selectCampaign(btn.getAttribute('data-id'));
