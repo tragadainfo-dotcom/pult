@@ -1547,7 +1547,7 @@
             <div class="panel-head">
               <h2>Расчёт производства и закупки сырья (+<span id="lbl-buffer">20</span>%)</h2>
               <div style="display:flex; align-items:center; gap:8px;">
-                <label style="margin:0;">Запас сырья, %:</label>
+                <label style="margin:0;">Запас на обрезку мяса, %:</label>
                 <input type="number" id="inp-buffer" style="width:76px;" min="0" max="100" />
               </div>
             </div>
@@ -1563,7 +1563,7 @@
                     <th>Заказано, кг</th>
                     <th>К выпуску (с партиями), кг</th>
                     <th>Остаток, кг</th>
-                    <th>Закупка сырья (+запас), кг</th>
+                    <th>Закупка сырья (с запасом на мясо), кг</th>
                     <th>План. выручка</th>
                   </tr>
                 </thead>
@@ -2682,7 +2682,7 @@
           <input type="date" id="nc-delivery" />
         </div>
         <div>
-          <label>Запас сырья на потери, %</label>
+          <label>Запас на обрезку мяса, %</label>
           <input type="number" id="nc-buffer" value="20" min="0" max="100" />
         </div>
       </div>
@@ -4647,9 +4647,10 @@
       var step = Number(p.batchStep || 0.5);
       var plannedProdKg = orderedKg > 0 ? Math.ceil((orderedKg - 1e-9) / step) * step : 0;
       var surplusKg = Math.max(0, +(plannedProdKg - orderedKg).toFixed(3));
-      var purchaseKg = +(plannedProdKg * (1 + buf)).toFixed(2);
+      var shoppingPlan = buildShoppingRecipePlan(p, plannedProdKg, buf);
+      var purchaseKg = shoppingPlan.rawKg;
       var planRevenue = Math.round(orderedKg * Number(p.pricePerKg || 0));
-      return Object.assign({}, p, { orderedKg: orderedKg, plannedProdKg: plannedProdKg, surplusKg: surplusKg, purchaseKg: purchaseKg, planRevenue: planRevenue });
+      return Object.assign({}, p, { orderedKg: orderedKg, plannedProdKg: plannedProdKg, surplusKg: surplusKg, purchaseKg: purchaseKg, planRevenue: planRevenue, shoppingPlan: shoppingPlan });
     });
   }
 
@@ -4662,7 +4663,7 @@
     document.getElementById('top-camp-dates').textContent =
       'Готовка: ' + formatRuDate(camp.cookStart) + ' – ' + formatRuDate(camp.cookEnd) +
       ' • Основная выдача: ' + formatRuDate(camp.defaultDelivery) +
-      ' • Запас сырья: +' + camp.bufferPercent + '%';
+      ' • Запас на мясо: +' + camp.bufferPercent + '%';
     document.getElementById('lbl-buffer').textContent = camp.bufferPercent;
     document.getElementById('inp-buffer').value = camp.bufferPercent;
 
@@ -4750,7 +4751,7 @@
       return;
     }
     var purchased = camp.purchasedItems || {};
-    var lines = ['Список покупок — ' + camp.name + ' (запас +' + camp.bufferPercent + '%):'];
+    var lines = ['Список покупок — ' + camp.name + ' (запас на мясо +' + camp.bufferPercent + '%):'];
     rows.forEach(function(r) {
       var mark = purchased[r.key] ? '[x]' : '[ ]';
       lines.push(mark + ' ' + r.raw + ' — ' + fmtShoppingQuantity(r) + ' (' + r.products.join(', ') + ')');
@@ -4809,7 +4810,7 @@
         '<div class="kpi-sub">Свободный остаток: ' + fmtKg(totSurplus) + ' кг</div>' +
       '</div>' +
       '<div class="kpi-card">' +
-        '<div class="kpi-label">Закупка сырья (+' + camp.bufferPercent + '%)</div>' +
+        '<div class="kpi-label">Закупка сырья (+' + camp.bufferPercent + '% на мясо)</div>' +
         '<div class="kpi-val">' + fmtKg(totPurchase) + ' кг</div>' +
         '<div class="kpi-sub">С учётом термопотерь и обрези</div>' +
       '</div>' +
@@ -8090,94 +8091,106 @@
     return info ? info.price : '';
   }
 
-  function buildDetailedShoppingRawRows(camp, stats) {
-    function stripParensShop(s) {
-      return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s*\([^)]*\)/g, '').trim();
-    }
-    function roundByUnit(val, unit) {
-      if (unit === 'г') return Math.round((val + 1e-9) * 10) / 10;
-      if (unit === 'кг' || unit === 'м' || unit === 'л') return Math.round((val + 1e-9) * 100) / 100;
-      return Math.round((val + 1e-9) * 10) / 10;
-    }
-    function grpOrder(grp) {
-      var u = String(grp || '').toUpperCase();
-      if (u.indexOf('СЫРЬ') !== -1) return 1;
-      if (u.indexOf('ДОБАВ') !== -1) return 2;
-      if (u.indexOf('ПРЯН') !== -1 || u.indexOf('СПЕЦ') !== -1) return 3;
-      if (u.indexOf('ОБОЛОЧ') !== -1) return 4;
-      return 5;
-    }
-
-    var grouped = {};
-    var allCalc = (typeof calcProducts !== 'undefined' && Array.isArray(calcProducts) && calcProducts.length)
-      ? calcProducts
-      : ((typeof state === 'object' && state && state.calc && Array.isArray(state.calc.products)) ? state.calc.products : []);
-
-    stats.forEach(function(p) {
-      if (!p.purchaseKg || p.purchaseKg <= 0) return;
-      var pname = String(p.name || '').trim().toLowerCase().replace(/ё/g, 'е');
-      var pbase = stripParensShop(p.name);
-      var cp = allCalc.find(function(x) { return x && p.calcProductId && x.id === p.calcProductId; })
-        || allCalc.find(function(x) { return x && String(x.name || '').trim().toLowerCase().replace(/ё/g, 'е') === pname; })
-        || allCalc.find(function(x) { return x && pbase && stripParensShop(x.name) === pbase; });
-
-      var rawParts = [];
-      var extraParts = [];
-      if (cp && Array.isArray(cp.rows)) {
-        var rawRows = cp.rows.filter(function(r) {
-          if (!r || !r.name || Number(r.qty || 0) <= 0) return false;
-          var nmLow = String(r.name).toLowerCase();
-          if (nmLow.indexOf('вода') !== -1) return false;
-          var grp = String(r.group || '').toUpperCase();
-          var ci = (typeof findCatalogItem === 'function') ? findCatalogItem(r.name) : null;
-          var isRaw = ci ? (ci.category === 'Сырьё') : (grp === 'СЫРЬЕ' || grp === 'СЫРЬЁ');
-          return isRaw;
-        });
-        var totalRawG = rawRows.reduce(function(acc, r) {
-          return acc + (r.unit === 'кг' ? Number(r.qty) * 1000 : Number(r.qty));
-        }, 0);
-        if (rawRows.length && totalRawG > 0) {
-          rawRows.forEach(function(r) {
-            var g = r.unit === 'кг' ? Number(r.qty) * 1000 : Number(r.qty);
-            var shareKg = roundByUnit(p.purchaseKg * (g / totalRawG), 'кг');
-            if (shareKg > 0) rawParts.push({ raw: String(r.name).trim(), qty: shareKg, unit: 'кг', grpOrder: 1 });
-          });
-
-          var scaleFactor = p.purchaseKg / (totalRawG / 1000);
-          cp.rows.forEach(function(r) {
-            if (!r || !r.name || Number(r.qty || 0) <= 0) return;
-            var nmLow = String(r.name).toLowerCase();
-            var grp = String(r.group || '').toUpperCase();
-            if (grp.indexOf('РЕСУРС') !== -1 || nmLow.indexOf('электроэнерг') !== -1 || nmLow === 'вода') return;
-            var ci = (typeof findCatalogItem === 'function') ? findCatalogItem(r.name) : null;
-            var isRaw = ci ? (ci.category === 'Сырьё') : (grp === 'СЫРЬЕ' || grp === 'СЫРЬЁ');
-            if (isRaw) return;
-            var unit = String(r.unit || 'г').trim() || 'г';
-            var scaled = roundByUnit(Number(r.qty) * scaleFactor, unit);
-            if (scaled > 0) {
-              extraParts.push({ raw: String(r.name).trim(), qty: scaled, unit: unit, grpOrder: grpOrder(grp) });
-            }
-          });
-        }
-      }
-
-      if (!rawParts.length) {
-        rawParts.push({ raw: String(p.raw || p.name).trim(), qty: Number(p.purchaseKg || 0), unit: 'кг', grpOrder: 1 });
-      }
-
-      rawParts.concat(extraParts).forEach(function(pt) {
-        var key = pt.unit === 'кг' ? pt.raw.toLowerCase() : (pt.raw.toLowerCase() + '||' + pt.unit);
-        if (!grouped[key]) {
-          grouped[key] = { key: key, raw: pt.raw, purchaseKg: 0, unit: pt.unit, grpOrder: pt.grpOrder, products: [] };
-        }
-        grouped[key].purchaseKg = roundByUnit(grouped[key].purchaseKg + pt.qty, pt.unit);
-        grouped[key].products.push(p.name + ' (' + String(pt.qty).replace('.', ',') + ' ' + pt.unit + ')');
+  function shoppingMeatNeedsReserve(name) {
+    var parts = String(name || '').toLowerCase().replace(/ё/g, 'е').split(/[,;+]/);
+    return parts.length > 0 && parts.every(function(part) {
+      var words = part.match(/[а-я]+/g) || [];
+      if (words.some(function(w) {
+        return /^(сыр$|сыра$|сыром$|сырок|чечил|семеч|семен|соль|соли|нитрит|спец|перец|чеснок|припра|смес|оболоч|шпагат|шпик|кожа|кожи|кожу|жир|сало|порош|ветчин|колбас|рулет|фарш)/.test(w);
+      })) return false;
+      return words.some(function(w) {
+        return /^(мяс[оау]|свин|говяж|говядин|телят|баран|ягнят|индей|индюш|курин|куриц|утк|утин|гуся|гуси|кролик|кроль|конин|оленин|страус|перепел|фазан|грудк|грудинк|окорок|окороч|карбонад|корейк|пашнин|вырезк|лопатк|лапатк|филе$|бедро$|бедра$|голен|ше[яиюй]|мякот|ребр|печен|язык)/.test(w);
       });
     });
+  }
 
+  function roundShoppingQuantity(val, unit) {
+    var step = unit === 'кг' || unit === 'м' || unit === 'л' ? 100 : 10;
+    return Math.round((val + 1e-9) * step) / step;
+  }
+
+  function shoppingGroupOrder(grp) {
+    var u = String(grp || '').toUpperCase();
+    if (u.indexOf('СЫРЬ') !== -1) return 1;
+    if (u.indexOf('ДОБАВ') !== -1) return 2;
+    if (u.indexOf('ПРЯН') !== -1 || u.indexOf('СПЕЦ') !== -1) return 3;
+    if (u.indexOf('ОБОЛОЧ') !== -1) return 4;
+    return 5;
+  }
+
+  function shoppingLineKey(name, unit) {
+    return name.toLowerCase() + (unit === 'кг' ? '' : '||' + unit);
+  }
+
+  function buildShoppingRecipePlan(p, plannedKg, reserve) {
+    if (!(plannedKg > 0)) return { rawKg: 0, parts: [] };
+    function normalizedName(s) {
+      return String(s || '').trim().toLowerCase().replace(/ё/g, 'е');
+    }
+    function baseName(s) {
+      return normalizedName(s).replace(/\s*\([^)]*\)/g, '').trim();
+    }
+    function isRaw(r) {
+      var link = typeof findCatalogItem === 'function' ? findCatalogItem(r.name) : null;
+      return link ? link.category === 'Сырьё' : /^СЫРЬ[ЕЁ]$/.test(String(r.group || '').toUpperCase());
+    }
+    function asGrams(r) {
+      return Number(r.qty) * (r.unit === 'кг' ? 1000 : 1);
+    }
+    function meatMultiplier(name) {
+      return shoppingMeatNeedsReserve(name) ? 1 + reserve : 1;
+    }
+    var recipes = (typeof calcProducts !== 'undefined' && Array.isArray(calcProducts) && calcProducts.length)
+      ? calcProducts : ((typeof state === 'object' && state && state.calc && Array.isArray(state.calc.products)) ? state.calc.products : []);
+    var pname = normalizedName(p.name);
+    var pbase = baseName(p.name);
+    var recipe = recipes.find(function(x) { return x && p.calcProductId && x.id === p.calcProductId; })
+      || recipes.find(function(x) { return x && normalizedName(x.name) === pname; })
+      || recipes.find(function(x) { return x && pbase && baseName(x.name) === pbase; });
+    var rows = recipe && Array.isArray(recipe.rows) ? recipe.rows.filter(function(r) {
+      return r && r.name && Number(r.qty) > 0;
+    }) : [];
+    var rawRows = rows.filter(function(r) { return normalizedName(r.name).indexOf('вода') === -1 && isRaw(r); });
+    var totalRawG = rawRows.reduce(function(sum, r) { return sum + asGrams(r); }, 0);
+    if (!(totalRawG > 0)) {
+      var name = String(p.raw || p.name || '').trim();
+      var kg = roundShoppingQuantity(plannedKg * meatMultiplier(name), 'кг');
+      return { rawKg: kg, parts: kg > 0 ? [{ raw: name, qty: kg, unit: 'кг', grpOrder: 1 }] : [] };
+    }
+    // Рецептура идёт от чистого веса; резерв добавляется только к мясной закупке.
+    var scale = plannedKg / (totalRawG / 1000);
+    var parts = [];
+    var rawKg = 0;
+    rawRows.forEach(function(r) {
+      var name = String(r.name).trim();
+      var qty = roundShoppingQuantity(asGrams(r) * scale * meatMultiplier(name) / 1000, 'кг');
+      rawKg += qty;
+      if (qty > 0) parts.push({ raw: name, qty: qty, unit: 'кг', grpOrder: 1 });
+    });
+    rows.forEach(function(r) {
+      var name = String(r.name).trim();
+      var low = normalizedName(name);
+      var grp = String(r.group || '').toUpperCase();
+      if (grp.indexOf('РЕСУРС') !== -1 || low.indexOf('электроэнерг') !== -1 || low === 'вода' || isRaw(r)) return;
+      var unit = String(r.unit || 'г').trim() || 'г';
+      var qty = roundShoppingQuantity(Number(r.qty) * scale, unit);
+      if (qty > 0) parts.push({ raw: name, qty: qty, unit: unit, grpOrder: shoppingGroupOrder(grp) });
+    });
+    return { rawKg: roundShoppingQuantity(rawKg, 'кг'), parts: parts };
+  }
+
+  function buildDetailedShoppingRawRows(camp, stats) {
+    var grouped = {};
+    stats.forEach(function(p) {
+      p.shoppingPlan.parts.forEach(function(part) {
+        var key = shoppingLineKey(part.raw, part.unit);
+        if (!grouped[key]) grouped[key] = { key: key, raw: part.raw, purchaseKg: 0, unit: part.unit, grpOrder: part.grpOrder, products: [] };
+        grouped[key].purchaseKg = roundShoppingQuantity(grouped[key].purchaseKg + part.qty, part.unit);
+        grouped[key].products.push(p.name + ' (' + String(part.qty).replace('.', ',') + ' ' + part.unit + ')');
+      });
+    });
     return Object.keys(grouped).map(function(k) { return grouped[k]; }).sort(function(a, b) {
-      if (a.grpOrder !== b.grpOrder) return a.grpOrder - b.grpOrder;
-      return String(a.raw).localeCompare(String(b.raw), 'ru');
+      return a.grpOrder - b.grpOrder || String(a.raw).localeCompare(String(b.raw), 'ru');
     });
   }
 
@@ -8272,100 +8285,23 @@
   }
 
   function buildShoppingPerProductBreakdown(camp, stats) {
-    function stripParensBD(s) {
-      return String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s*\([^)]*\)/g, '').trim();
-    }
-    function roundBD(val, unit) {
-      if (unit === 'г') return Math.round((val + 1e-9) * 10) / 10;
-      if (unit === 'кг' || unit === 'м' || unit === 'л') return Math.round((val + 1e-9) * 100) / 100;
-      return Math.round((val + 1e-9) * 10) / 10;
-    }
-    function grpOrdBD(grp) {
-      var u = String(grp || '').toUpperCase();
-      if (u.indexOf('СЫРЬ') !== -1) return 1;
-      if (u.indexOf('ДОБАВ') !== -1) return 2;
-      if (u.indexOf('ПРЯН') !== -1 || u.indexOf('СПЕЦ') !== -1) return 3;
-      if (u.indexOf('ОБОЛОЧ') !== -1) return 4;
-      return 5;
-    }
-    var allCalc = (typeof calcProducts !== 'undefined' && Array.isArray(calcProducts) && calcProducts.length)
-      ? calcProducts
-      : ((typeof state === 'object' && state && state.calc && Array.isArray(state.calc.products)) ? state.calc.products : []);
     var dismissed = Array.isArray(camp && camp.dismissedShoppingKeys) ? camp.dismissedShoppingKeys : [];
-
     var result = [];
     (stats || []).forEach(function(p) {
-      if (!p.purchaseKg || p.purchaseKg <= 0) return;
-      var pname = String(p.name || '').trim().toLowerCase().replace(/ё/g, 'е');
-      var pbase = stripParensBD(p.name);
-      var cp = allCalc.find(function(x) { return x && p.calcProductId && x.id === p.calcProductId; })
-        || allCalc.find(function(x) { return x && String(x.name || '').trim().toLowerCase().replace(/ё/g, 'е') === pname; })
-        || allCalc.find(function(x) { return x && pbase && stripParensBD(x.name) === pbase; });
-
-      var items = [];
-      if (cp && Array.isArray(cp.rows)) {
-        var rawRows = cp.rows.filter(function(r) {
-          if (!r || !r.name || Number(r.qty || 0) <= 0) return false;
-          if (String(r.name).toLowerCase().indexOf('вода') !== -1) return false;
-          var grp = String(r.group || '').toUpperCase();
-          var ci = (typeof findCatalogItem === 'function') ? findCatalogItem(r.name) : null;
-          return ci ? (ci.category === 'Сырьё') : (grp === 'СЫРЬЕ' || grp === 'СЫРЬЁ');
-        });
-        var totalRawG = rawRows.reduce(function(acc, r) {
-          return acc + (r.unit === 'кг' ? Number(r.qty) * 1000 : Number(r.qty));
-        }, 0);
-        if (rawRows.length && totalRawG > 0) {
-          var scaleFactor = p.purchaseKg / (totalRawG / 1000);
-          rawRows.forEach(function(r) {
-            var g = r.unit === 'кг' ? Number(r.qty) * 1000 : Number(r.qty);
-            var shareKg = roundBD(p.purchaseKg * (g / totalRawG), 'кг');
-            var key = String(r.name).trim().toLowerCase();
-            if (shareKg > 0 && dismissed.indexOf(key) === -1) {
-              var pInfo = findCatalogPriceInfo(r.name);
-              var rowObj = { pos: String(r.name).trim(), qty: shareKg, unit: 'кг', price: pInfo ? pInfo.price : '', priceUnit: pInfo ? pInfo.unit : 'кг', grpOrder: 1 };
-              rowObj.sum = shopRowSum(rowObj);
-              items.push(rowObj);
-            }
-          });
-          cp.rows.forEach(function(r) {
-            if (!r || !r.name || Number(r.qty || 0) <= 0) return;
-            var nmLow = String(r.name).toLowerCase();
-            var grp = String(r.group || '').toUpperCase();
-            if (grp.indexOf('РЕСУРС') !== -1 || nmLow.indexOf('электроэнерг') !== -1 || nmLow === 'вода') return;
-            var ci = (typeof findCatalogItem === 'function') ? findCatalogItem(r.name) : null;
-            var isRaw = ci ? (ci.category === 'Сырьё') : (grp === 'СЫРЬЕ' || grp === 'СЫРЬЁ');
-            if (isRaw) return;
-            var unit = String(r.unit || 'г').trim() || 'г';
-            var key = unit === 'кг' ? String(r.name).trim().toLowerCase() : (String(r.name).trim().toLowerCase() + '||' + unit);
-            var scaled = roundBD(Number(r.qty) * scaleFactor, unit);
-            if (scaled > 0 && dismissed.indexOf(key) === -1) {
-              var pInfo = findCatalogPriceInfo(r.name);
-              var rowObj = { pos: String(r.name).trim(), qty: scaled, unit: unit, price: pInfo ? pInfo.price : '', priceUnit: pInfo ? pInfo.unit : unit, grpOrder: grpOrdBD(grp) };
-              rowObj.sum = shopRowSum(rowObj);
-              items.push(rowObj);
-            }
-          });
-        }
-      }
-      if (!items.length) {
-        var nm = String(p.raw || p.name).trim();
-        var pInfoFallback = findCatalogPriceInfo(nm);
-        var fObj = { pos: nm, qty: Number(p.purchaseKg || 0), unit: 'кг', price: pInfoFallback ? pInfoFallback.price : '', priceUnit: pInfoFallback ? pInfoFallback.unit : 'кг', grpOrder: 1 };
-        fObj.sum = shopRowSum(fObj);
-        items.push(fObj);
-      }
+      var items = p.shoppingPlan.parts.filter(function(part) {
+        return dismissed.indexOf(shoppingLineKey(part.raw, part.unit)) === -1;
+      }).map(function(part) {
+        var info = findCatalogPriceInfo(part.raw);
+        var row = { pos: part.raw, qty: part.qty, unit: part.unit, price: info ? info.price : '', priceUnit: info ? info.unit : part.unit, grpOrder: part.grpOrder };
+        row.sum = shopRowSum(row);
+        return row;
+      });
+      if (!items.length) return;
       items.sort(function(a, b) {
-        if (a.grpOrder !== b.grpOrder) return a.grpOrder - b.grpOrder;
-        return String(a.pos).localeCompare(String(b.pos), 'ru');
+        return a.grpOrder - b.grpOrder || String(a.pos).localeCompare(String(b.pos), 'ru');
       });
       var totalCost = Math.round((items.reduce(function(acc, it) { return acc + (it.sum || 0); }, 0) + 1e-9) * 100) / 100;
-      result.push({
-        name: p.name,
-        purchaseKg: p.purchaseKg,
-        planKg: p.planKg || 0,
-        items: items,
-        totalCost: totalCost
-      });
+      result.push({ name: p.name, purchaseKg: p.purchaseKg, planKg: p.planKg || 0, items: items, totalCost: totalCost });
     });
     return result;
   }
@@ -8437,7 +8373,7 @@
       assortHtml +
       '<div class="panel-card">' +
         '<div class="panel-head">' +
-          '<h2>Общий свод закупки (+' + camp.bufferPercent + '%)</h2>' +
+          '<h2>Общий свод закупки (+' + camp.bufferPercent + '% на мясо)</h2>' +
           '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
             '<button class="btn-light btn-sm" type="button" data-shop="refresh">🔄 Обновить из расчёта</button>' +
             '<button class="btn-light btn-sm" type="button" data-shop="copy">📋 Копировать</button>' +
@@ -8516,7 +8452,7 @@
         (miss ? '<div class="exp-warnbox no-print">Не заполнено: ' + miss + ' ' + expPlural(miss) + '</div>' : '') +
         '<div style="margin-bottom:12px;">' +
           '<h3 style="font-size:18px; font-weight:800;">Закупка сырья — ' + escapeHtml(camp.name) + '</h3>' +
-          '<div style="font-size:13px; color:var(--text-dark-muted);">Запас +' + camp.bufferPercent + '% • ' + expDm(expToday()) + '</div>' +
+          '<div style="font-size:13px; color:var(--text-dark-muted);">Запас на мясо +' + camp.bufferPercent + '% • ' + expDm(expToday()) + '</div>' +
         '</div>' +
         '<div class="table-wrap">' +
           '<table>' +
