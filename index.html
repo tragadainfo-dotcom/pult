@@ -294,7 +294,17 @@
   .badge-salt { background: #fbe8c6; color: #8a5308; }
 
   .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-  .prod-card {
+  .prod-card-photo {
+  display:block; width:100%; aspect-ratio:4/3; object-fit:contain;
+  background:var(--bg-card-alt); border-radius:8px;
+}
+.mp-photo-picker { display:grid; gap:7px; }
+.mp-photo-picker img { max-width:min(100%,340px); max-height:185px; object-fit:contain; border-radius:7px; }
+.mp-photo-picker input { max-width:100%; min-width:0; }
+.mp-photo-picker button { justify-self:start; }
+.mp-photo-picker [hidden] { display:none !important; }
+.mp-photo-picker [role="status"] { font-size:12px; }
+.prod-card {
     background: var(--bg-card);
     color: var(--text-dark);
     border-radius: var(--radius);
@@ -3132,6 +3142,13 @@
         <label>Термообработка / примечание техкарты</label>
         <input type="text" id="mp-tech" placeholder="Например: Обсушка, обжарка, варка до 70°C внутри" />
       </div>
+      <div class="mp-photo-picker">
+        <label for="mp-photo-file">Фото изделия</label>
+        <input type="file" id="mp-photo-file" accept="image/*" />
+        <img id="mp-photo-preview" alt="Предпросмотр фото изделия" hidden />
+        <button class="btn-light btn-sm" type="button" id="mp-photo-remove" hidden>Удалить фото изделия</button>
+        <span id="mp-photo-status" role="status"></span>
+      </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
         <button class="btn-light" type="button" data-action="close-modal" data-modal="modal-product">Отмена</button>
         <button class="btn-primary" type="button" data-action="save-product">Сохранить позицию</button>
@@ -3700,6 +3717,7 @@
           activeCampaignId: activeId,
           ui: ui,
           catalogProducts: mergedCatalog,
+          productPhotos: normalizedProductPhotos(parsed.productPhotos),
           campaigns: camps,
           calc: parsed.calc && typeof parsed.calc === 'object' ? parsed.calc : null,
           expenses: parsed.expenses && typeof parsed.expenses === 'object' ? parsed.expenses : null,
@@ -3722,6 +3740,7 @@
           activeCampaignId: mergedCamp.id,
           ui: ui,
           catalogProducts: mergedCamp.products.map(function(p) { return Object.assign({}, p); }),
+          productPhotos: normalizedProductPhotos(parsed.productPhotos),
           campaigns: [mergedCamp]
         }
       };
@@ -4012,6 +4031,7 @@
       activeCampaignId: state.activeCampaignId,
       ui: state.ui,
       catalogProducts: state.catalogProducts || [],
+      productPhotos: state.productPhotos || {},
       campaigns: state.campaigns,
       calc: state.calc || null,
       expenses: state.expenses || null,
@@ -5398,12 +5418,38 @@
     if (badge) badge.textContent = 'Остаток: ' + grandRemain + ' шт. (выдано ' + grandIssued + ' из ' + grandOrdered + ')';
   }
 
+  function productPhotoKey(p) {
+    var norm = function(v) { return String(v || '').trim().toLowerCase().replace(/\s+/g, ' '); };
+    return JSON.stringify([norm(p.name), norm(p.raw || p.name)]);
+  }
+  function validProductPhoto(value) {
+    return typeof value === 'string' && value.length <= 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);
+  }
+  function normalizedProductPhotos(map) {
+    var out = Object.create(null), size = 0;
+    if (!map || typeof map !== 'object' || Array.isArray(map)) return out;
+    Object.keys(map).some(function(key) {
+      var value = map[key];
+      if (key.length <= 620 && validProductPhoto(value) && size + value.length <= 480000) {
+        out[key] = value; size += value.length;
+      }
+      return size >= 480000;
+    });
+    return out;
+  }
+  function readProductPhoto(p) {
+    var value = state.productPhotos && state.productPhotos[productPhotoKey(p)];
+    return validProductPhoto(value) ? value : '';
+  }
+
   function renderProducts(camp, stats) {
     renderProductsPiecesTable(camp, stats);
     var grid = document.getElementById('products-grid');
     grid.innerHTML = stats.length ? stats.map(function(p, idx) {
+      var photo = readProductPhoto(p);
       return (
         '<div class="prod-card">' +
+          (photo ? '<img class="prod-card-photo" loading="lazy" decoding="async" src="' + photo + '" alt="' + escapeHtml(p.name) + '">' : '') +
           '<div>' +
             '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">' +
               '<span class="prod-num">' + (p.num || String(idx + 1).padStart(2, '0')) + '</span>' +
@@ -6261,6 +6307,58 @@
     document.getElementById('mp-tech').value = p.tech || '';
   }
 
+  var productPhotoToken = 0, pendingProductPhoto, productPhotoLoading = false;
+  function showProductPhotoPreview(photo, message) {
+    var image = document.getElementById('mp-photo-preview');
+    image.hidden = !photo;
+    if (photo) image.src = photo; else image.removeAttribute('src');
+    document.getElementById('mp-photo-remove').hidden = !photo;
+    document.getElementById('mp-photo-status').textContent = message || '';
+  }
+  function loadProductPhotoFile(input) {
+    var file = input.files[0]; if (!file) return;
+    input.value = '';
+    var token = ++productPhotoToken;
+    var status = document.getElementById('mp-photo-status');
+    var save = document.querySelector('#modal-product [data-action="save-product"]');
+    productPhotoLoading = false; save.disabled = false;
+    if (file.size > 20 * 1024 * 1024) { status.textContent = 'Фото больше 20 МБ. Выбери файл меньшего размера.'; return; }
+    productPhotoLoading = true; save.disabled = true; status.textContent = 'Подготавливаю фото…';
+    var blob = URL.createObjectURL(file), image = new Image();
+    function finish() {
+      URL.revokeObjectURL(blob);
+      if (token === productPhotoToken) { productPhotoLoading = false; save.disabled = false; }
+    }
+    image.onerror = function() {
+      finish();
+      if (token === productPhotoToken) status.textContent = 'Не удалось открыть фото. Попробуй JPEG или PNG.';
+    };
+    image.onload = function() {
+      try {
+        if (token !== productPhotoToken) return;
+        var canvas = document.createElement('canvas'), photo = '';
+        var longest = Math.max(image.naturalWidth, image.naturalHeight);
+        if (!longest || longest > 16000) throw new Error('invalid image');
+        for (var side = 800; side >= 300 && !photo; side -= 100) {
+          var scale = Math.min(1, side / longest);
+          canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#1d1917'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          var encoded = canvas.toDataURL('image/jpeg', .76);
+          if (validProductPhoto(encoded)) photo = encoded;
+        }
+        if (!photo) throw new Error('encoding size');
+        pendingProductPhoto = photo;
+        showProductPhotoPreview(photo, 'Фото сохранится вместе с позицией.');
+      } catch (error) {
+        status.textContent = 'Не удалось подготовить фото. Выбери другой файл.';
+      } finally { finish(); }
+    };
+    image.src = blob;
+  }
+
   function openProductModal(prodId) {
     var camp = getActiveCampaign();
     var p = prodId ? camp.products.find(function(x) { return x.id === prodId; }) : null;
@@ -6289,10 +6387,23 @@
     document.getElementById('mp-salt').value = p ? p.curingDays : 5;
     document.getElementById('mp-batch').value = p ? p.batchStep : 0.5;
     document.getElementById('mp-tech').value = p ? p.tech : '';
+    productPhotoToken++; productPhotoLoading = false; pendingProductPhoto = undefined;
+    var photoInput = document.getElementById('mp-photo-file');
+    photoInput.value = '';
+    photoInput.onchange = function() { loadProductPhotoFile(photoInput); };
+    document.getElementById('mp-photo-remove').onclick = function() {
+      productPhotoToken++; productPhotoLoading = false; pendingProductPhoto = '';
+      photoInput.value = '';
+      document.querySelector('#modal-product [data-action="save-product"]').disabled = false;
+      showProductPhotoPreview('', 'Фото удалится после сохранения позиции.');
+    };
+    document.querySelector('#modal-product [data-action="save-product"]').disabled = false;
+    showProductPhotoPreview(p ? readProductPhoto(p) : '');
     openModal('modal-product');
   }
 
   function saveProduct() {
+    if (productPhotoLoading) return;
     var camp = getActiveCampaign();
     var id = document.getElementById('mp-id').value;
     var name = document.getElementById('mp-name').value.trim();
@@ -6305,6 +6416,24 @@
       batchStep: Math.max(0.1, Number(document.getElementById('mp-batch').value || 0.5)),
       tech: document.getElementById('mp-tech').value.trim()
     };
+    var key = productPhotoKey(payload);
+    var pics = state.productPhotos || Object.create(null);
+    var current = id ? camp.products.find(function(p) { return p.id === id; }) : null;
+    if (id && !current) return;
+    var photoUpdate = pendingProductPhoto;
+    if (photoUpdate === undefined && current && productPhotoKey(current) !== key && !pics[key]) {
+      photoUpdate = readProductPhoto(current) || undefined;
+    }
+    if (photoUpdate && (key.length > 620 || Object.keys(pics).reduce(function(sum, id) {
+      return sum + (id === key ? 0 : pics[id].length);
+    }, photoUpdate.length) > 480000)) {
+      document.getElementById('mp-photo-status').textContent = 'Лимит фото в базе. Удали ненужное фото или выбери файл полегче.';
+      return;
+    }
+    if (photoUpdate !== undefined) {
+      if (photoUpdate) pics[key] = photoUpdate; else delete pics[key];
+      state.productPhotos = pics;
+    }
     if (id) {
       var idx = camp.products.findIndex(function(x) { return x.id === id; });
       if (idx >= 0) {
