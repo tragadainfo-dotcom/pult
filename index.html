@@ -1171,6 +1171,55 @@
     color: #5c554c;
   }
 
+  .lbl-mobile-links { display: none; }
+  @media screen and (max-width: 639px) {
+    .content:has(> #sec-labels.active) { padding: 10px; }
+    #sec-labels .lbl-shell { padding: 12px !important; }
+    #sec-labels .lbl-workspace { padding: 0; }
+    #sec-labels .lbl-workspace-grid { gap: 14px; }
+    #sec-labels .lbl-workspace-grid > div { min-width: 0; }
+    #sec-labels .lbl-workspace-grid > div > section { padding: 12px; }
+    #sec-labels .lbl-bind-bar { display: grid; padding: 10px; gap: 8px; }
+    #sec-labels .lbl-bind-bar select { min-width: 0; width: 100%; max-width: 100%; }
+    #sec-labels :is(select, textarea, input:not([type="checkbox"]):not([type="range"]):not([type="radio"])) {
+      min-width: 0; max-width: 100%; font-size: 16px;
+    }
+    #sec-labels .lbl-mobile-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    #sec-labels .lbl-mobile-links a { min-height: 44px; align-items: center; text-decoration: none; }
+    #sec-labels :is(#lbl-constructor, #lbl-preview-panel) { scroll-margin-top: 66px; }
+    #sec-labels .lbl-label-heading { gap: 8px; }
+    #sec-labels #lbl-size-dimensions-badge { display: none; }
+    #sec-labels :is(#lbl-style-craft, #lbl-style-minimal, #lbl-btn-load-calc, #lbl-label-size-preset,
+      #lbl-btn-copy-label, #lbl-btn-download-png, #lbl-btn-print-label) { min-height: 44px; }
+    #sec-labels .lbl-print-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    #sec-labels .lbl-print-modes > button { min-height: 44px; padding-inline: 4px; white-space: nowrap; }
+    #sec-labels .lbl-config-details > summary { min-height: 44px; gap: 10px; }
+    #sec-labels #lbl-section-toggles-grid { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    #sec-labels label.lbl-toggle-item { min-height: 44px; }
+    #sec-labels label.lbl-toggle-item .lbl-toggle-text { white-space: normal; overflow: visible; }
+    #sec-labels #lbl-btn-enable-all-sections { min-height: 44px; white-space: nowrap; }
+    #sec-labels #lbl-preview-stage { padding: 10px; overflow: hidden; }
+    #sec-labels #lbl-ruler-label { text-align: right; }
+    #sec-labels .lbl-ingredient-wrap { margin-inline: 0; overflow-x: visible; }
+    #sec-labels .lbl-ingredient-wrap > div { display: block; padding: 0; }
+    #sec-labels .lbl-ingredient-wrap table,
+    #sec-labels .lbl-ingredient-wrap tbody { display: block; width: 100%; }
+    #sec-labels .lbl-ingredient-wrap thead { display: none; }
+    #sec-labels .lbl-ingredient-wrap tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 8px; }
+    #sec-labels .lbl-ingredient-wrap td { display: block; min-width: 0; padding: 0; }
+    #sec-labels .lbl-ingredient-wrap td[colspan],
+    #sec-labels .lbl-ingredient-wrap td:first-child { grid-column: 1 / -1; }
+    #sec-labels .lbl-ingredient-wrap td:nth-child(6) { grid-column: 1 / 4; }
+    #sec-labels .lbl-ingredient-wrap td:not(:first-child):not(:last-child)::before {
+      content: attr(data-mobile-label);
+      display: block; margin-bottom: 3px; font-size: 10px; line-height: 1.15; color: var(--text-dark-muted);
+    }
+    #sec-labels .lbl-ingredient-wrap td input:not([type="checkbox"]) {
+      display: block; width: 100%; min-height: 36px; padding-inline: 4px;
+    }
+    #sec-labels .lbl-ingredient-wrap td button { min-height: 44px; min-width: 44px; }
+  }
+
   /* Фирменные линейные SVG-иконки левого меню «По-домашнему» */
   .nav-icon {
     display: inline-flex;
@@ -1944,7 +1993,7 @@
 
         <!-- Вкладка 11: БЖУ, сроки годности и печать этикеток -->
         <section class="section" id="sec-labels">
-          <div class="panel-card" style="padding:18px 20px;">
+          <div class="panel-card lbl-shell" style="padding:18px 20px;">
             <div class="panel-head" style="margin-bottom:12px;">
               <div>
                 <h2>БЖУ, сроки годности и этикетки</h2>
@@ -1968,9 +2017,13 @@
               <span style="font-size:12px; color:var(--text-dark-muted);">Автоматически пересчитает вес в граммы, выход % и дату из активной партии</span>
             </div>
 
+            <nav class="lbl-mobile-links" aria-label="Быстрый переход по этикеткам">
+              <a class="btn-light btn-sm" href="#lbl-constructor">Конструктор</a>
+              <a class="btn-light btn-sm" href="#lbl-preview-panel">Предпросмотр</a>
+            </nav>
             <div class="text-stone-900">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lbl-workspace">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start lbl-workspace-grid">
 
       <!-- ЛЕВАЯ КОЛОНКА (7 колонок): Рецепт, Таблица сырья, Выход, Срок годности, Словарь -->
       <div class="lg:col-span-7 space-y-6 no-print">
@@ -2022,7 +2075,7 @@
             </button>
           </div>
 
-          <div class="overflow-x-auto -mx-5 sm:mx-0">
+          <div class="overflow-x-auto -mx-5 sm:mx-0 lbl-ingredient-wrap">
             <div class="inline-block min-w-full align-middle px-5 sm:px-0">
               <table class="min-w-full divide-y divide-stone-200 text-sm">
                 <thead>
@@ -2381,7 +2434,7 @@
       <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-5">
 
         <!-- Панель настройки этикетки -->
-        <section class="bg-[#f6f1e7] rounded-xl shadow-sm border border-stone-200/90 p-5 sm:p-6 no-print">
+        <section id="lbl-constructor" class="bg-[#f6f1e7] rounded-xl shadow-sm border border-stone-200/90 p-5 sm:p-6 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
               <span class="text-[11px] font-semibold uppercase tracking-wider text-meat-600">Шаг 5</span>
@@ -2409,13 +2462,13 @@
             </div>
 
             <select id="lbl-label-size-preset" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-900 focus:border-meat-600 outline-none">
-              <option value="58x40">58 × 40 мм — Стандартная термоэтикетка</option>
-              <option value="58x60">58 × 60 мм — Удлинённая термоэтикетка</option>
-              <option value="75x120">75 × 120 мм — Крупная термоэтикетка (батоны / вакуум)</option>
-              <option value="100x150" selected>100 × 150 мм — A6 / термопринтер или 4 шт. на листе A4</option>
-              <option value="70x37">70 × 37 мм — Самоклейка A4 (24 шт. на лист)</option>
-              <option value="105x74">105 × 74 мм — Четверть A4 / A7 (8 шт. на лист)</option>
-              <option value="custom">Свой размер (задать ширину и высоту в мм)</option>
+              <option value="58x40" data-short-label="58 × 40 мм · термо">58 × 40 мм — Стандартная термоэтикетка</option>
+              <option value="58x60" data-short-label="58 × 60 мм · термо">58 × 60 мм — Удлинённая термоэтикетка</option>
+              <option value="75x120" data-short-label="75 × 120 мм · термо">75 × 120 мм — Крупная термоэтикетка (батоны / вакуум)</option>
+              <option value="100x150" data-short-label="100 × 150 мм · A6" selected>100 × 150 мм — A6 / термопринтер или 4 шт. на листе A4</option>
+              <option value="70x37" data-short-label="70 × 37 мм · A4">70 × 37 мм — Самоклейка A4 (24 шт. на лист)</option>
+              <option value="105x74" data-short-label="105 × 74 мм · A7">105 × 74 мм — Четверть A4 / A7 (8 шт. на лист)</option>
+              <option value="custom" data-short-label="Свой размер">Свой размер (задать ширину и высоту в мм)</option>
             </select>
 
             <!-- Поля для своего размера (показываются при выборе custom) -->
@@ -2433,7 +2486,7 @@
             <!-- Режим печати: 1 шт или размножить на лист A4 с метками реза -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-stone-200/80">
               <span class="text-[11px] font-medium text-stone-600">Режим печати:</span>
-              <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5 text-[11px]">
+              <div class="inline-flex rounded-lg bg-stone-200/70 p-0.5 text-[11px] lbl-print-modes">
                 <button type="button" id="lbl-print-mode-single" class="px-2.5 py-1 rounded-md font-semibold bg-white text-stone-900 shadow-xs cursor-pointer">
                   1 этикетка
                 </button>
@@ -2445,9 +2498,11 @@
           </div>
 
           <!-- ВЫКЛЮЧАТЕЛИ (ТУМБЛЕРЫ) ДЛЯ КАЖДОГО РАЗДЕЛА ЭТИКЕТКИ -->
-          <div class="mb-4">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-stone-800">Разделы на этикетке (вкл / выкл)</span>
+          <details class="lbl-config-details mb-4" open>
+            <summary class="text-xs font-bold text-stone-800 cursor-pointer flex items-center justify-between">
+              <span>Разделы на этикетке</span><span class="text-stone-400" aria-hidden="true">▾</span>
+            </summary>
+            <div class="flex items-center justify-end mb-2">
               <button type="button" id="lbl-btn-enable-all-sections" class="text-[11px] text-meat-600 hover:underline font-medium cursor-pointer">
                 Включить все
               </button>
@@ -2455,10 +2510,10 @@
             <div id="lbl-section-toggles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
               <!-- Рендерится из JS -->
             </div>
-          </div>
+          </details>
 
           <!-- Текстовые поля редактирования содержимого этикетки -->
-          <details class="group border-t border-stone-200 pt-3" open>
+          <details class="group border-t border-stone-200 pt-3 lbl-config-details" open>
             <summary class="text-xs font-bold text-stone-800 cursor-pointer list-none flex items-center justify-between select-none">
               <span>Тексты и реквизиты этикетки</span>
               <span class="text-stone-400 group-open:rotate-180 transition-transform">▼</span>
@@ -2575,7 +2630,7 @@
         </section>
 
         <!-- БЛОК ПРЕДПРОСМОТРА ЭТИКЕТКИ С МАСШТАБИРОВАНИЕМ ПОД МИЛЛИМЕТРЫ -->
-        <div>
+        <div id="lbl-preview-panel">
           <div class="flex items-center justify-between mb-2 px-1 no-print">
             <span class="text-xs font-semibold uppercase tracking-wider text-stone-600">Предпросмотр в масштабе</span>
             <span id="lbl-ruler-label" class="font-mono text-[11px] text-stone-500">100 × 150 мм (пропорция 1 : 1.50)</span>
@@ -9378,7 +9433,13 @@
       const stageEl = document.getElementById('lbl-preview-stage');
       const maxStageWidth = Math.min(390, (stageEl ? stageEl.clientWidth - 40 : 350));
       // Базовый масштаб: 3.4 px на 1 мм, но ограничиваем шириной контейнера
-      const pxPerMm = Math.min(3.5, Math.max(2.2, maxStageWidth / Math.max(dims.w, 85)));
+      const mobile = window.matchMedia('(max-width: 639px)').matches;
+      const previewCss = stageEl && getComputedStyle(stageEl);
+      const usableWidth = stageEl && stageEl.clientWidth
+        ? stageEl.clientWidth - parseFloat(previewCss.paddingLeft) - parseFloat(previewCss.paddingRight) : 260;
+      const pxPerMm = mobile
+        ? Math.min(3.5, Math.max(1, usableWidth) / dims.w)
+        : Math.min(3.5, Math.max(2.2, maxStageWidth / Math.max(dims.w, 85)));
       const visualW = Math.round(dims.w * pxPerMm);
       const visualH = Math.round(dims.h * pxPerMm);
 
@@ -9736,66 +9797,66 @@
             <input
               type="text"
               data-idx="${index}"
-              data-field="name"
+              data-field="name" aria-label="Ингредиент"
               value="${escapeHtml(item.name)}"
               class="w-full min-w-[140px] bg-transparent border-b border-transparent focus:border-meat-600 outline-none text-xs sm:text-sm font-medium ${item.edible ? 'text-stone-900' : 'text-stone-500 line-through'}"
             />
           </td>
-          <td class="py-2 px-2">
+          <td class="py-2 px-2" data-mobile-label="Вес, г">
             <input
               type="number"
               step="0.1"
               min="0"
               data-idx="${index}"
-              data-field="weight"
+              data-field="weight" aria-label="Вес, г"
               value="${item.weight}"
               class="w-20 rounded-lg border border-stone-200 focus:border-meat-600 px-2 py-1 text-xs font-mono text-right outline-none ${item.edible ? 'bg-white text-stone-900' : 'bg-stone-100 text-stone-400'}"
             />
           </td>
-          <td class="py-2 px-1.5">
+          <td class="py-2 px-1.5" data-mobile-label="Белки">
             <input
               type="number"
               step="0.1"
               min="0"
               max="100"
               data-idx="${index}"
-              data-field="p"
+              data-field="p" aria-label="Белки на 100 г"
               value="${item.p}"
               ${!item.edible ? 'disabled' : ''}
               class="w-14 rounded-lg border border-stone-200 focus:border-meat-600 px-1.5 py-1 text-xs font-mono text-center outline-none disabled:bg-stone-100 disabled:text-stone-400"
             />
           </td>
-          <td class="py-2 px-1.5">
+          <td class="py-2 px-1.5" data-mobile-label="Жиры">
             <input
               type="number"
               step="0.1"
               min="0"
               max="100"
               data-idx="${index}"
-              data-field="f"
+              data-field="f" aria-label="Жиры на 100 г"
               value="${item.f}"
               ${!item.edible ? 'disabled' : ''}
               class="w-14 rounded-lg border border-stone-200 focus:border-meat-600 px-1.5 py-1 text-xs font-mono text-center outline-none disabled:bg-stone-100 disabled:text-stone-400"
             />
           </td>
-          <td class="py-2 px-1.5">
+          <td class="py-2 px-1.5" data-mobile-label="Углеводы">
             <input
               type="number"
               step="0.1"
               min="0"
               max="100"
               data-idx="${index}"
-              data-field="c"
+              data-field="c" aria-label="Углеводы на 100 г"
               value="${item.c}"
               ${!item.edible ? 'disabled' : ''}
               class="w-14 rounded-lg border border-stone-200 focus:border-meat-600 px-1.5 py-1 text-xs font-mono text-center outline-none disabled:bg-stone-100 disabled:text-stone-400"
             />
           </td>
-          <td class="py-2 px-2 text-center">
+          <td class="py-2 px-2 text-center" data-mobile-label="Учитывать в БЖУ">
             <input
               type="checkbox"
               data-idx="${index}"
-              data-field="edible"
+              data-field="edible" aria-label="Учитывать в БЖУ"
               ${item.edible ? 'checked' : ''}
               title="Учитывать в массе продукта и БЖУ"
               class="w-4 h-4 accent-meat-600 rounded cursor-pointer"
@@ -10508,6 +10569,19 @@
         setTimeout(_rmPrintCls, 4000);
       });
 
+      const labelMobileLayout = window.matchMedia('(max-width: 639px)');
+      function applyLabelMobileLayout() {
+        document.querySelectorAll('#lbl-label-size-preset [data-short-label]').forEach(option => {
+          if (!option.dataset.fullLabel) option.dataset.fullLabel = option.textContent;
+          option.textContent = labelMobileLayout.matches ? option.dataset.shortLabel : option.dataset.fullLabel;
+        });
+        document.querySelectorAll('#sec-labels .lbl-config-details').forEach(details => {
+          details.open = !labelMobileLayout.matches;
+        });
+      }
+      applyLabelMobileLayout();
+      if (labelMobileLayout.addEventListener) labelMobileLayout.addEventListener('change', applyLabelMobileLayout);
+      else labelMobileLayout.addListener(applyLabelMobileLayout);
       window.addEventListener('resize', () => {
         updatePreviewAndPrintArea(calculateTotals());
       });
