@@ -4801,7 +4801,7 @@
       tab = active ? active.id.replace('sec-', '') : 'overview';
     }
     var toolMode = app.classList.contains('tool-mode');
-    titleEl.textContent = (toolMode ? TOOL_TITLES[tab] : BATCH_NAV_TITLES[tab]) || (camp && camp.name) || 'Пульт';
+    titleEl.textContent = (TOOL_TITLES[tab] || BATCH_NAV_TITLES[tab]) || (camp && camp.name) || 'Пульт';
     titleEl.title = !toolMode && camp ? camp.name : '';
   }
 
