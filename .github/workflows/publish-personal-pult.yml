@@ -1,0 +1,36 @@
+name: Publish personal Pult from main
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - .github/workflows/publish-personal-pult.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: personal-pult-production
+  cancel-in-progress: true
+jobs:
+  publish:
+    if: github.repository == 'tragadainfo-dotcom/pult' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send the exact committed frontend to the personal Pult
+        env:
+          PULT_RELEASE_TOKEN: ${{ secrets.PULT_RELEASE_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$PULT_RELEASE_TOKEN"
+          curl --silent --show-error --fail --max-time 30 \
+            "https://raw.githubusercontent.com/tragadainfo-dotcom/pult/${GITHUB_SHA}/index.html" \
+            --output /tmp/pult-index.html
+          printf 'Authorization: Bearer %s\n' "$PULT_RELEASE_TOKEN" |
+            curl --silent --show-error --fail-with-body --max-time 30 \
+              --request PUT --header @- \
+              --header 'Content-Type: text/html; charset=utf-8' \
+              --header "X-Pult-Commit: $GITHUB_SHA" \
+              --header "X-Pult-Run: $GITHUB_RUN_NUMBER" \
+              --data-binary @/tmp/pult-index.html \
+              'https://pult-aleksey-private.youngswordfish.chatgpt.site/api/frontend-release'
