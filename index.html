@@ -435,8 +435,15 @@
     padding-inline: 9px;
     white-space: nowrap;
   }
-  #topbar .mobile-menu-btn, #topbar #app-settings-btn,
+  #topbar .mobile-menu-btn, #topbar .topbar-home-btn, #topbar #app-settings-btn,
   #topbar .topbar-actions > [data-action="open-order-modal"] { min-height: 44px; flex-shrink: 0; }
+  #topbar .topbar-home-btn {
+    display: inline-flex;
+    width: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
   #app-settings-menu {
     width: min(315px, calc(100vw - 24px));
     min-width: 0;
@@ -508,6 +515,7 @@
     .sidebar [data-action="toggle-sidebar"] { display: none; }
     .mobile-menu-btn, .mobile-sidebar-close { display: inline-flex; }
     #topbar { padding: 6px max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left)); }
+    #topbar .topbar-context { gap: 6px !important; }
     #topbar .mobile-menu-btn, #topbar #app-settings-btn {
       width: 44px;
       padding: 0 !important;
@@ -1494,6 +1502,7 @@
         <div class="topbar-row">
           <div class="topbar-context" style="display:flex; align-items:center; gap:10px;">
             <button class="btn-secondary btn-sm mobile-menu-btn" type="button" data-action="toggle-mobile-sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Меню" title="Меню"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+            <button class="btn-secondary btn-sm topbar-home-btn" type="button" data-action="go-home" aria-label="На главную" title="На главную"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 9v11h13V9M9.5 20v-6h5v6"/></svg></button>
             <div class="topbar-context-text">
               <div class="topbar-title" style="display:flex; align-items:center; gap:8px;">
                 <span class="badge-plan badge" id="top-context-badge" style="background:var(--accent-red); color:#fff;">Партия</span>
@@ -6020,6 +6029,10 @@
     else if (action === 'open-new-campaign') openNewCampaignModal();
     else if (action === 'save-campaign') saveNewCampaign();
     else if (action === 'back-campaigns') backToCampaigns();
+    else if (action === 'go-home') {
+      backToCampaigns();
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    }
     else if (action === 'pull-from-price') pullPriceListIntoCampaign();
     else if (action === 'switch-tab') switchTab(btn.getAttribute('data-tab'), btn);
     else if (action === 'toggle-sidebar') toggleSidebar();
