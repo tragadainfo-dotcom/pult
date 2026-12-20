@@ -4559,6 +4559,10 @@
     return Object.keys(grouped).map(function(k) { return grouped[k]; });
   }
 
+  function fmtShoppingQuantity(row) {
+    return fmtKg(row.purchaseKg) + ' ' + (row.unit || 'кг');
+  }
+
   function renderShoppingList(camp, stats) {
     var box = document.getElementById('shopping-list-box');
     var counter = document.getElementById('shopping-counter');
@@ -4585,7 +4589,7 @@
               '<div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">Для: ' + escapeHtml(r.products.join(', ')) + '</div>' +
             '</div>' +
           '</div>' +
-          '<strong style="color:var(--accent-red); font-size:15px; white-space:nowrap;">' + fmtKg(r.purchaseKg) + ' кг</strong>' +
+          '<strong style="color:var(--accent-red); font-size:15px; white-space:nowrap;">' + escapeHtml(fmtShoppingQuantity(r)) + '</strong>' +
         '</label>'
       );
     }).join('');
@@ -4603,7 +4607,7 @@
     var lines = ['Список покупок — ' + camp.name + ' (запас +' + camp.bufferPercent + '%):'];
     rows.forEach(function(r) {
       var mark = purchased[r.key] ? '[x]' : '[ ]';
-      lines.push(mark + ' ' + r.raw + ' — ' + fmtKg(r.purchaseKg) + ' кг (' + r.products.join(', ') + ')');
+      lines.push(mark + ' ' + r.raw + ' — ' + fmtShoppingQuantity(r) + ' (' + r.products.join(', ') + ')');
     });
     var ta = document.createElement('textarea');
     ta.value = lines.join('\n');
