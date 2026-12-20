@@ -1013,6 +1013,7 @@
     font-weight: 700;
   }
   .shop-assort-table td.num, .shop-assort-table th.num { text-align: right; white-space: nowrap; }
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1551,6 +1552,51 @@
     background: var(--border-dark);
     margin: 6px 4px;
   }
+  /* Shared Pult controls and mobile order dialog */
+  .sb-brand { min-width:0; gap:8px; }
+  .sb-main-logo { width:auto; height:34px; flex:none; object-fit:contain; }
+  .sb-brand .hide-collapsed { min-width:0; }
+  .sb-brand .brand-title { overflow-wrap:anywhere; }
+  .sidebar.collapsed .sb-main-logo { display:none; }
+  .sidebar.mobile-open .sb-main-logo { display:block; }
+  :is(#cs-settings-btn,#topbar #app-settings-btn) { width:44px; height:44px; padding:0; }
+  .pult-action-icon { width:16px; height:16px; flex:none; }
+  :is(#sec-shopping,#sec-overview) .pult-action-icon { color:currentColor; }
+  #lbl-btn-add-row { font-size:12.5px; }
+  #modal-order .mo-footer { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+  body:has(#pult-cloud-gate) :is(.nav-item[data-tab="database"],#sec-database) { display:none !important; }
+  body:has(#pult-cloud-gate) #app-settings-menu #pult-cloud-banner :is(form,button) { border-radius:6px; }
+  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb) {
+    appearance:none;
+    -webkit-appearance:none;
+    display:inline-grid;
+    place-content:center;
+    width:18px !important;
+    height:18px !important;
+    padding:0 !important;
+    flex:0 0 18px;
+    border:1px solid #8b7b64;
+    border-radius:4px;
+    background:#fffdf8;
+    color:#fff;
+    cursor:pointer;
+    box-shadow:none;
+  }
+  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb):checked {
+    border-color:var(--accent-red);
+    background:var(--accent-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 8 3 3 6-6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+  }
+  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb):focus-visible {
+    outline:2px solid var(--accent-red); outline-offset:2px;
+  }
+  @media screen and (max-width:639px) {
+    #sec-labels :is(#lbl-btn-load-demo,#lbl-btn-clear-all,#lbl-btn-add-row,#lbl-btn-parse-recipe) { min-height:44px; }
+    #modal-order > .modal { display:flex; flex-direction:column; gap:10px; overflow:hidden; }
+    #modal-order .mo-scroll { overflow-y:auto; overscroll-behavior:contain; min-height:0; margin-top:0; padding:2px 3px 8px; }
+    #modal-order .mo-footer { position:static; flex-shrink:0; padding:10px 0 0; margin-top:0; }
+    :is(#modal-order,#sec-shopping,#sec-overview,#sec-issue,#sec-expenses,#modal-campaign) label:has(> :is(#mo-paid,#mo-at-cost,[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb)) {min-height:44px; padding-inline:5px;}
+    #sec-labels .lbl-mobile-links a { justify-content:center; }
+  }
 </style>
 </head>
 <body>
@@ -1575,7 +1621,7 @@
       <div style="display:flex; gap:10px; align-items:center;">
         <button class="btn-primary" type="button" data-action="bind-json">Открыть JSON</button>
         <div class="cs-gear-wrap">
-          <button class="cs-gear-btn" type="button" id="cs-settings-btn" data-action="toggle-cs-settings" title="Настройки базы JSON" aria-label="Настройки">
+          <button class="cs-gear-btn" type="button" id="cs-settings-btn" data-action="toggle-cs-settings" title="Настройки" aria-label="Настройки">
             <span style="width:19px; height:19px; display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
           </button>
           <div class="cs-settings-menu" id="cs-settings-menu">
@@ -1636,7 +1682,8 @@
     <aside class="sidebar" id="sidebar">
       <div>
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--border-dark);">
-          <div class="brand-mark">
+          <div class="brand-mark sb-brand">
+            <img class="sb-main-logo" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%2229%2029%20916%201195%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M624.5%2C1212.3C621.2%2C1212.2%20614.5%2C1211.6%20609.5%2C1211.1C604.5%2C1210.5%20595.1%2C1209.6%20588.5%2C1208.9C581.9%2C1208.3%20574.5%2C1207.2%20572.0%2C1206.5C569.5%2C1205.7%20565.2%2C1204.7%20562.5%2C1204.2C557.3%2C1203.2%20549.5%2C1201.3%20537.0%2C1197.9C532.9%2C1196.8%20526.8%2C1195.2%20523.5%2C1194.4C516.3%2C1192.5%20489.9%2C1184.4%20485.0%2C1182.6C473.3%2C1178.2%20470.2%2C1177.1%20467.8%2C1176.6C465.2%2C1176.0%20450.9%2C1169.8%20444.7%2C1166.5C443.1%2C1165.7%20441.3%2C1165.0%20440.7%2C1165.0C438.6%2C1165.0%20407.7%2C1148.9%20404.8%2C1146.3C402.3%2C1144.1%20399.8%2C1145.1%20397.4%2C1149.3C394.3%2C1154.9%20384.6%2C1164.5%20378.2%2C1168.4C358.5%2C1180.3%20320.6%2C1190.0%20293.1%2C1190.2C260.1%2C1190.4%20229.8%2C1182.4%20200.3%2C1165.8C180.2%2C1154.5%20169.0%2C1144.9%20152.2%2C1124.4C148.2%2C1119.4%20146.6%2C1114.0%20149.1%2C1114.0C174.0%2C1114.0%20197.3%2C1110.8%20209.5%2C1105.7C225.1%2C1099.2%20245.6%2C1081.7%20264.0%2C1059.0C299.8%2C1015.0%20319.1%2C997.0%20336.9%2C990.8C342.5%2C988.8%20345.5%2C988.5%20357.0%2C988.5C371.7%2C988.6%20372.3%2C988.7%20394.0%2C996.9C404.1%2C1000.7%20409.2%2C1002.9%20413.5%2C1005.2C414.6%2C1005.8%20418.1%2C1007.1%20421.2%2C1008.1C428.5%2C1010.3%20433.6%2C1009.5%20462.5%2C1001.9C468.5%2C1000.3%20474.6%2C999.0%20476.0%2C999.0C477.4%2C999.0%20483.4%2C997.6%20489.5%2C995.9C506.6%2C991.2%20515.6%2C989.8%20525.0%2C990.2C539.9%2C990.9%20553.2%2C998.8%20565.7%2C1014.5C569.4%2C1019.2%20574.8%2C1026.8%20577.5%2C1031.5C605.6%2C1079.1%20619.9%2C1100.3%20638.8%2C1122.4C650.6%2C1136.2%20655.5%2C1141.0%20670.0%2C1153.1C685.7%2C1166.2%20689.9%2C1169.2%20703.0%2C1175.9C720.8%2C1185.1%20724.9%2C1187.0%20727.0%2C1187.0C730.6%2C1187.0%20735.7%2C1189.7%20736.3%2C1191.9C737.0%2C1194.6%20735.7%2C1195.5%20728.5%2C1197.4C717.0%2C1200.6%20712.4%2C1201.8%20703.5%2C1204.4C684.1%2C1210.0%20651.9%2C1213.2%20624.5%2C1212.3ZM322.5%2C940.8C313.9%2C939.7%20312.0%2C938.8%20312.0%2C935.9C312.0%2C933.7%20312.0%2C933.7%20308.4%2C935.1C306.0%2C935.9%20304.7%2C935.7%20300.4%2C933.5C297.6%2C932.1%20294.0%2C929.6%20292.5%2C928.0C290.9%2C926.3%20289.0%2C925.0%20288.2%2C925.0C285.7%2C925.0%20270.2%2C908.9%20265.9%2C901.8C259.8%2C891.7%20257.2%2C884.5%20254.9%2C870.8C252.8%2C858.8%20252.8%2C858.2%20254.5%2C848.5C256.4%2C837.5%20261.9%2C823.1%20267.8%2C814.0C274.9%2C802.9%20290.9%2C788.5%20302.5%2C782.8C313.8%2C777.2%20321.4%2C775.6%20336.5%2C775.6C350.1%2C775.6%20350.8%2C775.7%20361.5%2C779.4C372.3%2C783.1%20379.8%2C787.2%20386.6%2C793.2C388.5%2C794.9%20390.0%2C796.9%20390.0%2C797.7C390.0%2C798.5%20391.2%2C799.5%20392.8%2C800.1C396.2%2C801.3%20404.0%2C810.2%20404.0%2C812.9C404.0%2C814.0%20403.0%2C816.0%20401.8%2C817.3C396.1%2C823.2%20393.3%2C826.6%20392.7%2C828.2C391.4%2C831.8%20393.9%2C829.8%20399.1%2C823.0C402.1%2C819.2%20405.0%2C816.1%20405.6%2C816.0C411.7%2C815.8%20420.9%2C845.4%20419.6%2C861.0C417.4%2C886.9%20410.5%2C903.4%20395.6%2C918.4C387.9%2C926.2%20373.4%2C936.0%20369.6%2C936.0C368.8%2C936.0%20365.9%2C936.8%20363.3%2C937.9C353.8%2C941.6%20338.4%2C942.7%20322.5%2C940.8ZM570.5%2C940.6C561.6%2C939.2%20556.0%2C936.8%20555.3%2C934.0C554.9%2C932.6%20554.1%2C932.3%20551.1%2C932.7C548.0%2C933.1%20546.8%2C932.7%20543.0%2C929.6C540.5%2C927.6%20537.1%2C925.3%20535.4%2C924.6C531.2%2C922.6%20522.5%2C914.6%20519.1%2C909.6C513.3%2C901.1%20508.1%2C890.1%20505.3%2C880.4C502.9%2C872.0%20502.5%2C868.7%20502.5%2C858.0C502.5%2C846.4%20502.8%2C844.7%20505.9%2C835.1C512.7%2C814.4%20531.4%2C792.3%20549.9%2C783.0C562.6%2C776.6%20572.9%2C774.6%20589.5%2C775.4C602.8%2C775.9%20611.7%2C778.4%20621.3%2C784.3C628.5%2C788.6%20635.8%2C794.7%20636.5%2C797.0C636.9%2C798.1%20638.0%2C799.0%20639.1%2C799.0C641.5%2C799.0%20646.7%2C804.3%20648.6%2C808.7C649.3%2C810.4%20651.0%2C812.6%20652.2%2C813.4C655.3%2C815.6%20662.8%2C828.6%20664.6%2C835.0C665.4%2C838.0%20666.7%2C841.9%20667.3%2C843.5C668.0%2C845.3%20668.5%2C851.6%20668.4%2C859.0C668.3%2C869.1%20667.9%2C872.9%20666.0%2C879.0C660.3%2C897.2%20652.5%2C910.1%20640.8%2C920.2C633.3%2C926.7%20623.9%2C933.0%20621.7%2C933.0C620.8%2C933.0%20619.9%2C933.4%20619.5%2C933.9C618.4%2C935.8%20602.7%2C940.2%20593.8%2C941.0C582.3%2C942.2%20580.5%2C942.1%20570.5%2C940.6ZM315.4%2C930.5C316.0%2C929.4%20317.0%2C928.1%20317.6%2C927.5C318.2%2C927.0%20319.1%2C925.8%20319.6%2C924.9C320.6%2C923.1%20326.2%2C916.1%20329.5%2C912.6C332.2%2C909.8%20362.4%2C871.6%20367.5%2C864.6C369.7%2C861.6%20372.6%2C857.5%20374.0%2C855.5C375.4%2C853.5%20380.0%2C847.3%20384.2%2C841.8C388.5%2C836.2%20391.8%2C831.4%20391.5%2C831.2C390.9%2C830.6%20388.0%2C833.0%20388.0%2C834.1C388.0%2C834.6%20387.1%2C836.0%20386.0%2C837.2C381.5%2C842.2%20380.1%2C843.8%20374.2%2C851.2C370.8%2C855.5%20368.0%2C859.2%20368.0%2C859.5C368.0%2C859.8%20365.3%2C863.5%20362.0%2C867.8C358.6%2C872.0%20355.3%2C876.4%20354.5%2C877.5C352.1%2C880.7%20343.8%2C891.4%20342.3%2C893.0C337.9%2C897.9%20324.0%2C916.1%20324.0%2C917.0C324.0%2C917.5%20323.6%2C918.0%20323.0%2C918.0C322.5%2C918.0%20321.4%2C919.2%20320.6%2C920.8C319.8%2C922.3%20317.5%2C925.2%20315.6%2C927.3C312.0%2C931.1%20311.0%2C933.5%20313.2%2C932.8C313.8%2C932.6%20314.8%2C931.5%20315.4%2C930.5ZM572.0%2C912.1C572.0%2C911.6%20575.0%2C908.0%20581.7%2C900.5C582.7%2C899.4%20585.4%2C896.1%20587.7%2C893.0C590.0%2C890.0%20592.4%2C886.8%20593.2%2C886.0C594.9%2C883.9%20606.2%2C869.1%20607.5%2C867.2C608.7%2C865.4%20610.1%2C863.6%20613.5%2C859.6C614.9%2C858.0%20616.0%2C856.3%20616.0%2C855.9C616.0%2C854.2%20614.0%2C855.0%20612.9%2C857.2C612.3%2C858.5%20611.1%2C860.2%20610.4%2C861.0C607.3%2C864.4%20604.0%2C868.8%20604.0%2C869.6C604.0%2C870.0%20603.3%2C871.0%20602.5%2C871.9C597.4%2C877.4%20593.0%2C882.6%20593.0%2C883.2C593.0%2C883.6%20591.6%2C885.4%20589.9%2C887.2C588.2%2C889.0%20586.1%2C891.6%20585.2%2C893.0C584.3%2C894.4%20582.7%2C896.1%20581.8%2C896.8C580.8%2C897.5%20580.0%2C898.8%20580.0%2C899.6C580.0%2C900.4%20579.6%2C901.0%20579.1%2C901.0C578.6%2C901.0%20576.7%2C903.1%20574.9%2C905.8C573.2%2C908.4%20570.9%2C911.1%20569.9%2C911.8C568.8%2C912.5%20568.0%2C913.7%20568.0%2C914.4C568.0%2C915.2%20567.3%2C916.0%20566.5%2C916.4C565.7%2C916.7%20565.0%2C917.7%20565.0%2C918.6C565.0%2C919.7%20566.1%2C919.0%20568.5%2C916.4C570.4%2C914.3%20572.0%2C912.4%20572.0%2C912.1ZM320.7%2C889.2C321.9%2C887.7%20325.1%2C883.8%20327.7%2C880.4C330.4%2C877.0%20333.3%2C873.5%20334.3%2C872.6C335.2%2C871.6%20336.0%2C870.4%20336.0%2C869.9C336.0%2C867.7%20333.9%2C869.4%20329.4%2C875.5C326.7%2C879.1%20322.8%2C883.9%20320.8%2C886.3C318.7%2C888.6%20317.0%2C890.8%20317.0%2C891.2C317.0%2C892.8%20318.6%2C891.9%20320.7%2C889.2ZM356.2%2C845.0C368.1%2C830.0%20372.6%2C823.8%20375.5%2C819.0C376.1%2C818.0%20377.2%2C816.5%20377.9%2C815.6C378.6%2C814.7%20378.9%2C814.0%20378.4%2C814.1C377.9%2C814.1%20376.5%2C815.3%20375.2%2C816.8C373.0%2C819.4%20349.4%2C849.4%20346.4%2C853.5C345.6%2C854.6%20343.2%2C857.8%20341.0%2C860.6C338.8%2C863.5%20337.0%2C866.4%20337.0%2C867.1C337.0%2C868.9%20339.9%2C865.5%20356.2%2C845.0ZM631.0%2C837.1C631.0%2C836.6%20631.9%2C835.1%20633.0%2C833.8C638.9%2C826.9%20643.2%2C820.8%20642.6%2C820.2C642.2%2C819.9%20641.6%2C820.0%20641.2%2C820.6C640.8%2C821.2%20637.9%2C824.8%20634.8%2C828.7C629.2%2C835.5%20627.9%2C838.0%20630.0%2C838.0C630.5%2C838.0%20631.0%2C837.6%20631.0%2C837.1ZM188.7%2C824.3C188.4%2C823.8%20187.4%2C809.4%20186.6%2C792.4C185.3%2C765.7%20184.5%2C746.0%20182.5%2C693.0C182.3%2C687.2%20181.7%2C671.1%20181.1%2C657.1C180.5%2C643.1%20180.3%2C629.6%20180.6%2C627.1C181.3%2C621.7%20180.6%2C620.9%20171.5%2C616.0C168.2%2C614.2%20163.0%2C611.2%20160.0%2C609.2C157.0%2C607.1%20151.5%2C603.7%20147.8%2C601.5C137.7%2C595.5%20124.4%2C586.1%20118.0%2C580.5C114.9%2C577.8%20110.0%2C573.5%20107.1%2C571.0C102.0%2C566.6%2084.0%2C547.0%2076.8%2C538.0C68.8%2C527.8%2057.9%2C509.3%2054.6%2C500.1C47.3%2C479.7%2044.6%2C469.3%2042.5%2C454.5C39.7%2C434.7%2041.4%2C406.2%2046.2%2C392.5C56.6%2C362.5%2069.9%2C342.1%2094.6%2C318.0C112.8%2C300.3%20127.7%2C291.1%20152.0%2C282.5C154.5%2C281.7%20162.1%2C279.8%20168.8%2C278.5C193.1%2C273.6%20213.6%2C275.9%20241.6%2C286.5C256.3%2C292.0%20264.0%2C296.0%20264.0%2C298.1C264.0%2C298.9%20261.1%2C299.0%20254.4%2C298.5C245.0%2C297.8%20221.2%2C299.2%20210.0%2C301.1C196.2%2C303.4%20183.7%2C307.7%20169.5%2C315.1C150.4%2C324.9%20138.8%2C333.8%20128.5%2C346.5C121.9%2C354.6%20112.0%2C372.4%20112.0%2C376.2C112.0%2C377.0%20111.4%2C378.4%20110.6%2C379.5C108.2%2C383.0%20104.9%2C397.2%20103.9%2C408.6C102.8%2C421.6%20104.0%2C441.8%20106.5%2C450.0C111.4%2C466.2%20115.5%2C475.1%20122.7%2C484.9C138.2%2C505.8%20160.6%2C521.2%20184.5%2C527.5C187.2%2C528.2%20190.8%2C529.3%20192.3%2C529.9C197.2%2C531.8%20213.1%2C534.0%20222.0%2C534.0C245.9%2C534.0%20268.2%2C525.6%20282.2%2C511.4C285.9%2C507.6%20289.5%2C503.2%20290.3%2C501.5C294.1%2C493.4%20295.1%2C491.2%20296.6%2C487.0C297.4%2C484.5%20299.5%2C477.8%20301.2%2C472.0C307.4%2C450.1%20308.8%2C446.5%20310.6%2C448.2C311.0%2C448.6%20311.8%2C454.0%20312.5%2C460.2C314.5%2C478.8%20318.4%2C489.3%20325.1%2C494.3L327.8%2C496.2L332.0%2C493.7C338.8%2C489.7%20345.6%2C482.4%20350.3%2C474.2C358.3%2C460.3%20375.6%2C418.1%20380.1%2C401.5C380.5%2C399.9%20384.5%2C388.0%20388.9%2C375.1C395.9%2C354.5%20397.3%2C351.3%20400.6%2C347.9C406.9%2C341.5%20408.7%2C342.7%20410.9%2C354.3C411.8%2C359.5%20412.4%2C369.7%20415.1%2C426.0C416.1%2C447.7%20417.5%2C461.2%20420.0%2C473.3C421.2%2C479.3%20422.2%2C481.2%20426.1%2C484.4C428.8%2C486.7%20430.0%2C487.0%20436.8%2C487.0C443.4%2C487.0%20445.1%2C486.6%20448.3%2C484.5C450.3%2C483.1%20452.3%2C480.8%20452.6%2C479.4C453.0%2C477.9%20453.0%2C470.2%20452.7%2C462.1C451.4%2C431.9%20456.7%2C415.7%20470.9%2C406.2C475.4%2C403.2%20477.5%2C402.5%20482.6%2C402.2C498.2%2C401.2%20503.6%2C408.6%20500.9%2C427.5C499.8%2C435.9%20497.7%2C440.4%20490.5%2C449.9C478.1%2C466.3%20475.8%2C470.3%20476.4%2C474.0C476.7%2C476.3%20478.2%2C478.6%20480.5%2C480.8L484.2%2C484.2L495.0%2C483.8C505.3%2C483.5%20506.0%2C483.4%20509.7%2C480.4C514.9%2C476.3%20518.1%2C469.2%20519.2%2C459.5C519.7%2C455.1%20520.5%2C448.4%20521.1%2C444.5C523.4%2C428.1%20523.9%2C422.3%20525.0%2C401.0C527.1%2C358.8%20527.7%2C351.9%20529.3%2C350.3C530.6%2C349.0%20530.9%2C349.2%20531.8%2C352.1C532.4%2C354.0%20533.6%2C359.3%20534.5%2C364.0C535.4%2C368.7%20537.0%2C376.4%20538.1%2C381.1C539.8%2C389.1%20541.9%2C401.8%20542.0%2C404.8C542.0%2C407.5%20545.6%2C405.7%20551.6%2C400.0C562.7%2C389.3%20576.2%2C384.9%20591.6%2C387.1C600.2%2C388.3%20608.9%2C392.1%20613.2%2C396.7C619.0%2C402.9%20622.2%2C417.5%20624.3%2C447.8C625.0%2C457.6%20625.9%2C465.1%20626.5%2C465.2C628.7%2C465.6%20640.0%2C445.5%20640.0%2C441.3C640.0%2C440.3%20640.6%2C438.6%20641.3%2C437.5C642.1%2C436.4%20643.2%2C433.7%20643.8%2C431.5C645.6%2C425.0%20648.2%2C417.6%20649.3%2C416.2C650.8%2C414.2%20666.4%2C414.6%20668.5%2C416.7C671.2%2C419.3%20669.9%2C425.6%20664.6%2C436.1C659.0%2C447.0%20658.9%2C449.6%20664.0%2C449.3C668.7%2C449.0%20673.3%2C450.6%20679.7%2C454.6C682.5%2C456.5%20685.5%2C458.0%20686.3%2C458.0C688.2%2C458.0%20690.3%2C455.4%20693.5%2C449.0C698.3%2C439.4%20706.3%2C428.0%20708.7%2C427.4C711.7%2C426.6%20719.9%2C431.7%20720.7%2C434.9C721.2%2C437.0%20719.5%2C443.3%20714.4%2C458.5C713.7%2C460.7%20712.1%2C466.7%20710.9%2C471.9C709.0%2C480.1%20708.9%2C482.0%20709.9%2C486.6C712.4%2C497.7%20721.4%2C502.4%20740.0%2C502.3C752.0%2C502.2%20759.8%2C500.6%20771.8%2C495.6C792.2%2C487.1%20805.8%2C475.0%20823.3%2C449.7C829.6%2C440.6%20831.3%2C437.0%20835.4%2C424.8C840.2%2C410.3%20841.1%2C404.8%20841.7%2C385.5C842.1%2C371.0%20841.9%2C367.2%20840.2%2C359.5C837.9%2C349.3%20835.3%2C341.2%20833.5%2C339.0C832.8%2C338.2%20831.5%2C336.1%20830.7%2C334.5C828.4%2C330.0%20820.0%2C320.5%20813.5%2C315.0C806.8%2C309.4%20789.6%2C300.6%20782.2%2C299.1C774.4%2C297.5%20762.8%2C297.8%20751.5%2C299.9C738.6%2C302.3%20736.2%2C303.1%20720.5%2C310.8C710.5%2C315.7%20708.0%2C317.1%20701.2%2C321.6C692.1%2C327.8%20690.9%2C327.4%20695.8%2C320.1C704.4%2C307.3%20720.7%2C292.9%20734.0%2C286.4C747.1%2C279.9%20758.9%2C277.0%20772.0%2C277.0C786.6%2C277.0%20798.5%2C279.8%20814.0%2C286.9C822.9%2C291.0%20842.2%2C306.0%20849.2%2C314.2C854.7%2C320.8%20861.0%2C329.5%20861.0%2C330.6C861.0%2C331.0%20861.6%2C332.1%20862.4%2C332.9C864.0%2C334.8%20867.1%2C342.7%20870.2%2C353.0C872.3%2C360.0%20872.5%2C362.3%20872.5%2C386.0C872.5%2C400.0%20872.1%2C416.3%20871.7%2C422.2C871.2%2C429.7%20871.3%2C433.0%20872.0%2C433.0C872.6%2C433.0%20875.9%2C430.6%20879.3%2C427.8C882.8%2C424.9%20892.8%2C416.6%20901.5%2C409.5C910.3%2C402.4%20920.2%2C394.0%20923.5%2C390.9C933.3%2C381.7%20937.2%2C381.0%20931.6%2C389.3C928.7%2C393.6%20912.6%2C413.5%20909.3%2C416.9C908.0%2C418.2%20904.4%2C422.7%20901.3%2C426.9C898.1%2C431.1%20889.6%2C442.1%20882.5%2C451.5C871.7%2C465.5%20863.6%2C477.3%20847.2%2C502.6C846.6%2C503.6%20845.4%2C505.6%20844.8%2C507.0C844.1%2C508.4%20842.1%2C511.7%20840.2%2C514.3C838.4%2C516.9%20836.5%2C520.1%20835.9%2C521.3C835.3%2C522.5%20833.8%2C525.3%20832.5%2C527.5C831.2%2C529.7%20829.2%2C533.1%20828.2%2C535.0C818.0%2C554.1%20816.0%2C558.0%20816.0%2C558.9C816.0%2C559.5%20814.3%2C563.7%20812.2%2C568.3C804.6%2C584.4%20798.1%2C602.2%20793.4%2C619.5C792.5%2C622.8%20791.2%2C627.8%20790.4%2C630.5C788.9%2C636.2%20787.0%2C645.0%20783.4%2C663.5C781.0%2C676.0%20779.3%2C679.9%20777.2%2C678.6C775.3%2C677.5%20770.8%2C661.4%20766.9%2C642.0C764.7%2C631.0%20764.3%2C606.5%20766.1%2C596.6C769.0%2C580.8%20779.9%2C550.2%20785.2%2C542.8C787.2%2C540.0%20785.4%2C539.6%20777.7%2C540.9C762.3%2C543.5%20750.6%2C544.0%20726.6%2C543.0C698.8%2C541.8%20694.1%2C541.0%20691.3%2C537.2C688.2%2C533.0%20684.9%2C525.0%20684.0%2C519.2C683.2%2C514.4%20679.9%2C508.0%20678.1%2C508.0C677.8%2C508.0%20676.1%2C509.1%20674.5%2C510.5C672.8%2C511.9%20668.4%2C515.2%20664.7%2C517.9C656.9%2C523.6%20653.4%2C524.5%20640.2%2C523.8C618.8%2C522.8%20609.7%2C511.3%20607.5%2C482.5C607.1%2C478.1%20606.4%2C473.1%20606.0%2C471.5C605.5%2C469.9%20604.6%2C463.8%20604.0%2C458.0C600.9%2C427.1%20595.8%2C416.5%20584.0%2C415.9C574.7%2C415.5%20573.1%2C415.9%20569.0%2C419.6C564.1%2C424.1%20562.4%2C429.2%20560.5%2C445.5C559.7%2C452.1%20558.8%2C458.5%20558.5%2C459.8C557.8%2C462.5%20555.8%2C476.4%20553.0%2C496.9C551.6%2C507.2%20550.5%2C511.8%20549.3%2C513.3C547.6%2C515.2%20546.6%2C515.2%20517.8%2C514.5C489.5%2C513.8%20465.7%2C514.5%20431.5%2C517.0C417.0%2C518.1%20384.1%2C521.8%20383.0%2C522.5C382.6%2C522.8%20377.8%2C523.6%20372.4%2C524.5C362.5%2C526.0%20352.7%2C528.2%20339.5%2C531.8C335.6%2C532.9%20330.0%2C534.5%20326.9%2C535.3C323.8%2C536.1%20319.9%2C537.5%20318.4%2C538.3C316.8%2C539.1%20314.2%2C540.0%20312.6%2C540.4C306.9%2C541.8%20283.4%2C554.0%20276.5%2C559.2C268.0%2C565.6%20268.2%2C564.6%20270.5%2C592.5C272.5%2C617.1%20273.2%2C622.7%20276.4%2C641.0C279.9%2C661.2%20280.5%2C663.0%20283.6%2C663.0C285.0%2C663.0%20287.3%2C662.4%20288.8%2C661.6C293.2%2C659.4%20321.6%2C650.1%20336.0%2C646.1C363.2%2C638.7%20372.9%2C636.4%20383.5%2C635.0C387.9%2C634.4%20393.0%2C633.6%20395.0%2C633.1C396.9%2C632.6%20401.6%2C631.9%20405.5%2C631.5C409.4%2C631.2%20416.8%2C630.1%20422.0%2C629.2C435.8%2C626.9%20501.6%2C626.9%20514.0%2C629.2C518.7%2C630.1%20525.6%2C631.1%20529.5%2C631.5C533.4%2C631.9%20539.2%2C632.7%20542.5%2C633.5C545.8%2C634.2%20551.0%2C635.1%20554.0%2C635.5C559.6%2C636.1%20563.9%2C637.0%20583.0%2C641.6C592.4%2C643.9%20608.1%2C648.0%20621.2%2C651.6C623.7%2C652.3%20626.8%2C653.3%20627.9%2C653.9C629.0%2C654.5%20630.7%2C655.0%20631.8%2C655.0C633.9%2C655.0%20661.4%2C664.1%20674.0%2C669.0C683.3%2C672.6%20686.4%2C674.8%20685.2%2C676.8C684.5%2C677.7%20682.1%2C677.8%20673.9%2C677.0C647.1%2C674.5%20635.6%2C674.0%20603.7%2C674.0C546.6%2C674.1%20489.7%2C678.9%20456.5%2C686.5C453.2%2C687.2%20448.2%2C688.2%20445.5%2C688.5C442.8%2C688.9%20435.8%2C690.7%20430.0%2C692.5C424.2%2C694.4%20414.4%2C697.3%20408.3%2C698.9C388.6%2C704.3%20368.0%2C711.5%20351.0%2C719.0C347.4%2C720.6%20340.4%2C723.5%20335.5%2C725.5C330.6%2C727.5%20324.2%2C730.2%20321.5%2C731.6C308.8%2C737.9%20287.4%2C749.3%20286.0%2C750.4C285.2%2C751.1%20282.2%2C752.9%20279.5%2C754.5C272.5%2C758.4%20246.0%2C776.2%20236.5%2C783.4C232.1%2C786.7%20225.2%2C792.3%20221.1%2C795.9C217.1%2C799.5%20210.5%2C805.1%20206.6%2C808.3C202.7%2C811.4%20197.2%2C816.5%20194.4%2C819.6C191.6%2C822.7%20189.0%2C824.8%20188.7%2C824.3ZM655.3%2C493.2C659.4%2C488.9%20661.2%2C485.9%20662.4%2C482.0C664.4%2C475.4%20664.4%2C475.1%20662.3%2C472.8C659.3%2C469.4%20655.1%2C470.5%20649.9%2C476.0C642.9%2C483.2%20640.4%2C492.9%20644.2%2C497.8C646.4%2C500.4%20649.7%2C499.0%20655.3%2C493.2ZM384.0%2C488.5C396.1%2C488.3%20398.1%2C488.0%20398.7%2C486.4C399.0%2C485.6%20398.8%2C483.9%20398.2%2C482.7C396.1%2C478.2%20395.8%2C476.2%20395.9%2C464.6C395.9%2C458.0%20395.5%2C448.5%20394.9%2C443.4C394.2%2C436.5%20394.2%2C433.5%20395.0%2C431.9C395.9%2C430.3%20395.9%2C429.5%20395.0%2C428.6C394.1%2C427.8%20393.6%2C427.8%20393.3%2C428.8C393.0%2C429.5%20391.8%2C431.1%20390.5%2C432.3C388.4%2C434.4%20384.2%2C446.2%20380.1%2C462.0C379.2%2C465.6%20377.5%2C470.1%20376.5%2C472.1C369.1%2C485.7%20369.5%2C484.6%20371.4%2C487.5C372.9%2C489.7%20373.6%2C490.0%20375.8%2C489.4C377.3%2C489.0%20381.0%2C488.6%20384.0%2C488.5ZM475.4%2C444.1C478.1%2C441.1%20484.0%2C428.9%20484.0%2C426.3C484.0%2C420.9%20477.2%2C422.4%20472.3%2C428.8C468.3%2C434.1%20466.4%2C440.4%20467.9%2C443.7C469.2%2C446.6%20473.0%2C446.8%20475.4%2C444.1ZM663.6%2C295.8C663.3%2C294.5%20663.0%2C292.3%20663.0%2C290.8C663.0%2C288.4%20656.8%2C267.7%20653.5%2C259.0C652.8%2C257.1%20651.3%2C253.0%20650.2%2C250.0C646.0%2C238.4%20641.8%2C227.7%20641.0%2C226.1C640.5%2C225.2%20637.7%2C219.6%20634.7%2C213.5C629.3%2C202.4%20624.8%2C194.7%20619.7%2C187.5C618.2%2C185.3%20615.5%2C181.2%20613.7%2C178.5C609.0%2C171.1%20601.9%2C163.9%20589.5%2C154.1C570.6%2C139.1%20550.8%2C128.3%20532.0%2C122.7C513.5%2C117.3%20508.1%2C116.5%20489.0%2C116.6C476.2%2C116.6%20469.6%2C117.1%20467.5%2C118.0C465.9%2C118.7%20462.0%2C119.8%20459.0%2C120.5C453.2%2C121.9%20446.4%2C124.2%20441.5%2C126.4C439.9%2C127.2%20436.0%2C128.8%20433.0%2C130.1C419.1%2C136.0%20387.4%2C155.9%20370.5%2C169.4C352.0%2C184.2%20325.3%2C212.7%20310.4%2C233.5C307.9%2C237.1%20305.4%2C240.0%20304.9%2C240.0C303.5%2C240.0%20303.8%2C233.2%20305.6%2C227.1C316.3%2C189.6%20327.6%2C164.3%20343.6%2C141.9C367.5%2C108.6%20387.2%2C91.0%20427.0%2C67.1C454.0%2C50.9%20468.5%2C45.5%20494.7%2C42.0C517.9%2C38.8%20551.7%2C44.1%20573.6%2C54.1C575.8%2C55.2%20577.9%2C56.0%20578.3%2C56.0C580.4%2C56.0%20596.1%2C64.4%20605.0%2C70.3C623.7%2C82.7%20640.5%2C96.9%20658.9%2C115.9C664.9%2C122.1%20676.0%2C136.2%20676.0%2C137.5C676.0%2C137.9%20677.1%2C139.6%20678.4%2C141.3C680.9%2C144.8%20685.4%2C152.7%20694.0%2C169.0C697.4%2C175.3%20703.2%2C188.4%20705.0%2C193.5C710.2%2C208.7%20711.9%2C214.2%20713.8%2C221.0C716.8%2C232.0%20720.7%2C249.4%20722.1%2C258.3C723.2%2C265.6%20723.2%2C266.3%20721.4%2C268.0C720.4%2C269.0%20712.3%2C273.5%20703.5%2C278.0C694.7%2C282.5%20683.0%2C288.8%20677.5%2C292.1C672.0%2C295.3%20666.8%2C298.0%20665.9%2C298.0C665.0%2C298.0%20664.0%2C297.0%20663.6%2C295.8Z%22%2F%3E%3Cpath%20d%3D%22M418%2C812%20Q462%2C780%20508%2C812%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E" width="40" height="52" alt="" aria-hidden="true" decoding="async">
             <div class="hide-collapsed">
               <div class="brand-title" id="sb-brand-title" style="font-size:15px;">ПО-ДОМАШНЕМУ</div>
               <div class="brand-sub" id="sb-brand-sub">Мастерская деликатесов</div>
@@ -1717,8 +1764,8 @@
             <button class="btn-secondary btn-sm topbar-details" type="button" data-action="grant-json-perm" id="app-perm-btn" style="display:none;" title="Выдать разрешение на запись в привязанный файл">Разрешить запись</button>
             <button class="btn-primary btn-sm topbar-details batch-only-btn" type="button" data-action="open-order-modal">+ Заказ</button>
             <div class="cs-gear-wrap" style="position:relative; display:inline-flex;">
-              <button class="btn-secondary btn-sm" type="button" id="app-settings-btn" data-action="toggle-app-settings" title="Настройки" aria-label="Настройки" style="display:inline-flex; align-items:center; justify-content:center; padding:5px 7px;">
-                <span style="width:16px; height:16px; display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
+              <button class="cs-gear-btn" type="button" id="app-settings-btn" data-action="toggle-app-settings" title="Настройки" aria-label="Настройки">
+                <span style="width:19px; height:19px; display:inline-flex;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
               </button>
               <div class="cs-settings-menu" id="app-settings-menu">
                 <div class="cs-settings-status topbar-panel-info">
@@ -1803,7 +1850,7 @@
             <div class="panel-head">
               <h2>Ассортимент, техкарты и цены за 1 кг</h2>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button class="btn-light" type="button" data-action="pull-from-price">🔄 Подтянуть из прайса</button>
+                <button class="btn-light" type="button" data-action="pull-from-price"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.4 8a7.4 7.4 0 0 1 12.3-2.8L20 8M4 16l2.3 2.8A7.4 7.4 0 0 0 18.6 16"/></svg> Подтянуть из прайса</button>
                 <button class="btn-primary" type="button" data-action="open-product-modal">+ Добавить позицию</button>
               </div>
             </div>
@@ -2970,7 +3017,7 @@
       <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-order">✕</button>
     </div>
     <input type="hidden" id="mo-edit-id" />
-    <div class="form-grid">
+    <div class="form-grid mo-scroll">
       <div class="form-row">
         <div>
           <label>Клиент</label>
@@ -3010,10 +3057,10 @@
         <label>Примечание</label>
         <input type="text" id="mo-note" placeholder="Необязательно" />
       </div>
-      <div class="mo-footer" style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+    </div>
+    <div class="mo-footer">
         <button class="btn-light" type="button" data-action="close-modal" data-modal="modal-order">Отмена</button>
         <button class="btn-primary" type="button" id="mo-submit-btn" data-action="save-order">Добавить заказ</button>
-      </div>
     </div>
   </div>
 </div>
@@ -4155,7 +4202,7 @@
           '<h2>' + escapeHtml(expCurProduct.name) + '</h2>' +
           '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
             '<button class="btn-light btn-sm" type="button" data-exp="home">← Назад</button>' +
-            '<button class="btn-primary btn-sm" type="button" data-exp="receipt">🧾 Чек</button>' +
+            '<button class="btn-primary btn-sm" type="button" data-exp="receipt"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-3-2-3 2-3-2-3 2V4zM9 9h6M9 13h6"/></svg> Чек</button>' +
           '</div>' +
         '</div>' +
         '<div class="form-row" style="margin-bottom:14px;">' +
@@ -4744,6 +4791,20 @@
     showToast('Партия удалена');
   }
 
+  var BATCH_NAV_TITLES = { overview:'Обзор', shopping:'Закупка', products:'Ассортимент', orders:'Заказы', issue:'Выдача', calendar:'Календарь', database:'Резервная копия' };
+  function updateAppTitle(tab, camp) {
+    var app = document.getElementById('app-screen');
+    var titleEl = document.getElementById('top-camp-name');
+    if (!app || !titleEl) return;
+    if (!tab) {
+      var active = app.querySelector('.section.active');
+      tab = active ? active.id.replace('sec-', '') : 'overview';
+    }
+    var toolMode = app.classList.contains('tool-mode');
+    titleEl.textContent = (toolMode ? TOOL_TITLES[tab] : BATCH_NAV_TITLES[tab]) || (camp && camp.name) || 'Пульт';
+    titleEl.title = !toolMode && camp ? camp.name : '';
+  }
+
   function switchTab(tab, btn) {
     document.querySelectorAll('.section').forEach(function(s) { s.classList.remove('active'); });
     document.querySelectorAll('.nav-item').forEach(function(n) { n.classList.remove('active'); });
@@ -4761,9 +4822,8 @@
     var appEl = document.getElementById('app-screen');
     if (appEl && appEl.classList.contains('tool-mode') && TOOL_TITLES[tab]) {
       setTopContextBadge(true);
-      var titleEl = document.getElementById('top-camp-name');
-      if (titleEl) titleEl.textContent = TOOL_TITLES[tab];
     }
+    updateAppTitle(tab, getActiveCampaign());
   }
 
   function toggleSidebar() {
@@ -4876,7 +4936,7 @@
     var camp = getActiveCampaign();
     if (!camp) { backToCampaigns(); return; }
     applyUiToggles();
-    document.getElementById('top-camp-name').textContent = camp.name;
+    updateAppTitle(null, camp);
     document.getElementById('top-camp-dates').textContent =
       'Готовка: ' + formatRuDate(camp.cookStart) + ' – ' + formatRuDate(camp.cookEnd) +
       ' • Основная выдача: ' + formatRuDate(camp.defaultDelivery) +
@@ -6232,7 +6292,9 @@
       var am = document.getElementById('app-settings-menu');
       if (am && am.classList.toggle('open')) {
         var hasCloudSettings = mountCloudSettings(am);
-        document.getElementById('mobile-panel-context').textContent = document.getElementById('top-camp-name').textContent;
+        var settingsCamp = getActiveCampaign();
+        var settingsToolMode = document.getElementById('app-screen').classList.contains('tool-mode');
+        document.getElementById('mobile-panel-context').textContent = !settingsToolMode && settingsCamp ? settingsCamp.name : document.getElementById('top-camp-name').textContent;
         document.getElementById('mobile-panel-dates').textContent = document.getElementById('app-screen').classList.contains('tool-mode') ? '' : document.getElementById('top-camp-dates').textContent;
         document.getElementById('mobile-panel-status').textContent = hasCloudSettings ? '' : document.getElementById('app-file-label').textContent;
       }
@@ -7991,7 +8053,7 @@
           '<h2>' + escapeHtml(expCurProduct.name) + '</h2>' +
           '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
             '<button class="btn-light btn-sm" type="button" data-exp="home">← Назад</button>' +
-            '<button class="btn-primary btn-sm" type="button" data-exp="receipt">🧾 Чек</button>' +
+            '<button class="btn-primary btn-sm" type="button" data-exp="receipt"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-3-2-3 2-3-2-3 2V4zM9 9h6M9 13h6"/></svg> Чек</button>' +
           '</div>' +
         '</div>' +
         '<div class="form-row" style="margin-bottom:14px;">' +
@@ -8607,10 +8669,10 @@
         '<div class="panel-head">' +
           '<h2>Общий свод закупки (+' + camp.bufferPercent + '% на мясо)</h2>' +
           '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
-            '<button class="btn-light btn-sm" type="button" data-shop="refresh">🔄 Обновить из расчёта</button>' +
-            '<button class="btn-light btn-sm" type="button" data-shop="copy">📋 Копировать</button>' +
-            '<button class="btn-light btn-sm" type="button" data-shop="reset">Сбросить отметки</button>' +
-            '<button class="btn-primary btn-sm" type="button" data-shop="receipt">🧾 Чек</button>' +
+            '<button class="btn-light btn-sm" type="button" data-shop="refresh"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.4 8a7.4 7.4 0 0 1 12.3-2.8L20 8M4 16l2.3 2.8A7.4 7.4 0 0 0 18.6 16"/></svg> Обновить из расчёта</button>' +
+            '<button class="btn-light btn-sm" type="button" data-shop="copy"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg> Копировать</button>' +
+            '<button class="btn-light btn-sm" type="button" data-shop="reset"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6v4h4M6 10a7 7 0 1 1 0 5"/></svg> Сбросить отметки</button>' +
+            '<button class="btn-light btn-sm" type="button" data-shop="receipt"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-3-2-3 2-3-2-3 2V4zM9 9h6M9 13h6"/></svg> Чек</button>' +
           '</div>' +
         '</div>' +
         '<div class="kpi-grid" style="margin-bottom:16px;">' +
