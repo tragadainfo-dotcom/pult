@@ -3089,6 +3089,7 @@
       bufferPercent: isNaN(bufVal) ? 20 : bufVal,
       purchasedItems: (c.purchasedItems && typeof c.purchasedItems === 'object') ? Object.assign({}, c.purchasedItems) : {},
       shoppingRows: Array.isArray(c.shoppingRows) ? c.shoppingRows.map(function(sr) { return Object.assign({}, sr); }) : [],
+      dismissedShoppingKeys: Array.isArray(c.dismissedShoppingKeys) ? c.dismissedShoppingKeys.filter(function(key) { return typeof key === 'string' && key.length > 0; }) : [],
       checklist: Array.isArray(c.checklist) ? c.checklist.map(function(ch, cIdx) {
         return { id: String(ch.id || ('chk_' + cIdx)), text: String(ch.text || ''), done: Boolean(ch.done) };
       }) : [],
@@ -4535,7 +4536,10 @@
    * Группировка потребности в сырье для списка покупок на партию.
    */
   function buildShoppingRows(camp, stats) {
-    if (typeof buildDetailedShoppingRawRows === 'function') return buildDetailedShoppingRawRows(camp, stats);
+    if (typeof buildDetailedShoppingRawRows === 'function') {
+      var hiddenKeys = Array.isArray(camp.dismissedShoppingKeys) ? camp.dismissedShoppingKeys : [];
+      return buildDetailedShoppingRawRows(camp, stats).filter(function(row) { return hiddenKeys.indexOf(row.key) === -1; });
+    }
     var grouped = {};
     stats.forEach(function(p) {
       if (!p.purchaseKg || p.purchaseKg <= 0) return;
