@@ -1642,7 +1642,8 @@
     #app-screen .main-wrap { height:100%; min-height:0; overflow:hidden; }
     #app-screen .main-wrap > .content { flex:1 1 0; min-height:0; overflow-y:auto; overscroll-behavior-y:contain; scroll-padding-block:8px; }
     html.mobile-sidebar-open #app-screen .main-wrap > .content { overflow-y:hidden; }
-    #topbar { flex-shrink:0; padding-top:max(6px,env(safe-area-inset-top)); }
+    #app-screen #topbar { display:none !important; }
+    #app-screen .main-wrap { padding-top:env(safe-area-inset-top, 0px); }
     #sec-calendar, #sec-calendar .cal-day, #sec-labels :is(#lbl-constructor,#lbl-preview-panel) { scroll-margin-top:0; }
     .pult-dock {
       display:grid !important; position:fixed; z-index:27;
@@ -1653,7 +1654,6 @@
       background:#24201d;
     }
     #campaign-screen .pult-dock { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    #app-screen:not(.tool-mode) .pult-dock { grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr) minmax(0,1fr); }
     .pult-dock-btn {
       display:grid; grid-template-rows:28px auto; align-content:center; justify-items:center; gap:2px;
       width:100%; min-width:0; min-height:54px; padding:2px 1px; border-radius:13px;
@@ -1665,8 +1665,8 @@
     .pult-dock-btn:is([aria-current],[aria-expanded="true"]) .pult-dock-icon { background:#4b3429; color:#ffda96; }
     .pult-dock-btn:focus-visible { outline:2px solid #f4ce88; outline-offset:-2px; }
     .pult-dock-btn:active { background:#3a3028; }
-    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-dock-menu,#home-dock-settings) { position:relative; }
-    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-dock-menu,#home-dock-settings)::after {
+    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-screen .pult-dock [data-action="go-home"],#home-dock-settings) { position:relative; }
+    body:has(#pult-cloud-retry:not([hidden]), #pult-cloud-remote:not([hidden])) :is(#app-screen .pult-dock [data-action="go-home"],#home-dock-settings)::after {
       content:'!'; position:absolute; top:2px; left:calc(50% + 14px); padding:2px 4px; border-radius:10px;
       color:#211b14; background:var(--accent-gold); font-size:10px; font-weight:800;
     }
@@ -1681,9 +1681,6 @@
     #sidebar .nav-list { margin-top:8px; gap:3px; }
     #sidebar .nav-item { min-height:44px; }
     #sidebar .mobile-sidebar-close { width:44px; min-height:44px; justify-content:center; }
-    #sidebar .pult-sheet-settings { display:block !important; margin-top:6px; }
-    .pult-sheet-settings-btn svg { width:20px; height:20px; display:block; margin:auto; color:var(--accent-gold); }
-    #app-mobile-settings #app-settings-menu { position:static; width:auto; margin:0 0 8px; max-height:none; box-shadow:none; }
     #home-mobile-settings #cs-settings-menu {
       position:fixed; top:auto;
       bottom:calc(var(--pult-dock-space) + 6px); right:max(10px,env(safe-area-inset-right));
@@ -1691,7 +1688,7 @@
       max-height:calc(100dvh - 100px); overflow-y:auto; overscroll-behavior:contain;
     }
     #home-mobile-settings #cs-settings-menu .pult-mobile-only { display:inline-flex !important; }
-    #home-mobile-settings #cs-settings-menu button, #app-mobile-settings #app-settings-menu button { min-height:44px; }
+    #home-mobile-settings #cs-settings-menu button { min-height:44px; }
     #toast-msg { bottom:calc(8px + var(--pult-dock-space)); }
     @media (max-width:359px) { .pult-dock-btn {font-size:10px;} }
   }
@@ -1801,9 +1798,6 @@
           <button class="btn-secondary btn-sm mobile-sidebar-close" type="button" data-action="close-mobile-sidebar" aria-label="Закрыть меню">×</button>
         </div>
 
-        <div class="cs-gear-wrap pult-mobile-only pult-sheet-settings" id="app-mobile-settings">
-          <button class="pult-sheet-settings-btn nav-item" id="sheet-settings-btn" type="button" data-action="toggle-app-settings" aria-controls="app-settings-menu" aria-expanded="false"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>Настройки</button>
-        </div>
         <nav class="nav-list">
           <div class="nav-tool-campaigns" id="nav-tool-campaigns"></div>
           <div class="tool-nav-divider"></div>
@@ -1859,7 +1853,6 @@
       <button type="button" class="pult-dock-btn" data-action="dock-tab" data-tab="overview" data-dock-tab="overview" data-dock-batch><span class="pult-dock-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"/><path d="M3.5 9h17M12 9v11"/></svg></span><span>Обзор</span></button>
       <button type="button" class="pult-dock-btn" data-action="dock-tab" data-tab="shopping" data-dock-tab="shopping" data-dock-batch><span class="pult-dock-icon"><svg class="brand-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5h14l-1.4 9a2 2 0 0 1-2 1.7H8.4a2 2 0 0 1-2-1.7L5 9.5Z"/><path d="M8.5 9.5 10.5 5M15.5 9.5 13.5 5"/><path d="M9.5 13.5v3.5M14.5 13.5v3.5" opacity=".65"/></svg></span><span>Закупка</span></button>
       <button type="button" class="pult-dock-btn" data-action="dock-tab" data-tab="orders" data-dock-tab="orders" data-dock-batch><span class="pult-dock-icon"><svg class="brand-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9 4.5a2 2 0 0 1 2-1.5h2a2 2 0 0 1 2 1.5v1.5H9V4.5Z"/><path d="M8.8 11.2h6.4M8.8 14.5h3.5"/><path d="m14.2 15.2 1.3 1.3 2.5-2.7"/></svg></span><span>Заказы</span></button>
-      <button type="button" class="pult-dock-btn" data-action="dock-tab" data-tab="calendar" data-dock-tab="calendar" data-dock-batch><span class="pult-dock-icon"><svg class="brand-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3.5v4M16 3.5v4"/><circle cx="12" cy="14.8" r="2" fill="currentColor" opacity=".85" stroke="none"/></svg></span><span>Календарь</span></button>
       <button type="button" class="pult-dock-btn" data-action="dock-tab" data-tab="price" data-dock-tab="price" data-dock-tool><span class="pult-dock-icon"><svg class="brand-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.8H5.5a1.8 1.8 0 0 0-1.8 1.8v6.1a1.8 1.8 0 0 0 .53 1.27l7.3 7.3a1.8 1.8 0 0 0 2.54 0l6.1-6.1a1.8 1.8 0 0 0 0-2.54l-7.3-7.3a1.8 1.8 0 0 0-1.27-.53Z"/><circle cx="8" cy="8" r="1.3"/></svg></span><span>Прайс</span></button>
       <button type="button" class="pult-dock-btn" data-action="dock-tab" data-tab="calc" data-dock-tab="calc" data-dock-tool><span class="pult-dock-icon"><svg class="brand-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><rect x="7.5" y="6.8" width="9" height="3.2" rx="0.8"/><path d="M8.5 13.5h1.5M14 13.5h1.5M8.5 17h1.5M14 17h1.5"/></svg></span><span>Расчёт</span></button>
       <button type="button" class="pult-dock-btn" data-action="dock-tab" data-tab="labels" data-dock-tab="labels" data-dock-tool><span class="pult-dock-icon"><svg class="brand-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 7.5 12 3.5l4.5 4v11.7a1.8 1.8 0 0 1-1.8 1.8H9.3a1.8 1.8 0 0 1-1.8-1.8V7.5Z"/><circle cx="12" cy="8.2" r="1.2"/><path d="M10 12.6h4M10 15.6h2.8" opacity=".75"/></svg></span><span>Этикетки</span></button>
@@ -4979,21 +4972,19 @@
   }
 
   function updateSettingsTrigger(menu, on) {
-    var trigger = document.getElementById(menu.id === 'cs-settings-menu' ? 'home-dock-settings' : 'sheet-settings-btn');
+    var trigger = document.getElementById(menu.id === 'cs-settings-menu' ? 'home-dock-settings' : 'app-settings-btn');
     if (trigger) trigger.setAttribute('aria-expanded',String(on));
   }
 
   function placeSettingsMenus() {
     var mobile = mobileSidebarViewport.matches;
-    ['home','app'].forEach(function(screen) {
-      var menu = document.getElementById(screen === 'home' ? 'cs-settings-menu' : 'app-settings-menu');
-      var container = document.getElementById(screen + (mobile ? '-mobile-settings' : '-desktop-settings'));
-      if (menu && container && menu.parentNode !== container) {
-        menu.classList.remove('open');
-        updateSettingsTrigger(menu,false);
-        container.appendChild(menu);
-      }
-    });
+    var menu = document.getElementById('cs-settings-menu');
+    var container = document.getElementById(mobile ? 'home-mobile-settings' : 'home-desktop-settings');
+    if (menu && container && menu.parentNode !== container) {
+      menu.classList.remove('open');
+      updateSettingsTrigger(menu,false);
+      container.appendChild(menu);
+    }
   }
 
   function setMobileSidebar(open) {
