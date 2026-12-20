@@ -1171,7 +1171,75 @@
     color: #5c554c;
   }
 
-  .lbl-mobile-links { display: none; }
+  .lbl-mobile-links, .price-mobile-sort { display: none; }
+
+  @media screen and (max-width: 639px) {
+    .content:has(> :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses).active) { padding: 10px; }
+    :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses) .panel-card { padding: 12px; min-width: 0; }
+    :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses) .panel-head { gap: 8px; }
+    :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses) .panel-head h2 { overflow-wrap: anywhere; }
+    :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses) :is(.btn-sm, .btn-primary, .btn-light) { min-height: 44px; }
+    :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses) :is(input:not([type="checkbox"]):not([type="file"]), select, textarea) {
+      min-width: 0 !important; max-width: 100%; font-size: 16px; min-height: 42px;
+    }
+    :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses) :is(.calc-filter-bar, .calc-product-bar) > div { min-width: 0; }
+    :is(#sec-price, #sec-calc, #sec-catalog, #sec-expenses) .calc-search-input { width: 100%; flex: 1 1 100%; }
+    :is(#sec-calc, #sec-catalog) .calc-select-lg { width: 100% !important; }
+    :is(#sec-calc, #sec-expenses) .calc-subbox { min-width: 0; padding: 10px; }
+    #sec-calc .calc-top-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    #sec-calc .calc-kpi-grid { gap: 6px; }
+    #sec-calc .calc-kpi-box { min-width: 0; padding: 8px; }
+    #sec-calc .calc-kpi-box .kpi-val { font-size: 16px; overflow-wrap: anywhere; }
+    #sec-calc .portion-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #sec-calc .portion-row input { width: 100%; }
+    #sec-calc .group-header-flex { flex-wrap: wrap; gap: 4px; }
+    #sec-catalog .calc-dropzone { display: none; }
+    #sec-price .price-mobile-sort {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px;
+      align-items: center; width: 100%;
+    }
+    #sec-price .price-mobile-sort select { width: 100% !important; }
+    #sec-price .price-mobile-sort button { min-width: 44px; }
+    :is(#sec-price, #sec-calc, #sec-catalog) .table-wrap { overflow-x: visible; }
+    :is(#sec-price, #sec-calc, #sec-catalog) .table-wrap :is(table, tbody) { display: block; width: 100%; }
+    :is(#sec-price, #sec-calc, #sec-catalog) .table-wrap thead { display: none; }
+    :is(#priceTbody, #calcTbody, #catalogTbody) tr {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px;
+      align-items: end; margin: 0 0 8px; padding: 10px;
+      border: 1px solid var(--border-light); border-radius: 9px;
+      background: #fffdf8;
+    }
+    :is(#priceTbody, #calcTbody, #catalogTbody) td {
+      display: block; min-width: 0; padding: 0; text-align: left; overflow-wrap: anywhere;
+      white-space: normal; border: 0;
+    }
+    :is(#priceTbody, #calcTbody, #catalogTbody) td[data-mobile-field]::before {
+      content: attr(data-mobile-field); display: block; color: var(--text-dark-muted);
+      font-size: 11px; font-weight: 600; line-height: 1.2; margin-bottom: 3px;
+    }
+    :is(#priceTbody, #calcTbody, #catalogTbody) td[colspan] { grid-column: 1 / -1; }
+    :is(#priceTbody, #calcTbody, #catalogTbody) tr > td:last-child:not([colspan]) { justify-self: end; }
+    :is(#priceTbody, #calcTbody, #catalogTbody) td:last-child:not([colspan]) button { min-width: 44px; }
+    :is(#calcTbody, #catalogTbody) td :is(input, select) { width: 100% !important; }
+    #priceTbody tr[data-open-prod] td:first-child { display: none; }
+    #priceTbody tr[data-open-prod] td:nth-child(2) { grid-column: 1 / -1; font-size: 15px; }
+    #priceTbody tr[data-open-prod] td:nth-child(5) { grid-column: 2; grid-row: 3; }
+    #priceTbody tr[data-open-prod] td:nth-child(6) { grid-column: 1; grid-row: 3; }
+    :is(#calcTbody, #catalogTbody) tr:not(.calc-group-row) td:first-child { grid-column: 1 / -1; }
+    #calcTbody tr[data-row-idx] td:nth-child(8) { grid-column: 1 / -1; }
+    #calcTbody tr[data-row-idx] td:last-child { grid-column: 2; }
+    #calcTbody .calc-group-row { background: var(--bg-card-alt); border: 0; padding: 6px 8px; }
+    #calcTbody .calc-group-row td { background: transparent; }
+    #sec-expenses .exp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px; }
+    #sec-expenses .exp-row > :last-child { grid-column: 1 / -1; }
+    #sec-expenses :is(.exp-row, .exp-item-card, .exp-irow) > * { min-width: 0; }
+    #sec-expenses .exp-item-card strong { overflow-wrap: anywhere; }
+    #sec-expenses .exp-item-card > button { flex-shrink: 0; }
+    #sec-expenses .exp-irow { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 38px); gap: 4px; }
+    #sec-expenses .exp-irow button { padding-inline: 0; justify-content: center; }
+    #sec-expenses .table-wrap td { white-space: normal; overflow-wrap: anywhere; }
+    #sec-expenses .table-wrap td.num { white-space: nowrap; }
+  }
   @media screen and (max-width: 639px) {
     .content:has(> #sec-labels.active) { padding: 10px; }
     #sec-labels .lbl-shell { padding: 12px !important; }
@@ -1199,6 +1267,7 @@
     #sec-labels label.lbl-toggle-item .lbl-toggle-text { white-space: normal; overflow: visible; }
     #sec-labels #lbl-btn-enable-all-sections { min-height: 44px; white-space: nowrap; }
     #sec-labels #lbl-preview-stage { padding: 10px; overflow: hidden; }
+    #sec-labels :is(#lbl-ruler-top, #lbl-label-preview-box) { max-width: 100%; }
     #sec-labels #lbl-ruler-label { text-align: right; }
     #sec-labels .lbl-ingredient-wrap { margin-inline: 0; overflow-x: visible; }
     #sec-labels .lbl-ingredient-wrap > div { display: block; padding: 0; }
@@ -1782,7 +1851,16 @@
               </div>
             </div>
             <div class="calc-filter-bar">
-              <input type="search" id="priceSearch" class="calc-search-input" placeholder="Поиск по названию товара...">
+              <input type="search" id="priceSearch" class="calc-search-input" placeholder="Поиск по названию товара..." aria-label="Поиск по прайсу">
+              <div class="price-mobile-sort">
+                <select id="priceMobileSort" class="calc-select-lg" aria-label="Сортировка прайса">
+                  <option value="index">По порядку</option><option value="name">По названию</option>
+                  <option value="saleKg">По цене за кг</option><option value="costKg">По себестоимости за кг</option>
+                  <option value="sale100">По цене за 100 г</option><option value="cost100">По себестоимости за 100 г</option>
+                  <option value="yieldPct">По выходу</option>
+                </select>
+                <button class="btn-light btn-sm" type="button" id="priceMobileDirection" aria-label="Поменять направление сортировки">↑</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table>
@@ -6897,14 +6975,14 @@
         }).join('');
 
         html += '<tr data-row-idx="' + idx + '">' +
-          '<td><select class="cell-select cell-item" data-field="name">' + buildCatalogOptionsHtml(r.name) + '</select></td>' +
-          '<td class="num"><input type="number" step="any" min="0" class="cell-input cell-qty" data-field="qty" value="' + (r.qty === null || r.qty === undefined ? '' : r.qty) + '"></td>' +
-          '<td><select class="cell-select cell-unit" data-field="unit">' + unitOpts + '</select></td>' +
-          '<td class="num">' + priceStr + '</td>' +
-          '<td>' + calcEsc(priceUnitStr) + '</td>' +
-          '<td class="num">' + costHtml + '</td>' +
-          '<td>' + (r.category ? '<span class="badge-cat">' + calcEsc(r.category) + '</span>' : '') + '</td>' +
-          '<td><input type="text" class="cell-input plain cell-comment" data-field="comment" value="' + calcEsc(r.comment || '') + '" placeholder="—"></td>' +
+          '<td data-mobile-field="Позиция"><select class="cell-select cell-item" data-field="name" aria-label="Позиция">' + buildCatalogOptionsHtml(r.name) + '</select></td>' +
+          '<td class="num" data-mobile-field="Количество"><input type="number" step="any" min="0" class="cell-input cell-qty" data-field="qty" aria-label="Количество" value="' + (r.qty === null || r.qty === undefined ? '' : r.qty) + '"></td>' +
+          '<td data-mobile-field="Единица"><select class="cell-select cell-unit" data-field="unit" aria-label="Единица ввода">' + unitOpts + '</select></td>' +
+          '<td class="num" data-mobile-field="Цена, ₽">' + priceStr + '</td>' +
+          '<td data-mobile-field="Ед. цены">' + calcEsc(priceUnitStr) + '</td>' +
+          '<td class="num" data-mobile-field="Стоимость, ₽">' + costHtml + '</td>' +
+          '<td data-mobile-field="Категория">' + (r.category ? '<span class="badge-cat">' + calcEsc(r.category) + '</span>' : '') + '</td>' +
+          '<td data-mobile-field="Комментарий"><input type="text" class="cell-input plain cell-comment" data-field="comment" aria-label="Комментарий" value="' + calcEsc(r.comment || '') + '" placeholder="—"></td>' +
           '<td><button type="button" class="btn-danger-light btn-sm" data-del-row="' + idx + '" title="Удалить строку">✕</button></td>' +
         '</tr>';
       });
@@ -6934,15 +7012,17 @@
       return (va - vb) * calcPriceSort.dir;
     });
 
+    c$('priceMobileSort').value = calcPriceSort.key;
+    c$('priceMobileDirection').textContent = calcPriceSort.dir === 1 ? '↑' : '↓';
     c$('priceTbody').innerHTML = list.map(function(item) {
       return '<tr class="clickable-row" data-open-prod="' + calcEsc(item.id) + '">' +
         '<td>' + item.index + '</td>' +
         '<td><strong>' + calcEsc(item.name) + '</strong></td>' +
-        '<td class="num">' + calcFmtRub(item.costKg) + '</td>' +
-        '<td class="num"><strong style="color:var(--accent-red);">' + calcFmtRub(item.saleKg) + '</strong></td>' +
-        '<td class="num">' + calcFmtRub(item.sale100) + '</td>' +
-        '<td class="num">' + calcFmtRub(item.cost100) + '</td>' +
-        '<td class="num">' + item.yieldPct.toFixed(1) + '%</td>' +
+        '<td class="num" data-mobile-field="Себестоимость за кг">' + calcFmtRub(item.costKg) + '</td>' +
+        '<td class="num" data-mobile-field="Цена за кг"><strong style="color:var(--accent-red);">' + calcFmtRub(item.saleKg) + '</strong></td>' +
+        '<td class="num" data-mobile-field="Цена за 100 г">' + calcFmtRub(item.sale100) + '</td>' +
+        '<td class="num" data-mobile-field="Себестоимость за 100 г">' + calcFmtRub(item.cost100) + '</td>' +
+        '<td class="num" data-mobile-field="Выход">' + item.yieldPct.toFixed(1) + '%</td>' +
         '<td><button type="button" class="btn-danger-light btn-sm" data-del-price-prod="' + calcEsc(item.id) + '" title="Удалить продукт">✕</button></td>' +
       '</tr>';
     }).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--text-dark-muted); padding:20px;">Ничего не найдено</td></tr>';
@@ -6966,11 +7046,11 @@
         return '<option value="' + u + '" ' + (item.unit === u ? 'selected' : '') + '>' + u + '</option>';
       }).join('');
       return '<tr data-cat-idx="' + item._idx + '">' +
-        '<td><input type="text" class="cell-input plain" style="width:100%;" data-cat-field="name" value="' + calcEsc(item.name) + '"></td>' +
-        '<td><select class="cell-select" data-cat-field="category">' + catOpts + '</select></td>' +
-        '<td class="num"><input type="number" step="any" min="0" class="cell-input" style="width:100px; text-align:right;" data-cat-field="price" value="' + item.price + '"></td>' +
-        '<td><select class="cell-select" data-cat-field="unit">' + unitOpts + '</select></td>' +
-        '<td><input type="text" class="cell-input plain" style="width:100%;" data-cat-field="comment" value="' + calcEsc(item.comment || '') + '"></td>' +
+        '<td data-mobile-field="Наименование"><input type="text" class="cell-input plain" style="width:100%;" data-cat-field="name" aria-label="Наименование" value="' + calcEsc(item.name) + '"></td>' +
+        '<td data-mobile-field="Категория"><select class="cell-select" data-cat-field="category" aria-label="Категория">' + catOpts + '</select></td>' +
+        '<td class="num" data-mobile-field="Цена, ₽"><input type="number" step="any" min="0" class="cell-input" style="width:100px; text-align:right;" data-cat-field="price" aria-label="Цена" value="' + item.price + '"></td>' +
+        '<td data-mobile-field="Единица цены"><select class="cell-select" data-cat-field="unit" aria-label="Единица цены">' + unitOpts + '</select></td>' +
+        '<td data-mobile-field="Комментарий"><input type="text" class="cell-input plain" style="width:100%;" data-cat-field="comment" aria-label="Комментарий" value="' + calcEsc(item.comment || '') + '"></td>' +
         '<td><button type="button" class="btn-danger-light btn-sm" data-del-cat="' + item._idx + '" title="Удалить">✕</button></td>' +
       '</tr>';
     }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--text-dark-muted); padding:20px;">Позиции не найдены</td></tr>';
@@ -7269,6 +7349,15 @@
     });
 
     c$('priceSearch').addEventListener('input', calcRenderPriceTab);
+    c$('priceMobileSort').addEventListener('change', function() {
+      calcPriceSort.key = this.value;
+      calcPriceSort.dir = 1;
+      calcRenderPriceTab();
+    });
+    c$('priceMobileDirection').addEventListener('click', function() {
+      calcPriceSort.dir *= -1;
+      calcRenderPriceTab();
+    });
     document.querySelectorAll('#sec-price th.sortable').forEach(function(th) {
       th.addEventListener('click', function() {
         var key = th.getAttribute('data-sort');
