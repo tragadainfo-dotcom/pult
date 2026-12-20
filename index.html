@@ -1703,8 +1703,10 @@
     #app-mobile-settings #app-settings-menu button { min-height:44px; }
     #home-mobile-settings #cs-settings-menu {
       position:fixed; top:auto;
-      bottom:calc(var(--pult-dock-space) + 6px); right:max(10px,env(safe-area-inset-right));
-      width:min(330px,calc(100vw - 20px)); min-width:0;
+      bottom:calc(var(--pult-dock-space) + 6px); inset-inline:0;
+      width:auto; min-width:0; max-width:none; box-sizing:border-box;
+      padding-left:max(12px,env(safe-area-inset-left));
+      padding-right:max(12px,env(safe-area-inset-right));
       max-height:calc(100dvh - 100px); overflow-y:auto; overscroll-behavior:contain;
     }
     #home-mobile-settings #cs-settings-menu .pult-mobile-only { display:inline-flex !important; }
