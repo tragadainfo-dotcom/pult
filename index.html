@@ -3268,78 +3268,43 @@
   <div class="modal" style="max-width:680px; max-height:92vh; display:flex; flex-direction:column;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
       <div>
-        <h3 style="margin:0;">Инструкция — ПУЛЬТ</h3>
-        <div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">Панель Управления Личным Товаром · кратко и по делу</div>
+        <h3 style="margin:0;">Как работать в «Пульте»</h3>
+        <div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">От заказа до закупки и выдачи</div>
       </div>
       <button class="btn-light btn-sm" type="button" data-action="close-help-modal" title="Закрыть">✕</button>
     </div>
 
-    <div class="help-modal-body">
-      <div class="help-sec-title">1. Стартовый экран</div>
-      <div class="help-shot">
-        <div class="help-shot-row">
-          <div><span class="help-pill">ПУЛЬТ</span> <strong style="margin-left:5px;">ПО-ДОМАШНЕМУ</strong></div>
-          <div style="display:flex; align-items:center; gap:5px;">
-            <span class="help-pin">1</span><span class="help-pill">Открыть JSON</span>
-            <span style="border:1px solid #4a423a; border-radius:4px; padding:1px 5px; color:#c69c53;">⚙</span><span class="help-pin">2</span>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between; border:1px solid #342f2a; border-radius:6px; padding:6px 8px; margin-bottom:6px;">
-          <div><strong style="color:#c69c53;">Партии</strong> <span class="help-pin">3</span> — карточки партий и кнопка <strong>+</strong></div>
-          <div><strong style="color:#c69c53;">Инструменты</strong> <span class="help-pin">4</span> — 5 разделов быстрого доступа</div>
-        </div>
-      </div>
-      <div class="help-legend">
-        <div class="help-legend-item"><span class="help-pin">1</span><span><strong>Открыть JSON</strong> — подключает файл базы.</span></div>
-        <div class="help-legend-item"><span class="help-pin">2</span><span><strong>Шестерёнка</strong> — «Компания и печать», статус и копия JSON.</span></div>
-        <div class="help-legend-item"><span class="help-pin">3</span><span><strong>Партии</strong> — вход в партию или создание новой (<strong>+</strong>).</span></div>
-        <div class="help-legend-item"><span class="help-pin">4</span><span><strong>Инструменты</strong> — запуск отдельно от партии.</span></div>
-      </div>
-      <div class="help-note"><strong>«Компания и печать»</strong> меняет только печатные формы (PDF-заказ, этикетки БЖУ, копируемый текст) и JSON. Название самого приложения остаётся <strong>«ПО-ДОМАШНЕМУ»</strong>.</div>
+    <div class="help-modal-body" style="font-size:13px; line-height:1.5;">
+      <h4 class="help-sec-title">1. Навигация</h4>
+      <p><strong>На главной:</strong> «Партии» открывает список партий, «Инструменты» работает отдельно от партии, «Настройки» открывает общие настройки и резервную копию.</p>
+      <p><strong>На телефоне внутри партии:</strong> внизу «Главная», «Обзор», «Закупка», «Заказы» и «Меню». В «Меню» находятся ассортимент, выдача и календарь. Общие настройки вынесены вниз меню в блок «Приложение». На компьютере разделы доступны в боковой панели.</p>
 
-      <div class="help-sec-title">2. Работа внутри партии</div>
-      <table class="help-table">
-        <thead><tr><th style="width:32%;">Раздел</th><th>Что в нём делать</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Обзор и закупка</strong></td><td>Выручка, затраты на сырьё (из закупки) и прибыль по партии.</td></tr>
-          <tr><td><strong>Закупка сырья</strong></td><td>Все ингредиенты и упаковка из рецептур (кроме воды и ресурсов). Сверху — сворачиваемые затраты <strong>по каждому ассортименту</strong>, снизу — редактируемый <strong>общий свод</strong>.</td></tr>
-          <tr><td><strong>Ассортимент и цены</strong></td><td>Позиции партии, плановый вес и цены продажи.</td></tr>
-          <tr><td><strong>Заказы клиентов</strong></td><td>Сводка в штуках (0,5 кг: заказано / выдано / остаток). Кнопка <strong>PDF</strong> сохраняет файл <code>Заказ_Клиент_ДД-ММ-ГГГГ.pdf</code>.</td></tr>
-          <tr><td><strong>Выдача и факт. вес</strong></td><td>Реальный вес, статус «Выдано» и галочка <strong>«По себестоимости»</strong>.</td></tr>
-          <tr><td><strong>Календарь и график</strong></td><td>Сроки готовки, посола и выдачи.</td></tr>
-          <tr><td><strong>База JSON</strong></td><td>Статус автозаписи и резервная копия.</td></tr>
-        </tbody>
-      </table>
-      <div class="help-note"><strong>По себестоимости:</strong> поставьте галочку в окне заказа или прямо в таблице «Выдача и факт. вес» — суммы и PDF пересчитаются автоматически.</div>
-      <div class="help-note"><strong>Как считаются затраты:</strong> граммы остаются в граммах, а сумма пересчитывается по единице цены из справочника (<code>г / 1000 × ₽/кг</code>, <code>мл / 1000 × ₽/л</code>). Над полем цены указана её единица. Лишние позиции в наличии можно удалить (запоминается), а вернуть — кнопкой <strong>«Обновить из расчёта»</strong>. Итог автоматически идёт в «Затраты на сырьё» и расчёт прибыли.</div>
-
-      <div class="help-sec-title">3. Отдельные инструменты</div>
-      <div class="help-shot">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <div><span class="help-pill-gold">Инструмент</span> <strong style="margin-left:5px;">Себестоимость</strong></div>
-          <div style="color:#a69d90; font-size:11px;">Сверху в боковом меню перечислены ваши <strong>Партии</strong> — клик сразу открывает нужную.</div>
-        </div>
-      </div>
-      <div class="help-two">
-        <div class="help-card"><strong>БЖУ из партии</strong><br>Показывает <strong>только запланированные позиции</strong> текущей партии (<em>«Запланировано в партии:»</em>).</div>
-        <div class="help-card red"><strong>БЖУ отдельно (Инструменты)</strong><br>Подтягивает <strong>всю общую базу из прайса</strong> (<em>«База из прайса:»</em>).</div>
-      </div>
-
-      <div class="help-sec-title">4. Этикетки БЖУ и калькулятор годности</div>
-      <ol style="font-size:12px; margin:4px 0 6px; padding-left:18px; line-height:1.45;">
-        <li>Выберите изделие и нажмите <strong>«Загрузить рецепт»</strong> — подтянутся состав, вес и КБЖУ.</li>
-        <li>В шаге 4 укажите <strong>дату изготовления</strong> — она синхронизируется с этикеткой.</li>
-        <li>Раскройте <strong>«Нормативные и расчётные данные»</strong>, чтобы проверить коэффициенты срока годности.</li>
-        <li>Включите нужные блоки переключателями и печатайте. Изготовитель берётся из <strong>«Компания и печать»</strong>.</li>
+      <h4 class="help-sec-title">2. Партия и заказы</h4>
+      <ol style="margin:6px 0 10px; padding-left:20px;">
+        <li>Создайте партию, задайте даты готовки и выдачи. Позиции можно добавить с нуля, выбрать из каталога или взять из предыдущей партии.</li>
+        <li>В «Ассортимент и цены» проверьте сырьё, цену, срок посола и кратность партии. Чтобы добавить фото, откройте «Изменить» → «Фото изделия» → «Сохранить позицию». Фото будет над описанием и подхватится при выборе того же изделия из каталога в новой партии.</li>
+        <li>В «Заказах» нажмите «+ Новый заказ», введите клиента, вес и дату выдачи. Кнопка «PDF» в строке заказа открывает предпросмотр документа для клиента.</li>
       </ol>
 
-      <div class="help-sec-title">5. Сохранение и JSON</div>
-      <ul style="font-size:12px; margin:4px 0 6px; padding-left:18px; line-height:1.45;">
-        <li><strong>Подключить файл:</strong> кнопка <strong>«Открыть JSON»</strong> на стартовом экране (Chrome / Edge).</li>
-        <li><strong>Автозапись:</strong> меню шестерёнки → <strong>«Разрешить автозапись»</strong>.</li>
-        <li><strong>Резервная копия:</strong> шестерёнка → <strong>«Скачать копию JSON»</strong>.</li>
-        <li><strong>После обновления файла:</strong> обновите вкладку с очисткой кэша (<code>Cmd+Shift+R</code> / <code>Ctrl+F5</code>).</li>
-      </ul>
+      <h4 class="help-sec-title">3. Закупка: сначала план, потом факт</h4>
+      <ol style="margin:6px 0 10px; padding-left:20px;">
+        <li><strong>До магазина:</strong> «Пульт» рассчитывает закупку по заказам и рецептурам. Запас добавляется на мясо, а не на соль, специи, сыр или семечки.</li>
+        <li><strong>После покупки:</strong> в «Закупке» найдите «Общий свод закупки», внесите реальное количество, единицу и цену. Отметьте «Куплено». Для второй покупки того же сырья есть «+ Докупка», для новой позиции есть «+ Добавить сверх расчёта».</li>
+        <li><strong>При пересчёте:</strong> «Обновить из расчёта» обновляет план и не стирает введённые количества и цены. Список покупок на «Обзоре» и «Копировать» берут цифры из общего свода. В «Чеке» в сумму попадают строки с заполненными количеством и ценой.</li>
+      </ol>
+      <div class="help-note"><strong>Пример:</strong> по рецептуре нужно 2,3 кг. Купили 2,45 кг и внесли этот вес в общий свод. В списке покупок и копии будет 2,45 кг, а в расчёте по изделиям останется план. Если семечки указаны в граммах, а цена за килограмм, сумма считается как вес в граммах ÷ 1000 × цена за кг.</div>
+
+      <h4 class="help-sec-title">4. График, выдача и деньги</h4>
+      <p><strong>Календарь и график:</strong> проверьте даты посола, готовки и выдачи. «Скачать весь график (.ics)» сохраняет файл, который можно открыть в календаре.</p>
+      <p><strong>Выдача и факт. вес:</strong> внесите реальный вес, проверьте статус выдачи и отметку оплаты. «По себестоимости» меняет расчёт заказа и документа для клиента.</p>
+      <div class="help-note"><strong>На «Обзоре»:</strong> фактическая выручка считается по введённому весу, а не по поступившим оплатам. «Прибыль» здесь равна выручке минус сумма закупки. Отдельный «Учёт расходов» в этот показатель не входит.</div>
+
+      <h4 class="help-sec-title">5. Инструменты</h4>
+      <p>«Прайс», «Себестоимость», «Справочник (CSV)», «Учёт расходов» и «БЖУ и этикетки» открываются с главной. В этикетках выберите изделие, нажмите «Загрузить рецепт», проверьте состав, вес, БЖУ и дату изготовления в предпросмотре. Изготовитель для печатных форм настраивается в «Компания и печать».</p>
+
+      <h4 class="help-sec-title">6. Сохранение и резервная копия</h4>
+      <p><strong>Личный «Пульт»:</strong> для общей базы открывайте одну и ту же личную версию на компьютере и телефоне. Если «Настройки» показали ошибку синхронизации или изменения с другого устройства, проверьте сообщение там, прежде чем править ту же партию ещё раз. Демо не является вашей рабочей базой.</p>
+      <p><strong>Резервная копия:</strong> «Главная» → «Настройки» → «Скачать копию JSON». Если работаете с локальным JSON, используйте «Открыть JSON». Автозапись в файл доступна только в поддерживающем её браузере и после разрешения.</p>
     </div>
 
     <div style="display:flex; justify-content:flex-end; margin-top:10px; padding-top:8px; border-top:1px solid #d8cfc0;">
