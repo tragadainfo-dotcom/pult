@@ -1822,8 +1822,8 @@
       scroll-padding-bottom:calc(var(--pult-dock-space) + 8px);
     }
     .pult-dock {
-      left:max(10px,env(safe-area-inset-left));
-      right:max(10px,env(safe-area-inset-right));
+      left:max(20px,calc(env(safe-area-inset-left, 0px) + 8px));
+      right:max(20px,calc(env(safe-area-inset-right, 0px) + 8px));
       bottom:calc(var(--pult-safe-bottom) + var(--pult-dock-gap));
       height:var(--pult-dock-height);
       padding:4px;
@@ -1898,7 +1898,7 @@
       }
     }
     @media (max-width:359px) {
-      .pult-dock {left:6px;right:6px;padding:4px 3px;}
+      .pult-dock {left:max(14px,calc(env(safe-area-inset-left, 0px) + 6px));right:max(14px,calc(env(safe-area-inset-right, 0px) + 6px));padding:4px 3px;}
       .pult-dock-btn {font-size:10px;}
     }
   }
