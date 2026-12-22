@@ -2104,12 +2104,11 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
 #pult-cloud-banner form button{min-height:44px;width:100%;border-radius:8px!important;border-color:var(--border-light)!important;padding:8px 12px!important}
 @media screen and (max-width:860px){
  #sec-orders.active{display:flex;flex-direction:column}
- #sec-orders .orders-list{order:-1}
  #sec-orders .orders-list .panel-head>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important;width:100%}
  #sec-orders #order-search{width:100%!important}
  #shop-tab-root{display:flex;flex-direction:column}
  #shop-tab-root [data-shop="more"]{white-space:nowrap;flex-shrink:0;min-width:94px}
- #shop-tab-root .shop-cost-summary{order:1;margin-top:12px;margin-bottom:0!important}
+ #shop-tab-root .shop-cost-summary{margin-top:12px;margin-bottom:0!important}
  #catalogTbody tr[data-cat-idx]{align-items:center}
  #catalogTbody tr[data-cat-idx] .cat-summary{display:block;grid-column:1/-1;justify-self:stretch}
  #catalogTbody tr[data-cat-idx]:not(.cat-open)>td:not(.cat-summary){display:none}
@@ -2139,6 +2138,69 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
  #sec-labels .lbl-ingredient-wrap td:nth-child(6){grid-column:1}
  #sec-labels .lbl-ingredient-wrap td:last-child:not([colspan]){grid-column:2;justify-self:end}
  #sec-labels .lbl-ingredient-wrap td:not(:first-child):not(:last-child)::before{font-size:12px}
+}
+</style>
+<style>
+/* Impeccable critique refinements: structure, hierarchy and safe actions. */
+.pult-batch-context{display:none;margin:0 0 8px;padding:0 3px;color:var(--text-muted);font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+#sec-overview #kpi-container{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:16px}
+.overview-metric-group{min-width:0;background:var(--glass-paper,var(--bg-card));color:var(--text-dark);border-radius:16px;padding:14px 16px}
+.overview-metric-group h2{font-size:15px;line-height:1.25;color:var(--text-dark);margin:0 0 12px;font-weight:800}
+.overview-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#kpi-container .overview-metrics .kpi-card{background:none;box-shadow:none;border:0;border-radius:0;padding:0;min-width:0}
+#kpi-container .overview-metrics .kpi-card+.kpi-card{border-left:1px solid var(--border-light);padding-left:16px}
+#kpi-container .kpi-label{letter-spacing:0;text-transform:none;font-size:13px;font-weight:700}
+#kpi-container .kpi-val{font-variant-numeric:tabular-nums;font-size:25px;line-height:1.2}
+#kpi-container .kpi-sub{line-height:1.35;font-size:12px}
+#sec-orders .orders-list .order-secondary{padding-inline:10px;justify-content:center;min-width:44px;background:transparent;box-shadow:none}
+#sec-orders .orders-list .order-edit{font-weight:800;justify-content:center}
+#sec-orders [data-action=delete-order]{color:var(--accent-red);background:transparent;box-shadow:none}
+#sec-calc .calc-product-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+#sec-calc :is(.calc-service-disclosure,.calc-product-disclosure,.calc-breakdown-disclosure){min-width:0}
+#sec-calc :is(.calc-service-disclosure,.calc-product-disclosure,.calc-breakdown-disclosure)>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;min-height:44px;padding:8px 10px;border:1px solid var(--border-light);border-radius:8px;font-size:13px;font-weight:700;color:var(--text-dark);list-style:none}
+#sec-calc summary::-webkit-details-marker{display:none}
+#sec-calc :is(.calc-service-disclosure,.calc-product-disclosure,.calc-breakdown-disclosure)>summary::after{content:'';border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;width:7px;height:7px;transform:rotate(45deg);margin-right:3px;flex-shrink:0}
+#sec-calc details[open]>summary::after{transform:rotate(225deg)}
+#sec-calc .calc-service-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+#sec-calc .calc-breakdown-disclosure{margin-top:8px}
+#sec-calc .calc-breakdown-disclosure[open]>summary{margin-bottom:10px}
+#sec-calc .calc-results-first .calc-kpi-box{border-left:1px solid var(--border-light)}
+#sec-calc .calc-results-first .calc-kpi-box .kpi-val{font-variant-numeric:tabular-nums}
+#calcModalBackdrop.pult-delete-confirm #calcModalConfirm{background:var(--accent-red);color:white}
+.pult-delete-confirm :is(#calcModalCancel,#calcModalConfirm){min-height:44px}
+@media screen and (max-width:860px){
+ #app-screen:not(.tool-mode) .pult-batch-context:not([hidden]){display:block}
+ #sec-catalog .calc-filter-bar{display:grid!important;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:8px}
+ #sec-catalog .calc-filter-bar>div:first-child{display:grid!important;grid-template-columns:minmax(0,1fr);width:100%;min-width:0!important;gap:8px!important}
+ #sec-catalog .calc-filter-bar>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px!important}
+ #sec-catalog .calc-filter-bar>div:last-child button{white-space:normal;justify-content:center;min-width:0;text-align:center;padding-inline:8px}
+ #sec-catalog #catSearch,#sec-catalog #catFilter{width:100%!important;max-width:none!important;min-width:0!important;min-height:44px}
+ #sec-orders #orders-tbody td:last-child:not([colspan]){grid-template-columns:minmax(0,1fr) repeat(3,44px);align-items:center;gap:6px}
+ #sec-orders .orders-list .order-secondary{padding:0}
+ #sec-orders .orders-list .order-edit{padding:8px 5px}
+ #sec-calc .calc-service-disclosure{width:100%}
+ #sec-calc .calc-product-bar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:12px;padding-bottom:10px}
+ #sec-calc .calc-product-bar>div:first-child{display:grid!important;grid-template-columns:minmax(0,1fr);gap:6px!important}
+ #sec-calc #productSelect{width:100%!important;min-width:0!important}
+ #sec-calc #validationPill{justify-self:start}
+ #sec-calc .calc-product-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #sec-calc .calc-product-actions>button{justify-content:center}
+ #sec-calc .calc-product-disclosure .calc-service-actions{display:grid}
+ #sec-calc .calc-service-actions button{white-space:normal;min-height:44px}
+}
+@media screen and (max-width:639px){
+ .overview-metric-group{padding:12px}
+ .overview-metric-group h2{margin-bottom:8px}
+ .overview-metrics{grid-template-columns:minmax(0,1fr);gap:0}
+ #kpi-container .overview-metrics .kpi-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'label value' 'sub value';column-gap:8px;align-items:center;padding:8px 0}
+ #kpi-container .overview-metrics .kpi-card+.kpi-card{border-left:0;border-top:1px solid var(--border-light);padding:8px 0}
+ #kpi-container .kpi-label{grid-area:label;font-size:13px}
+ #kpi-container .kpi-val{grid-area:value;font-size:20px;margin:0;text-align:right}
+ #kpi-container .kpi-sub{grid-area:sub;font-size:11.5px}
+ #sec-calc .calc-service-disclosure>summary{min-height:44px}
+ #sec-calc .calc-results-first .kpi-label{letter-spacing:0;text-transform:none;font-size:12px;line-height:1.3}
+ #sec-calc .calc-results-first .kpi-val{font-size:clamp(13px,3.8vw,16px);line-height:1.3}
+ #sec-calc .calc-results-first .kpi-sub{font-size:11.5px;line-height:1.3}
 }
 </style>
 </head>
@@ -2352,6 +2414,7 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
       </header>
 
       <main class="content">
+        <p id="mobile-batch-context" class="pult-batch-context no-print" hidden></p>
         <!-- Вкладка 1: Обзор, закупка, список покупок и чек-лист -->
         <section class="section active" id="sec-overview">
           <div class="kpi-grid" id="kpi-container"></div>
@@ -2424,27 +2487,6 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
 
         <!-- Вкладка 3: Заказы клиентов -->
         <section class="section" id="sec-orders">
-          <div class="panel-card orders-summary">
-            <div class="panel-head">
-              <h2>Заказано по позициям (фасовка 0,5 кг)</h2>
-              <span class="badge badge-plan" id="products-pieces-total-badge">0 шт.</span>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:52px;">№</th>
-                    <th>Позиция</th>
-                    <th style="text-align:right; width:130px;">Заказано, шт.</th>
-                    <th style="text-align:right; width:120px;">Выдано, шт.</th>
-                    <th style="text-align:right; width:130px;">Остаток, шт.</th>
-                  </tr>
-                </thead>
-                <tbody id="products-pieces-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-
           <div class="panel-card orders-list">
             <div class="panel-head">
               <h2>Заказы клиентов</h2>
@@ -2470,6 +2512,28 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
               </table>
             </div>
           </div>
+
+          <div class="panel-card orders-summary">
+            <div class="panel-head">
+              <h2>Заказано по позициям (фасовка 0,5 кг)</h2>
+              <span class="badge badge-plan" id="products-pieces-total-badge">0 шт.</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:52px;">№</th>
+                    <th>Позиция</th>
+                    <th style="text-align:right; width:130px;">Заказано, шт.</th>
+                    <th style="text-align:right; width:120px;">Выдано, шт.</th>
+                    <th style="text-align:right; width:130px;">Остаток, шт.</th>
+                  </tr>
+                </thead>
+                <tbody id="products-pieces-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
         </section>
 
         <!-- Вкладка 4: Выдача и фактический вес -->
@@ -2585,14 +2649,17 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
           <div class="panel-card">
             <div class="panel-head">
               <h2>Калькулятор себестоимости</h2>
-              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <details class="calc-service-disclosure">
+                <summary>Справочник и инструменты</summary>
+                <div class="calc-service-actions">
                 <span id="catalogStatusPill" class="calc-pill info">Справочник: встроенный</span>
                 <input type="file" id="csvFileInput" accept=".csv,.txt" class="hidden">
                 <button type="button" class="btn-light btn-sm" id="btnUploadCsv">Загрузить CSV</button>
                 <button type="button" class="btn-light btn-sm" id="btnDownloadCsv">Скачать Справочник.csv</button>
-                <button type="button" class="btn-light btn-sm" id="btnJumpToLabels" style="border-color:#c69c53; color:#7b5839;">🔖 Этикетка и БЖУ</button>
-                <button type="button" class="btn-light btn-sm" id="btnCalcHelp">? Инструкция</button>
-              </div>
+                <button type="button" class="btn-light btn-sm" id="btnJumpToLabels" style="border-color:#c69c53; color:#7b5839;"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h7l6 6-10 10-6-6V7z"/><circle cx="9" cy="9" r="1.5"/></svg> Этикетка и БЖУ</button>
+                <button type="button" class="btn-light btn-sm" id="btnCalcHelp">Инструкция</button>
+                </div>
+              </details>
             </div>
 
             <div class="calc-product-bar">
@@ -2601,15 +2668,48 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
                 <select id="productSelect" class="calc-select-lg"></select>
                 <span id="validationPill" class="calc-pill ok">Цены и единицы: порядок</span>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <div class="calc-product-actions">
                 <button type="button" class="btn-primary btn-sm" id="btnPasteRecipe">Вставить рецепт</button>
-                <button type="button" class="btn-light btn-sm" id="btnNewProduct">+ Новый</button>
-                <button type="button" class="btn-light btn-sm" id="btnDupProduct">Дублировать</button>
-                <button type="button" class="btn-danger-light btn-sm" id="btnDelProduct">Удалить</button>
+                <details class="calc-product-disclosure">
+                  <summary>Продукт</summary>
+                  <div class="calc-service-actions">
+                    <button type="button" class="btn-light btn-sm" id="btnNewProduct">+ Новый</button>
+                    <button type="button" class="btn-light btn-sm" id="btnDupProduct">Дублировать</button>
+                    <button type="button" class="btn-danger-light btn-sm" id="btnDelProduct">Удалить</button>
+                  </div>
+                </details>
               </div>
             </div>
 
             <div class="calc-top-grid">
+              <div class="calc-subbox calc-results-first">
+                <div class="calc-section-title"><span>Итоги расчёта</span></div>
+                <div class="calc-kpi-grid">
+                  <div class="calc-kpi-box">
+                    <div class="kpi-label">Себестоимость за 1 кг</div>
+                    <div class="kpi-val" id="outPerKgCost">0.00 ₽ / кг</div>
+                    <div class="kpi-sub" id="outBatchCost">Итого партия: 0.00 ₽</div>
+                  </div>
+                  <div class="calc-kpi-box gold">
+                    <div class="kpi-label">Реализация за 1 кг</div>
+                    <div class="kpi-val" id="outSalePerKgCost">0.00 ₽ / кг</div>
+                    <div class="kpi-sub" id="outSaleBatchCost">Итого реализация партии: 0.00 ₽</div>
+                  </div>
+                </div>
+
+                <details class="calc-breakdown-disclosure">
+                  <summary>Структура затрат и расчёт порции</summary>
+                  <div class="svg-bar-wrap" id="costBarSvgWrap" aria-label="Структура себестоимости"></div>
+                  <div class="cat-pills" id="catPills"></div>
+                <div class="portion-row">
+                  <label for="inpPortionWeight" style="margin:0; font-weight:700; color:var(--text-dark-muted);">Вес готового, г:</label>
+                  <input type="number" step="1" min="1" id="inpPortionWeight" class="calc-input">
+                  <span>Себест.: <strong id="outPortionCost">0.00 ₽</strong></span>
+                  <span>Реализ.: <strong id="outPortionSale">0.00 ₽</strong></span>
+                </div>
+                </details>
+              </div>
+
               <div class="calc-subbox">
                 <div class="calc-section-title">
                   <span>Параметры партии</span>
@@ -2647,31 +2747,6 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
                 </div>
               </div>
 
-              <div class="calc-subbox">
-                <div class="calc-section-title"><span>Итоги расчёта</span></div>
-                <div class="calc-kpi-grid">
-                  <div class="calc-kpi-box">
-                    <div class="kpi-label">Себестоимость за 1 кг</div>
-                    <div class="kpi-val" id="outPerKgCost">0.00 ₽ / кг</div>
-                    <div class="kpi-sub" id="outBatchCost">Итого партия: 0.00 ₽</div>
-                  </div>
-                  <div class="calc-kpi-box gold">
-                    <div class="kpi-label">Реализация за 1 кг</div>
-                    <div class="kpi-val" id="outSalePerKgCost">0.00 ₽ / кг</div>
-                    <div class="kpi-sub" id="outSaleBatchCost">Итого реализация партии: 0.00 ₽</div>
-                  </div>
-                </div>
-
-                <div class="svg-bar-wrap" id="costBarSvgWrap" aria-label="Структура себестоимости"></div>
-                <div class="cat-pills" id="catPills"></div>
-
-                <div class="portion-row">
-                  <label for="inpPortionWeight" style="margin:0; font-weight:700; color:var(--text-dark-muted);">Вес готового, г:</label>
-                  <input type="number" step="1" min="1" id="inpPortionWeight" class="calc-input">
-                  <span>Себест.: <strong id="outPortionCost">0.00 ₽</strong></span>
-                  <span>Реализ.: <strong id="outPortionSale">0.00 ₽</strong></span>
-                </div>
-              </div>
             </div>
 
             <div class="calc-section-title" style="margin-top:4px;">
@@ -2717,7 +2792,7 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
 
             <div class="calc-filter-bar">
               <div style="display:flex; flex-wrap:wrap; gap:8px; flex:1;">
-                <input type="search" id="catSearch" aria-label="Поиск по справочнику" class="calc-search-input" placeholder="Поиск по наименованию или комментарию...">
+                <input type="search" id="catSearch" aria-label="Поиск по справочнику" class="calc-search-input" placeholder="Поиск по справочнику">
                 <select id="catFilter" aria-label="Категория справочника" class="calc-select-lg" style="min-width:160px;">
                   <option value="">Все категории</option>
                   <option value="Сырьё">Сырьё</option>
@@ -3834,7 +3909,7 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
 </div>
 
 <!-- Модальное окно подтверждения (Калькулятор) -->
-<div id="calcModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+<div id="calcModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle" aria-describedby="calcModalBody">
   <div class="modal" style="max-width:460px;">
     <h3 id="calcModalTitle" style="margin-bottom:8px;">Подтверждение</h3>
     <p id="calcModalBody" style="color:var(--text-dark-muted); margin-bottom:12px;"></p>
@@ -5345,6 +5420,7 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     var route=event.state;if(!route||route.pult!==1)return;
     pultRestoringRoute=true;
     try{
+      if(document.getElementById('calcModalBackdrop').classList.contains('open'))closeCalcModal();
       document.querySelectorAll('.modal-backdrop.open,.cs-settings-menu.open').forEach(function(el){el.classList.remove('open'); if(el.classList.contains('cs-settings-menu'))updateSettingsTrigger(el,false);});
       setMobileSidebar(false);
       if(route.view==='tool'&&TOOL_TITLES[route.tab]){openTool(route.tab);}
@@ -5421,6 +5497,8 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     var toolMode = app.classList.contains('tool-mode');
     titleEl.textContent = (TOOL_TITLES[tab] || BATCH_NAV_TITLES[tab]) || (camp && camp.name) || 'Пульт';
     titleEl.title = !toolMode && camp ? camp.name : '';
+    var compactContext=document.getElementById('mobile-batch-context');
+    if(compactContext){compactContext.hidden=toolMode||!camp;compactContext.textContent=!toolMode&&camp?'Партия · '+camp.name:'';}
     updateDockState(tab);
   }
 
@@ -5740,6 +5818,7 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     totPlanRev = Math.round(totPlanRev);
 
     document.getElementById('kpi-container').innerHTML =
+      '<section class="overview-metric-group" aria-label="Производство"><h2>Производство</h2><div class="overview-metrics">' +
       '<div class="kpi-card">' +
         '<div class="kpi-label">Заказано клиентами</div>' +
         '<div class="kpi-val">' + fmtKg(totOrdered) + ' кг</div>' +
@@ -5754,7 +5833,8 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
         '<div class="kpi-label">Закупка сырья (+' + camp.bufferPercent + '% на мясо)</div>' +
         '<div class="kpi-val">' + fmtKg(totPurchase) + ' кг</div>' +
         '<div class="kpi-sub">С учётом термопотерь и обрези</div>' +
-      '</div>' +
+      '</div></div></section>' +
+      '<section class="overview-metric-group" aria-label="Финансы"><h2>Финансы</h2><div class="overview-metrics">' +
       '<div class="kpi-card">' +
         '<div class="kpi-label">Выручка (План / Факт)</div>' +
         '<div class="kpi-val">' + fmtRub(totPlanRev) + '</div>' +
@@ -5783,7 +5863,7 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
             '<div class="kpi-label">Прибыль (План / Факт)</div>' +
             '<div class="kpi-val" style="color:' + (planProfit >= 0 ? '#1b6b3a' : 'var(--accent-red)') + ';">' + fmtRub(planProfit) + '</div>' +
             '<div class="kpi-sub">По факту выдачи: ' + fmtRub(factProfit) + '</div>' +
-          '</div>'
+          '</div></div></section>'
         );
       })();
 
@@ -5962,10 +6042,10 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
           '<td data-batch-field="Дата выдачи">' + formatRuDate(o.deliveryDate) + '</td>' +
           '<td data-batch-field="Статус"><select data-role="order-status" data-id="' + escapeHtml(o.id) + '" style="padding:5px 8px; font-weight:600;">' + opts + '</select></td>' +
           '<td style="white-space:nowrap;">' +
-            '<button class="btn-primary btn-sm" type="button" data-action="order-pdf" data-id="' + escapeHtml(o.id) + '" title="Сформировать заказ в PDF">PDF</button> ' +
-            '<button class="btn-light btn-sm" type="button" data-action="edit-order" data-id="' + escapeHtml(o.id) + '" title="Редактировать заказ">Изменить</button> ' +
-            '<button class="btn-light btn-sm" type="button" data-action="gcal-order" data-id="' + escapeHtml(o.id) + '" title="Добавить выдачу в Google Календарь">GCal</button> ' +
-            '<button class="btn-light btn-sm" type="button" data-action="delete-order" data-id="' + escapeHtml(o.id) + '" title="Удалить заказ"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
+            '<button class="btn-light btn-sm order-edit" type="button" data-action="edit-order" data-id="' + escapeHtml(o.id) + '" title="Редактировать заказ">Изменить</button> ' +
+            '<button class="btn-light btn-sm order-secondary" type="button" data-action="order-pdf" data-id="' + escapeHtml(o.id) + '" title="Сформировать заказ в PDF" aria-label="Сформировать заказ в PDF"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h5M10 12h5m-5 4h5"/></svg></button> ' +
+            '<button class="btn-light btn-sm order-secondary" type="button" data-action="gcal-order" data-id="' + escapeHtml(o.id) + '" title="Добавить выдачу в Google Календарь" aria-label="Добавить выдачу в Google Календарь"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="15" rx="2"/><path d="M8 3v6m8-6v6M4 11h16m-12 5h3m2 0h3"/></svg></button> ' +
+            '<button class="btn-light btn-sm order-secondary" type="button" data-action="delete-order" data-id="' + escapeHtml(o.id) + '" title="Удалить заказ"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
           '</td>' +
         '</tr>'
       );
@@ -7165,7 +7245,12 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     } else if (action === 'open-tool') {
       openTool(btn.getAttribute('data-tab'));
     } else if (action === 'select-campaign') selectCampaign(btn.getAttribute('data-id'));
-    else if (action === 'delete-campaign') deleteCampaign(btn.getAttribute('data-id'));
+    else if (action === 'delete-campaign') {
+      var deleteId=btn.getAttribute('data-id'),deleteCamp=state.campaigns.find(function(c){return c.id===deleteId;});
+      if(!deleteCamp)return;
+      if(state.campaigns.length<=1){showToast('Нельзя удалить единственную партию');return;}
+      pultConfirmDelete('Удалить партию?', '«'+deleteCamp.name+'»: '+deleteCamp.products.length+' поз., '+deleteCamp.orders.length+' зак. Данные этой партии будут удалены.', function(){deleteCampaign(deleteId);});
+    }
     else if (action === 'open-new-campaign') openNewCampaignModal();
     else if (action === 'save-campaign') saveNewCampaign();
     else if (action === 'back-campaigns') backToCampaigns();
@@ -7201,21 +7286,26 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     else if (action === 'edit-product') openProductModal(btn.getAttribute('data-id'));
     else if (action === 'save-product') saveProduct();
     else if (action === 'delete-product') {
-      var pid = btn.getAttribute('data-id');
-      camp.products = camp.products.filter(function(x) { return x.id !== pid; });
-      persistState();
-      renderAll();
-      showToast('Позиция удалена');
+      var pid = btn.getAttribute('data-id'), pcid=camp.id;
+      var product=camp.products.find(function(p){return p.id===pid;});if(!product)return;
+      var linked=camp.orders.filter(function(o){return o.items.some(function(i){return i.productId===pid;});}).length;
+      pultConfirmDelete('Удалить позицию?', '«'+product.name+'» будет удалена из ассортимента партии.'+(linked?' Связанных заказов: '+linked+'. Проверьте их перед удалением.':''),function(){
+        var target=state.campaigns.find(function(c){return c.id===pcid;});if(!target)return;
+        target.products=target.products.filter(function(x){return x.id!==pid;});
+        persistState();renderAll();showToast('Позиция удалена');
+      });
     }
     else if (action === 'open-order-modal') openOrderModal('');
     else if (action === 'edit-order') openOrderModal(btn.getAttribute('data-id'));
     else if (action === 'save-order') saveOrder();
     else if (action === 'delete-order') {
-      var oid = btn.getAttribute('data-id');
-      camp.orders = camp.orders.filter(function(x) { return x.id !== oid; });
-      persistState();
-      renderAll();
-      showToast('Заказ удалён');
+      var oid=btn.getAttribute('data-id'),ocid=camp.id;
+      var order=camp.orders.find(function(o){return o.id===oid;});if(!order)return;
+      pultConfirmDelete('Удалить заказ?', 'Заказ клиента «'+order.customer+'» и его данные о выдаче будут удалены.',function(){
+        var target=state.campaigns.find(function(c){return c.id===ocid;});if(!target)return;
+        target.orders=target.orders.filter(function(x){return x.id!==oid;});
+        persistState();renderAll();showToast('Заказ удалён');
+      });
     }
     else if (action === 'fill-plan-weight') {
       var foid = btn.getAttribute('data-oid');
@@ -8191,7 +8281,13 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     URL.revokeObjectURL(url);
   }
 
-  var calcModalOnConfirm = null;
+  var calcModalOnConfirm = null, pultDeleteFocus=null;
+  function pultConfirmDelete(title,body,commit){
+    pultDeleteFocus=document.activeElement;
+    showCalcModal({title:title,body:body,confirmText:'Удалить',onConfirm:function(){closeCalcModal();commit();}});
+    c$('calcModalBackdrop').classList.add('pult-delete-confirm');
+    c$('calcModalCancel').focus({preventScroll:true});
+  }
   function showCalcModal(opts) {
     c$('calcModalTitle').textContent = opts.title || 'Подтверждение';
     c$('calcModalBody').textContent = opts.body || '';
@@ -8201,8 +8297,10 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     c$('calcModalBackdrop').classList.add('open');
   }
   function closeCalcModal() {
-    c$('calcModalBackdrop').classList.remove('open');
+    c$('calcModalBackdrop').classList.remove('open','pult-delete-confirm');
     calcModalOnConfirm = null;
+    if(pultDeleteFocus&&pultDeleteFocus.isConnected)pultDeleteFocus.focus({preventScroll:true});
+    pultDeleteFocus=null;
   }
 
   function openNewCalcProductModal() {
@@ -8466,11 +8564,13 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
       }
       var delBtn = e.target.closest('[data-del-cat]');
       if (!delBtn) return;
-      var idx = Number(delBtn.getAttribute('data-del-cat'));
-      if (pultCatalogOpen===calcCatalog[idx]) pultCatalogOpen=null;
-      calcCatalog.splice(idx, 1);
-      calcPersistAll();
-      calcRenderAll();
+      var idx=Number(delBtn.getAttribute('data-del-cat')), item=calcCatalog[idx];if(!item)return;
+      pultConfirmDelete('Удалить из справочника?', '«'+item.name+'» будет удалена из справочника цен.',function(){
+        var currentIdx=calcCatalog.indexOf(item);
+        if(currentIdx<0){showToast('Справочник обновился. Выберите позицию снова.');return;}
+        if(pultCatalogOpen===item)pultCatalogOpen=null;
+        calcCatalog.splice(currentIdx,1);calcPersistAll();calcRenderAll();
+      });
     });
 
     c$('btnAddCatItem').addEventListener('click', function() {
@@ -8525,6 +8625,11 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     c$('calcModalCancel').addEventListener('click', closeCalcModal);
     c$('calcModalConfirm').addEventListener('click', function() { if (calcModalOnConfirm) calcModalOnConfirm(); });
     c$('calcModalBackdrop').addEventListener('click', function(e) { if (e.target === c$('calcModalBackdrop')) closeCalcModal(); });
+    document.addEventListener('keydown',function(e){
+      if(!c$('calcModalBackdrop').classList.contains('pult-delete-confirm'))return;
+      if(e.key==='Escape'){e.preventDefault();closeCalcModal();}
+      if(e.key==='Tab'){e.preventDefault();var cancel=c$('calcModalCancel'),yes=c$('calcModalConfirm');(document.activeElement===cancel?yes:cancel).focus();}
+    });
   }
 
   // --- Разбор рецепта из текста ---
@@ -9575,7 +9680,6 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     }
 
     root.innerHTML =
-      assortHtml +
       '<div class="panel-card">' +
         '<div class="panel-head">' +
           '<h2>Общий свод закупки (+' + camp.bufferPercent + '% на мясо)</h2>' +
@@ -9635,7 +9739,7 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
           '<textarea id="shop-pl" rows="3" placeholder="Оболочка\nСпеции"></textarea>' +
           '<button class="btn-light btn-sm" type="button" data-shop="pasteList" style="margin-top:8px;">Добавить позиции</button>' +
         '</div>' +
-      '</div>';
+      '</div>' + assortHtml;
   }
 
   function renderShoppingTabReceipt(camp) {
@@ -9777,21 +9881,18 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
         renderShoppingTab();
       }
       else if (act === 'delRow') {
-        var drId = btn.getAttribute('data-id');
-        var targetRow = (camp.shoppingRows || []).find(function(r) { return r.id === drId; });
-        camp.shoppingRows = (camp.shoppingRows || []).filter(function(r) { return r.id !== drId; });
-        if (targetRow && !targetRow.extra && targetRow.key) {
-          var stillLeft = camp.shoppingRows.some(function(r) { return r.key === targetRow.key; });
-          if (!stillLeft) {
-            if (!Array.isArray(camp.dismissedShoppingKeys)) camp.dismissedShoppingKeys = [];
-            if (camp.dismissedShoppingKeys.indexOf(targetRow.key) === -1) {
-              camp.dismissedShoppingKeys.push(targetRow.key);
-            }
+        var drId=btn.getAttribute('data-id'),scid=camp.id;
+        var targetRow=(camp.shoppingRows||[]).find(function(r){return r.id===drId;});if(!targetRow)return;
+        pultConfirmDelete('Убрать из закупки?', '«'+targetRow.pos+'»: будет удалена эта строка и её введённые данные.',function(){
+          var target=state.campaigns.find(function(c){return c.id===scid;});if(!target)return;
+          var row=(target.shoppingRows||[]).find(function(r){return r.id===drId;});if(!row)return;
+          target.shoppingRows=(target.shoppingRows||[]).filter(function(r){return r.id!==drId;});
+          if(!row.extra&&row.key&&!target.shoppingRows.some(function(r){return r.key===row.key;})){
+            if(!Array.isArray(target.dismissedShoppingKeys))target.dismissedShoppingKeys=[];
+            if(target.dismissedShoppingKeys.indexOf(row.key)===-1)target.dismissedShoppingKeys.push(row.key);
           }
-        }
-        persistState();
-        renderShoppingTab();
-        if (targetRow) showToast('Убрано из закупки: ' + targetRow.pos);
+          persistState();renderShoppingTab();showToast('Убрано из закупки: '+row.pos);
+        });
       }
     });
 
@@ -12021,6 +12122,9 @@ body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
     _lblSelEl.addEventListener('focus', syncLabelCalcSelectDirect);
   }
 
+  var calcDetailsLayout=window.matchMedia('(min-width:921px)');
+  function setCalcBreakdownLayout(){var detail=document.querySelector('#sec-calc .calc-breakdown-disclosure');if(detail)detail.open=calcDetailsLayout.matches;}
+  setCalcBreakdownLayout();if(calcDetailsLayout.addEventListener)calcDetailsLayout.addEventListener('change',setCalcBreakdownLayout);
   var jumpLblBtn = document.getElementById('btnJumpToLabels');
   if (jumpLblBtn) {
     jumpLblBtn.addEventListener('click', function() {
