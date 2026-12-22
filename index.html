@@ -1740,6 +1740,173 @@
   }
   @media print { .pult-dock { display:none !important; } }
   @media (prefers-reduced-motion:reduce) { #sidebar {transition:none;} }
+
+  /* iOS-inspired glass: tinted chrome, translucent overlays, preserved brand palette. */
+  :root {
+    --glass-dark: rgba(36,30,26,.86);
+    --glass-light: rgba(246,241,231,.93);
+    --glass-rim: rgba(255,255,255,.20);
+    --glass-shadow: 0 14px 38px rgba(18,13,9,.30), inset 0 1px 0 rgba(255,255,255,.19);
+    --glass-blur: blur(24px) saturate(155%);
+  }
+  @media screen {
+    .sidebar {
+      background:linear-gradient(155deg,rgba(63,49,38,.53),transparent 54%),var(--bg-panel);
+      border-color:rgba(255,255,255,.08);
+    }
+    #topbar {
+      background:linear-gradient(165deg,rgba(72,56,42,.54),rgba(28,25,22,.98));
+      border-color:rgba(255,255,255,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .cs-gear-btn {
+      background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.025)),#25221f;
+      border-color:rgba(255,255,255,.16);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+      border-radius:12px;
+    }
+    .cs-settings-menu, .modal {
+      background:linear-gradient(148deg,rgba(255,255,255,.44),transparent 55%),var(--glass-light);
+      background-color:var(--bg-card);
+      border:1px solid rgba(255,255,255,.58);
+      border-radius:22px;
+      box-shadow:0 18px 48px rgba(15,11,8,.28),inset 0 1px 0 rgba(255,255,255,.72);
+    }
+    .modal-backdrop.open {
+      background:rgba(20,18,16,.48);
+    }
+    #toast-msg {
+      border-radius:18px;
+      background:linear-gradient(150deg,rgba(255,255,255,.10),transparent),var(--bg-panel);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:var(--glass-shadow);
+    }
+    @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+      .cs-settings-menu, .modal {
+        background:linear-gradient(148deg,rgba(255,255,255,.44),transparent 55%),var(--glass-light);
+        -webkit-backdrop-filter:var(--glass-blur);
+        backdrop-filter:var(--glass-blur);
+      }
+      .modal-backdrop.open {
+        -webkit-backdrop-filter:blur(5px) saturate(115%);
+        backdrop-filter:blur(5px) saturate(115%);
+      }
+      #toast-msg {
+        background:linear-gradient(150deg,rgba(255,255,255,.10),transparent),var(--glass-dark);
+        -webkit-backdrop-filter:var(--glass-blur);
+        backdrop-filter:var(--glass-blur);
+      }
+    }
+    /* Cards retain legible opaque paper surfaces; subtle glass-like bevel only. */
+    .panel-card {
+      box-shadow:0 8px 28px rgba(20,15,10,.15),inset 0 1px 0 rgba(255,255,255,.62);
+    }
+  }
+  @media screen and (max-width:860px) {
+    :root {
+      --pult-dock-height:64px;
+      --pult-dock-gap:10px;
+      --pult-dock-space:calc(var(--pult-dock-height) + 2 * var(--pult-dock-gap) + var(--pult-safe-bottom));
+    }
+    #campaign-screen,#app-screen,#app-screen .layout {
+      height:100vh;
+      height:100dvh;
+    }
+    #campaign-screen { padding-bottom:calc(var(--pult-dock-space) + 14px);scroll-padding-bottom:var(--pult-dock-space); }
+    #app-screen .main-wrap > .content {
+      padding-bottom:calc(var(--pult-dock-space) + 12px);
+      scroll-padding-bottom:calc(var(--pult-dock-space) + 8px);
+    }
+    .pult-dock {
+      left:max(10px,env(safe-area-inset-left));
+      right:max(10px,env(safe-area-inset-right));
+      bottom:calc(var(--pult-safe-bottom) + var(--pult-dock-gap));
+      height:var(--pult-dock-height);
+      padding:4px;
+      gap:2px;
+      border:0;
+      border-radius:28px;
+      background:transparent;
+      isolation:isolate;
+      overflow:visible;
+    }
+    /* The pseudo-layer blurs the scrolled content without creating a containing block
+       for the fixed settings menu nested inside the dock. */
+    .pult-dock::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      border-radius:inherit;
+      background:linear-gradient(155deg,rgba(255,255,255,.12),transparent 58%),#302822;
+      border:1px solid rgba(255,255,255,.26);
+      box-shadow:0 9px 28px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.09);
+    }
+    .pult-dock-btn {
+      min-height:54px;
+      border-radius:23px;
+      color:#f3e9db;
+      grid-template-rows:28px auto;
+      background:transparent;
+    }
+    .pult-dock-btn:is([aria-current],[aria-expanded="true"]) {
+      background:linear-gradient(160deg,rgba(255,224,172,.28),rgba(202,155,81,.12));
+      box-shadow:inset 0 1px 0 rgba(255,231,188,.34),inset 0 0 0 1px rgba(255,219,155,.15);
+      color:#ffe1a7;
+    }
+    .pult-dock-btn:is([aria-current],[aria-expanded="true"]) .pult-dock-icon {
+      background:transparent;color:inherit;
+    }
+    .pult-dock-btn:active {background:rgba(255,255,255,.13);}
+    #sidebar,#sidebar.collapsed {
+      width:min(calc(100% - 16px),570px);
+      bottom:calc(var(--pult-safe-bottom) + 8px);
+      max-height:calc(80dvh - var(--pult-safe-bottom));
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,.19);
+      background:linear-gradient(150deg,rgba(255,255,255,.09),transparent 50%),#2d2520;
+      box-shadow:0 18px 56px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.16);
+      padding:12px 14px 14px;
+    }
+    #sidebar.mobile-open {transform:translateY(0);}
+    #sidebar::before {background:rgba(255,255,255,.31);}
+    #sidebar .nav-item {border-radius:12px;}
+    #app-mobile-settings #app-settings-menu {border-radius:16px;}
+    #home-mobile-settings #cs-settings-menu {
+      bottom:calc(var(--pult-dock-space) + 2px);
+      left:max(8px,env(safe-area-inset-left));
+      right:max(8px,env(safe-area-inset-right));
+      max-height:calc(100dvh - var(--pult-dock-space) - 18px);
+      border-radius:22px;
+    }
+    #toast-msg {bottom:calc(8px + var(--pult-dock-space));}
+    @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))) {
+      .pult-dock::before {
+        background:linear-gradient(155deg,rgba(255,255,255,.14),transparent 58%),rgba(38,31,27,.81);
+        -webkit-backdrop-filter:blur(22px) saturate(155%);
+        backdrop-filter:blur(22px) saturate(155%);
+      }
+      #sidebar,#sidebar.collapsed {
+        background:linear-gradient(150deg,rgba(255,255,255,.09),transparent 50%),rgba(38,31,27,.92);
+        -webkit-backdrop-filter:var(--glass-blur);
+        backdrop-filter:var(--glass-blur);
+      }
+    }
+    @media (max-width:359px) {
+      .pult-dock {left:6px;right:6px;padding:4px 3px;}
+      .pult-dock-btn {font-size:10px;}
+    }
+  }
+  @media screen and (prefers-reduced-transparency:reduce) {
+    .pult-dock::before,#sidebar,#sidebar.collapsed {background:#302822;}
+    .cs-settings-menu,.modal {background:var(--bg-card);}
+    .pult-dock::before,#sidebar,#sidebar.collapsed,.cs-settings-menu,.modal,.modal-backdrop.open,#toast-msg {
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+    }
+  }
+
 </style>
 </head>
 <body>
