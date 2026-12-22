@@ -1902,6 +1902,26 @@
       .pult-dock-btn {font-size:10px;}
     }
   }
+  /* Mobile paint stability: one scrolling surface, no viewport-wide live blur. */
+  @media screen and (max-width:860px) {
+    html,body {
+      height:100%;
+      min-height:0;
+      overflow:hidden;
+      overscroll-behavior:none;
+      background-color:var(--bg-dark);
+    }
+    #app-screen,#app-screen .layout {overflow:hidden;}
+    #campaign-screen,#app-screen .main-wrap > .content {
+      overscroll-behavior-y:none;
+    }
+    /* Preserve the glass rim and tint without compositing a live backdrop on each scroll frame. */
+    .pult-dock::before {
+      background:linear-gradient(155deg,rgba(255,255,255,.14),transparent 58%),rgba(38,31,27,.92);
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+    }
+  }
   @media screen and (prefers-reduced-transparency:reduce) {
     .pult-dock::before,#sidebar,#sidebar.collapsed {background:#302822;}
     .cs-settings-menu,.modal {background:var(--bg-card);}
