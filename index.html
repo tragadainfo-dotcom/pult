@@ -1586,7 +1586,7 @@
   #modal-order .mo-footer { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
   body:has(#pult-cloud-gate) :is(.nav-item[data-tab="database"],#sec-database) { display:none !important; }
   body:has(#pult-cloud-gate) #app-settings-menu #pult-cloud-banner :is(form,button) { border-radius:6px; }
-  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb) {
+  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb,#sec-labels input[data-field="edible"]) {
     appearance:none;
     -webkit-appearance:none;
     display:inline-grid;
@@ -1602,11 +1602,11 @@
     cursor:pointer;
     box-shadow:none;
   }
-  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb):checked {
+  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb,#sec-labels input[data-field="edible"]):checked {
     border-color:var(--accent-red);
     background:var(--accent-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 8 3 3 6-6' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
   }
-  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb):focus-visible {
+  :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb,#sec-labels input[data-field="edible"]):focus-visible {
     outline:2px solid var(--accent-red); outline-offset:2px;
   }
   @media screen and (max-width:639px) {
@@ -1614,7 +1614,7 @@
     #modal-order > .modal { display:flex; flex-direction:column; gap:10px; overflow:hidden; }
     #modal-order .mo-scroll { overflow-y:auto; overscroll-behavior:contain; min-height:0; margin-top:0; padding:2px 3px 8px; }
     #modal-order .mo-footer { position:static; flex-shrink:0; padding:10px 0 0; margin-top:0; }
-    :is(#modal-order,#sec-shopping,#sec-overview,#sec-issue,#sec-expenses,#modal-campaign) label:has(> :is(#mo-paid,#mo-at-cost,[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb)) {min-height:44px; padding-inline:5px;}
+    :is(#modal-order,#sec-shopping,#sec-overview,#sec-issue,#sec-expenses,#modal-campaign) label:has(> :is(#mo-paid,#mo-at-cost,[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb,#sec-labels input[data-field="edible"])) {min-height:44px; padding-inline:5px;}
     #sec-labels .lbl-mobile-links a { justify-content:center; }
   }
 
@@ -2028,11 +2028,11 @@
       border-color:var(--accent-gold);
       box-shadow:0 0 0 2px rgba(198,156,83,.24),inset 0 1px 3px rgba(92,65,37,.06);
     }
-    :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb) {
+    :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb,#sec-labels input[data-field="edible"]) {
       border-radius:6px;
       box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 1px 3px rgba(70,49,25,.10);
     }
-    :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb):checked {
+    :is(#mo-paid,#mo-at-cost,[data-role="shop-toggle"],[data-role="check-stage"],[data-role="order-paid"],[data-role="order-at-cost"],[data-shop-f="done"],[data-exp-f="done"],.nc-pick-cb,#sec-labels input[data-field="edible"]):checked {
       box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 2px 4px rgba(125,28,17,.15);
     }
     .nav-item.active {
@@ -2094,6 +2094,52 @@
     }
   }
 
+</style>
+<style>
+/* Mobile UX audit: existing palette, layout and data model retained. */
+#catalogTbody .cat-summary{display:none}
+body:has(#pult-cloud-gate) #cs-file-status{display:none!important}
+#pult-cloud-banner .pult-cloud-counts{display:block;color:#6b5b48;font-size:12px}
+#pult-cloud-banner form{margin:0}
+#pult-cloud-banner form button{min-height:44px;width:100%;border-radius:8px!important;border-color:var(--border-light)!important;padding:8px 12px!important}
+@media screen and (max-width:860px){
+ #sec-orders.active{display:flex;flex-direction:column}
+ #sec-orders .orders-list{order:-1}
+ #sec-orders .orders-list .panel-head>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important;width:100%}
+ #sec-orders #order-search{width:100%!important}
+ #shop-tab-root{display:flex;flex-direction:column}
+ #shop-tab-root [data-shop="more"]{white-space:nowrap;flex-shrink:0;min-width:94px}
+ #shop-tab-root .shop-cost-summary{order:1;margin-top:12px;margin-bottom:0!important}
+ #catalogTbody tr[data-cat-idx]{align-items:center}
+ #catalogTbody tr[data-cat-idx] .cat-summary{display:block;grid-column:1/-1;justify-self:stretch}
+ #catalogTbody tr[data-cat-idx]:not(.cat-open)>td:not(.cat-summary){display:none}
+ #catalogTbody tr[data-cat-idx] .cat-expand{background:none;border:0;text-align:left;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px;min-height:44px;color:var(--text-dark);cursor:pointer}
+ #catalogTbody .cat-expand span{display:grid;min-width:0;gap:4px;overflow-wrap:anywhere}
+ #catalogTbody .cat-expand small{font-size:12px;color:var(--text-dark-muted)}
+ #catalogTbody .cat-open .cat-expand svg{transform:rotate(90deg)}
+ #catalogTbody tr[data-cat-idx] td:nth-child(2),#catalogTbody tr[data-cat-idx] td:nth-child(6){grid-column:1/-1}
+ #catalogTbody tr[data-cat-idx] td:last-child{grid-column:2}
+ :is(#app-screen,#campaign-screen,.modal-backdrop) :is(.btn-primary,.btn-light,.btn-secondary,.btn-danger-light,.cat-expand){min-height:44px}
+ :is(#app-screen,#campaign-screen,.modal-backdrop) button:has(>svg.pult-action-icon:only-child){min-width:44px}
+ :is(#app-screen,.modal-backdrop) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]),select){min-height:44px;font-size:16px}
+ :is(#app-screen,.modal-backdrop) label:has(>input[type=checkbox]):not(.lbl-toggle-item){min-height:44px;align-items:center}
+ :is(#app-screen,.modal-backdrop) input[type=checkbox]:not(.lbl-toggle-item input){accent-color:var(--accent-red)}
+ #sec-labels .lbl-ingredient-wrap input[data-field=edible]{width:24px!important;height:24px!important}
+ #sec-labels :is(select,input:not([type=checkbox]):not([type=range]):not([type=radio]):not([type=hidden]),textarea){min-height:44px!important;font-size:16px!important}
+ #sec-labels :is(button.btn-light,button.btn-primary,button.btn-danger-light){min-height:44px}
+ #sec-labels .lbl-ingredient-wrap td input:not([type=checkbox]){min-height:44px!important;padding-inline:8px}
+ #sec-labels label.lbl-toggle-item:focus-within{outline:2px solid var(--accent-red);outline-offset:2px}
+}
+@media screen and (max-width:359px){
+ #sec-orders .orders-list .panel-head>div{grid-template-columns:minmax(0,1fr)}
+ #sec-orders .orders-list .panel-head [data-action="open-order-modal"]{justify-content:center}
+}
+@media screen and (max-width:639px){
+ #sec-labels .lbl-ingredient-wrap tr{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #sec-labels .lbl-ingredient-wrap td:nth-child(6){grid-column:1}
+ #sec-labels .lbl-ingredient-wrap td:last-child:not([colspan]){grid-column:2;justify-self:end}
+ #sec-labels .lbl-ingredient-wrap td:not(:first-child):not(:last-child)::before{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -2195,7 +2241,7 @@
             </div>
           </div>
           <button class="btn-secondary btn-sm" type="button" data-action="toggle-sidebar" title="Свернуть/развернуть меню">☰</button>
-          <button class="btn-secondary btn-sm mobile-sidebar-close" type="button" data-action="close-mobile-sidebar" aria-label="Закрыть меню">×</button>
+          <button class="btn-secondary btn-sm mobile-sidebar-close" type="button" data-action="close-mobile-sidebar" aria-label="Закрыть меню"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         </div>
 
         <nav class="nav-list">
@@ -2378,7 +2424,7 @@
 
         <!-- Вкладка 3: Заказы клиентов -->
         <section class="section" id="sec-orders">
-          <div class="panel-card">
+          <div class="panel-card orders-summary">
             <div class="panel-head">
               <h2>Заказано по позициям (фасовка 0,5 кг)</h2>
               <span class="badge badge-plan" id="products-pieces-total-badge">0 шт.</span>
@@ -2399,11 +2445,11 @@
             </div>
           </div>
 
-          <div class="panel-card">
+          <div class="panel-card orders-list">
             <div class="panel-head">
               <h2>Заказы клиентов</h2>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input type="text" id="order-search" placeholder="Поиск по клиенту..." style="width:200px;" />
+                <input type="text" id="order-search" aria-label="Поиск по клиенту" placeholder="Поиск клиента" style="width:200px;" />
                 <button class="btn-primary" type="button" data-action="open-order-modal">+ Новый заказ</button>
               </div>
             </div>
@@ -2671,8 +2717,8 @@
 
             <div class="calc-filter-bar">
               <div style="display:flex; flex-wrap:wrap; gap:8px; flex:1;">
-                <input type="search" id="catSearch" class="calc-search-input" placeholder="Поиск по наименованию или комментарию...">
-                <select id="catFilter" class="calc-select-lg" style="min-width:160px;">
+                <input type="search" id="catSearch" aria-label="Поиск по справочнику" class="calc-search-input" placeholder="Поиск по наименованию или комментарию...">
+                <select id="catFilter" aria-label="Категория справочника" class="calc-select-lg" style="min-width:160px;">
                   <option value="">Все категории</option>
                   <option value="Сырьё">Сырьё</option>
                   <option value="Специи">Специи</option>
@@ -2737,7 +2783,7 @@
 
             <div class="lbl-bind-bar">
               <strong id="lbl-bind-source-label" style="font-size:13px;">Запланировано в партии:</strong>
-              <select id="lbl-calc-select">
+              <select id="lbl-calc-select" aria-labelledby="lbl-bind-source-label">
                 <option value="">Загрузка списка...</option>
               </select>
               <button type="button" id="lbl-btn-load-calc" class="btn-primary btn-sm">Загрузить рецепт</button>
@@ -3424,7 +3470,7 @@
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3>Новая партия</h3>
-      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-campaign">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-campaign" aria-label="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="form-grid">
       <div>
@@ -3484,7 +3530,7 @@
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 id="mp-title">Позиция ассортимента</h3>
-      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-product">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-product" aria-label="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <input type="hidden" id="mp-id" />
     <div class="form-grid">
@@ -3541,7 +3587,7 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="check-task-title">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <h3 id="check-task-title">Новая задача</h3>
-      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-checklist" aria-label="Закрыть">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-checklist" aria-label="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <form id="check-task-form" class="form-grid">
       <input type="hidden" id="check-task-id" />
@@ -3557,14 +3603,14 @@
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 id="mo-title">Новый заказ</h3>
-      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-order">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-order" aria-label="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <input type="hidden" id="mo-edit-id" />
     <div class="form-grid mo-scroll">
       <div class="form-row">
         <div>
           <label>Клиент</label>
-          <input type="text" id="mo-customer" placeholder="Имя или фамилия" />
+          <input type="text" id="mo-customer" aria-label="Клиент" placeholder="Имя или фамилия" />
         </div>
         <div>
           <label>Дата отдачи</label>
@@ -3574,7 +3620,7 @@
       <div class="form-row">
         <div>
           <label>Статус заказа</label>
-          <select id="mo-status">
+          <select id="mo-status" aria-label="Статус заказа">
             <option value="В плане">В плане</option>
             <option value="В посоле">В посоле</option>
             <option value="Готово">Готово</option>
@@ -3619,7 +3665,7 @@
         <h3 style="margin:0;">Локальный файл JSON не подключён</h3>
         <div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">Чтобы данные сохранялись у вас на компьютере, подключите файл базы.</div>
       </div>
-      <button class="btn-light btn-sm" type="button" data-action="close-onboarding-json" title="Закрыть">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-onboarding-json" title="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
 
     <div style="display:grid; gap:10px; margin:10px 0 14px;">
@@ -3664,7 +3710,7 @@
         <h3 style="margin:0;">Как работать в «Пульте»</h3>
         <div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">От заказа до закупки и выдачи</div>
       </div>
-      <button class="btn-light btn-sm" type="button" data-action="close-help-modal" title="Закрыть">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-help-modal" title="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
 
     <div class="help-modal-body" style="font-size:13px; line-height:1.5;">
@@ -3736,7 +3782,7 @@
         <h3 style="margin:0;">Компания и печатные формы</h3>
         <div style="font-size:12px; color:var(--text-dark-muted); margin-top:2px;">Подставляется только в печатную продукцию (PDF-заказы, этикетки БЖУ), копируемый текст и JSON.</div>
       </div>
-      <button class="btn-light btn-sm" type="button" data-action="close-company-modal" title="Закрыть">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-company-modal" title="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div style="display:grid; gap:10px;">
       <div>
@@ -3777,7 +3823,7 @@
         <h3 style="margin:0;">Сформированный заказ для клиента</h3>
         <div id="mop-filename" style="font-size:12px; color:var(--text-dark-muted); font-family:monospace; margin-top:2px;"></div>
       </div>
-      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-order-pdf">✕</button>
+      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-order-pdf" aria-label="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div id="mop-preview" style="overflow-y:auto; background:#fff; border:1px solid var(--border-light); border-radius:10px; padding:18px; color:#1b1917;"></div>
     <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:12px;">
@@ -3843,7 +3889,7 @@
   <div class="modal" style="max-width:660px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <h3>Как работает калькулятор себестоимости</h3>
-      <button type="button" class="btn-light btn-sm" id="btnCloseCalcHelp">✕</button>
+      <button type="button" class="btn-light btn-sm" id="btnCloseCalcHelp" aria-label="Закрыть"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <p style="margin-bottom:10px; font-size:13.5px;">Все позиции и цены реализации из вкладки <strong>«Прайс»</strong> автоматически подтягиваются в <strong>«Ассортимент и цены»</strong> и при создании новых партий.</p>
     <h4 style="font-size:14px; font-weight:800; margin:10px 0 4px;">1. Справочник (CSV)</h4>
@@ -4246,6 +4292,7 @@
 
   function updateFileBadge(text, mode) {
     var st = countTotalStats();
+    updateCloudSettingsSummary();
     var summarySuffix = ' [' + st.campaigns + ' камп., ' + st.products + ' поз., ' + st.orders + ' зак.]';
     ['cs', 'app'].forEach(function(prefix) {
       var lbl = document.getElementById(prefix + '-file-label');
@@ -4686,7 +4733,7 @@
         '<input type="text" data-exp-i="' + i + '" value="' + escapeHtml(t) + '">' +
         '<button class="btn-light btn-sm" type="button" data-exp="up" data-i="' + i + '">↑</button>' +
         '<button class="btn-light btn-sm" type="button" data-exp="down" data-i="' + i + '">↓</button>' +
-        '<button class="btn-danger-light btn-sm" type="button" data-exp="rm" data-i="' + i + '">✕</button>' +
+        '<button class="btn-danger-light btn-sm" type="button" data-exp="rm" data-i="' + i + '" aria-label="Удалить"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
       '</div>';
     }).join('');
   }
@@ -4762,7 +4809,7 @@
                 '<div class="exp-sum-box"><small>Сумма</small><strong data-exp-s>' + (s === null ? '—' : calcFmtRub(s)) + '</strong></div>' +
                 '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:4px;">' +
                   '<label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:var(--text-dark);"><input type="checkbox" data-exp-f="done" style="width:18px; height:18px;" ' + (r.done ? 'checked' : '') + '> Куплено</label>' +
-                  '<button class="btn-danger-light btn-sm" type="button" data-exp="delRow" data-id="' + escapeHtml(r.id) + '">✕</button>' +
+                  '<button class="btn-danger-light btn-sm" type="button" data-exp="delRow" data-id="' + escapeHtml(r.id) + '" aria-label="Удалить"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
                 '</div>' +
               '</div>';
             }).join('') +
@@ -5213,7 +5260,7 @@
           '</div>' +
           '<div style="display:flex; gap:8px;">' +
             '<button class="btn-primary" type="button" style="flex:1; justify-content:center;" data-action="select-campaign" data-id="' + escapeHtml(c.id) + '">Открыть партию →</button>' +
-            (state.campaigns.length > 1 ? '<button class="btn-light" type="button" data-action="delete-campaign" data-id="' + escapeHtml(c.id) + '" title="Удалить партию">🗑</button>' : '') +
+            (state.campaigns.length > 1 ? '<button class="btn-light" type="button" data-action="delete-campaign" data-id="' + escapeHtml(c.id) + '" title="Удалить партию"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' : '') +
           '</div>' +
         '</div>'
       );
@@ -5274,6 +5321,38 @@
     box.innerHTML = html;
   }
 
+  var pultRestoringRoute=false;
+  function pultReadRoute(){
+    var app=document.getElementById('app-screen');
+    if(app.style.display!=='block'){
+      var home=document.querySelector('[data-home-tab][aria-current]');
+      return {pult:1,view:'home',section:home&&home.dataset.target||'home-parties'};
+    }
+    var active=app.querySelector('.section.active');
+    return {pult:1,view:app.classList.contains('tool-mode')?'tool':'batch',tab:active?active.id.slice(4):'overview',campaign:state.activeCampaignId||''};
+  }
+  function pultRecordRoute(replace){
+    if(pultRestoringRoute)return;
+    var route=pultReadRoute(); if(!replace && JSON.stringify(history.state)===JSON.stringify(route))return;
+    try{history[replace?'replaceState':'pushState'](route,'',location.pathname+location.search);}catch(ignore){}
+  }
+  function pultShowHomeSection(section){
+    var target=document.getElementById(section||'home-parties');
+    document.querySelectorAll('[data-home-tab]').forEach(function(button){if(button.dataset.target===section)button.setAttribute('aria-current','location');else button.removeAttribute('aria-current');});
+    if(target)target.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  window.addEventListener('popstate',function(event){
+    var route=event.state;if(!route||route.pult!==1)return;
+    pultRestoringRoute=true;
+    try{
+      document.querySelectorAll('.modal-backdrop.open,.cs-settings-menu.open').forEach(function(el){el.classList.remove('open'); if(el.classList.contains('cs-settings-menu'))updateSettingsTrigger(el,false);});
+      setMobileSidebar(false);
+      if(route.view==='tool'&&TOOL_TITLES[route.tab]){openTool(route.tab);}
+      else if(route.view==='batch'&&state.campaigns.some(function(c){return c.id===route.campaign;})){
+        selectCampaign(route.campaign);var tab=BATCH_NAV_TITLES[route.tab]?route.tab:'overview';if(tab==='database'&&document.getElementById('pult-cloud-gate'))tab='overview';switchTab(tab);
+      }else{backToCampaigns();pultShowHomeSection(route.section||'home-parties');}
+    }finally{pultRestoringRoute=false;}
+  });
   function openTool(tab) {
     var app = document.getElementById('app-screen');
     app.classList.add('tool-mode');
@@ -5288,8 +5367,9 @@
   }
 
   function selectCampaign(id) {
+    var campaignChanged=state.activeCampaignId!==id;
     state.activeCampaignId = id;
-    persistState();
+    if(campaignChanged) persistState();
     var app = document.getElementById('app-screen');
     app.classList.remove('tool-mode');
     setTopContextBadge(false);
@@ -5302,6 +5382,7 @@
     } else if (mobileSidebarViewport.matches) {
       document.querySelector('#app-screen .main-wrap > .content').scrollTop = 0;
     }
+    pultRecordRoute();
   }
 
   function backToCampaigns() {
@@ -5311,6 +5392,7 @@
     app.style.display = 'none';
     document.getElementById('campaign-screen').style.display = 'flex';
     renderCampaignScreen();
+    pultRecordRoute();
   }
 
   function deleteCampaign(id) {
@@ -5368,6 +5450,7 @@
       setTopContextBadge(true);
     }
     updateAppTitle(tab, getActiveCampaign());
+    pultRecordRoute();
   }
 
   function toggleSidebar() {
@@ -5837,7 +5920,7 @@
           '</div>' +
           '<div style="display:flex; gap:8px;">' +
             '<button class="btn-light btn-sm" type="button" style="flex:1; justify-content:center;" data-action="edit-product" data-id="' + escapeHtml(p.id) + '">Изменить</button>' +
-            '<button class="btn-light btn-sm" type="button" data-action="delete-product" data-id="' + escapeHtml(p.id) + '" title="Удалить">🗑</button>' +
+            '<button class="btn-light btn-sm" type="button" data-action="delete-product" data-id="' + escapeHtml(p.id) + '" title="Удалить"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
           '</div>' +
         '</div>'
       );
@@ -5882,7 +5965,7 @@
             '<button class="btn-primary btn-sm" type="button" data-action="order-pdf" data-id="' + escapeHtml(o.id) + '" title="Сформировать заказ в PDF">PDF</button> ' +
             '<button class="btn-light btn-sm" type="button" data-action="edit-order" data-id="' + escapeHtml(o.id) + '" title="Редактировать заказ">Изменить</button> ' +
             '<button class="btn-light btn-sm" type="button" data-action="gcal-order" data-id="' + escapeHtml(o.id) + '" title="Добавить выдачу в Google Календарь">GCal</button> ' +
-            '<button class="btn-light btn-sm" type="button" data-action="delete-order" data-id="' + escapeHtml(o.id) + '" title="Удалить заказ">🗑</button>' +
+            '<button class="btn-light btn-sm" type="button" data-action="delete-order" data-id="' + escapeHtml(o.id) + '" title="Удалить заказ"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
           '</td>' +
         '</tr>'
       );
@@ -5923,7 +6006,7 @@
             '<td data-batch-field="Позиция">' + escapeHtml((p && p.name) || 'Позиция') + '</td>' +
             '<td data-batch-field="План">' + fmtKg(plan) + ' кг</td>' +
             '<td data-batch-field="Факт, кг">' +
-              '<input type="number" class="input-fact" step="0.005" min="0" data-role="fact-weight" data-oid="' + escapeHtml(o.id) + '" data-idx="' + idx + '" value="' + (hasFact ? it.factKg : '') + '" placeholder="' + plan + '" />' +
+              '<input type="number" class="input-fact" step="0.005" min="0" data-role="fact-weight" aria-label="Фактически выданный вес, кг" data-oid="' + escapeHtml(o.id) + '" data-idx="' + idx + '" value="' + (hasFact ? it.factKg : '') + '" placeholder="' + plan + '" />' +
             '</td>' +
             '<td data-batch-field="Цена за кг">' + fmtRub(price) + '</td>' +
             '<td data-batch-field="К оплате"><strong>' + (hasFact ? fmtRub(rub) : '—') + '</strong></td>' +
@@ -7008,10 +7091,18 @@
     return Number(parts[2]) + ' ' + (months[Number(parts[1]) - 1] || parts[1]);
   }
 
+  function updateCloudSettingsSummary() {
+    var cloud=document.getElementById('pult-cloud-banner'); if(!cloud)return;
+    var counts=cloud.querySelector('.pult-cloud-counts');
+    if(!counts){counts=document.createElement('small');counts.className='pult-cloud-counts';cloud.querySelector('#pult-cloud-status').after(counts);}
+    var st=countTotalStats(); counts.textContent=st.campaigns+' парт. · '+st.products+' поз. · '+st.orders+' зак.';
+  }
   function mountCloudSettings(menu) {
     var cloud = document.getElementById('pult-cloud-banner');
     if (!cloud) return false;
     if (cloud.parentNode !== menu) menu.prepend(cloud);
+    var logout=cloud.querySelector('form button');if(logout)logout.classList.add('btn-light','btn-sm');
+    updateCloudSettingsSummary();
     return true;
   }
 
@@ -7086,6 +7177,7 @@
       });
       if (mobileSidebarViewport.matches) document.getElementById('campaign-screen').scrollTop = 0;
       else window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      pultRecordRoute(true);
     }
     else if (action === 'pull-from-price') pullPriceListIntoCampaign();
     else if (action === 'dock-home-section') {
@@ -7094,6 +7186,7 @@
         document.querySelectorAll('[data-home-tab]').forEach(function(button) { button.removeAttribute('aria-current'); });
         btn.setAttribute('aria-current','location');
         homeSection.scrollIntoView({block:'start',behavior:'instant'});
+        pultRecordRoute();
       }
     }
     else if (action === 'dock-tab') {
@@ -7926,7 +8019,7 @@
           '<td class="num" data-mobile-field="Стоимость, ₽">' + costHtml + '</td>' +
           '<td data-mobile-field="Категория">' + (r.category ? '<span class="badge-cat">' + calcEsc(r.category) + '</span>' : '') + '</td>' +
           '<td data-mobile-field="Комментарий"><input type="text" class="cell-input plain cell-comment" data-field="comment" aria-label="Комментарий" value="' + calcEsc(r.comment || '') + '" placeholder="—"></td>' +
-          '<td><button type="button" class="btn-danger-light btn-sm" data-del-row="' + idx + '" title="Удалить строку">✕</button></td>' +
+          '<td><button type="button" class="btn-danger-light btn-sm" data-del-row="' + idx + '" title="Удалить строку"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button></td>' +
         '</tr>';
       });
     });
@@ -7966,11 +8059,13 @@
         '<td class="num" data-mobile-field="Цена за 100 г">' + calcFmtRub(item.sale100) + '</td>' +
         '<td class="num" data-mobile-field="Себестоимость за 100 г">' + calcFmtRub(item.cost100) + '</td>' +
         '<td class="num" data-mobile-field="Выход">' + item.yieldPct.toFixed(1) + '%</td>' +
-        '<td><button type="button" class="btn-danger-light btn-sm" data-del-price-prod="' + calcEsc(item.id) + '" title="Удалить продукт">✕</button></td>' +
+        '<td><button type="button" class="btn-danger-light btn-sm" data-del-price-prod="' + calcEsc(item.id) + '" title="Удалить продукт"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button></td>' +
       '</tr>';
     }).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--text-dark-muted); padding:20px;">Ничего не найдено</td></tr>';
   }
 
+  var pultCatalogOpen = null;
+  function calcCatalogSummary(item) { return item.category + ' · ' + calcFmtRub(Number(item.price)||0) + '/' + item.unit; }
   function calcRenderCatalogTab() {
     var q = (c$('catSearch') ? c$('catSearch').value : '').trim().toLowerCase();
     var catF = c$('catFilter') ? c$('catFilter').value : '';
@@ -7988,13 +8083,15 @@
       var unitOpts = ['кг', 'л', 'м', 'шт'].map(function(u) {
         return '<option value="' + u + '" ' + (item.unit === u ? 'selected' : '') + '>' + u + '</option>';
       }).join('');
-      return '<tr data-cat-idx="' + item._idx + '">' +
+      var expanded = calcCatalog[item._idx] === pultCatalogOpen;
+      return '<tr data-cat-idx="' + item._idx + '" class="' + (expanded?'cat-open':'') + '">' +
+        '<td class="cat-summary"><button type="button" class="cat-expand" aria-expanded="' + expanded + '" data-cat-expand="' + item._idx + '"><span><strong>' + calcEsc(item.name) + '</strong><small>' + calcEsc(calcCatalogSummary(item)) + '</small></span><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></td>' +
         '<td data-mobile-field="Наименование"><input type="text" class="cell-input plain" style="width:100%;" data-cat-field="name" aria-label="Наименование" value="' + calcEsc(item.name) + '"></td>' +
         '<td data-mobile-field="Категория"><select class="cell-select" data-cat-field="category" aria-label="Категория">' + catOpts + '</select></td>' +
         '<td class="num" data-mobile-field="Цена, ₽"><input type="number" step="any" min="0" class="cell-input" style="width:100px; text-align:right;" data-cat-field="price" aria-label="Цена" value="' + item.price + '"></td>' +
         '<td data-mobile-field="Единица цены"><select class="cell-select" data-cat-field="unit" aria-label="Единица цены">' + unitOpts + '</select></td>' +
         '<td data-mobile-field="Комментарий"><input type="text" class="cell-input plain" style="width:100%;" data-cat-field="comment" aria-label="Комментарий" value="' + calcEsc(item.comment || '') + '"></td>' +
-        '<td><button type="button" class="btn-danger-light btn-sm" data-del-cat="' + item._idx + '" title="Удалить">✕</button></td>' +
+        '<td><button type="button" class="btn-danger-light btn-sm" data-del-cat="' + item._idx + '" title="Удалить"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button></td>' +
       '</tr>';
     }).join('') || '<tr><td colspan="6" style="text-align:center; color:var(--text-dark-muted); padding:20px;">Позиции не найдены</td></tr>';
   }
@@ -8354,12 +8451,23 @@
       if (!calcCatalog[idx] || !field) return;
       calcCatalog[idx][field] = field === 'price' ? (parseFloat(e.target.value) || 0) : e.target.value;
       calcPersistAll();
-      calcRenderAll();
+      var summary=tr.querySelector('.cat-summary');
+      if(summary && mobileSidebarViewport.matches){summary.querySelector('strong').textContent=calcCatalog[idx].name;summary.querySelector('small').textContent=calcCatalogSummary(calcCatalog[idx]);calcRenderCatalogStatus();calcRenderPriceTab();calcRenderCalculator();if(labelToolApi)labelToolApi.refreshSelect();}
+      else calcRenderAll();
     });
     c$('catalogTbody').addEventListener('click', function(e) {
+      var expandBtn = e.target.closest('[data-cat-expand]');
+      if (expandBtn) {
+        var row=expandBtn.closest('tr'); var item=calcCatalog[Number(expandBtn.dataset.catExpand)];
+        var opening=pultCatalogOpen!==item;
+        c$('catalogTbody').querySelectorAll('tr.cat-open').forEach(function(r){r.classList.remove('cat-open');r.querySelector('[data-cat-expand]').setAttribute('aria-expanded','false');});
+        pultCatalogOpen=opening?item:null;
+        row.classList.toggle('cat-open',opening); expandBtn.setAttribute('aria-expanded',String(opening)); return;
+      }
       var delBtn = e.target.closest('[data-del-cat]');
       if (!delBtn) return;
       var idx = Number(delBtn.getAttribute('data-del-cat'));
+      if (pultCatalogOpen===calcCatalog[idx]) pultCatalogOpen=null;
       calcCatalog.splice(idx, 1);
       calcPersistAll();
       calcRenderAll();
@@ -8367,6 +8475,8 @@
 
     c$('btnAddCatItem').addEventListener('click', function() {
       calcCatalog.unshift({ name: 'Новая позиция', category: 'Сырьё', price: 0, unit: 'кг', comment: '' });
+      pultCatalogOpen=calcCatalog[0];
+      c$('catSearch').value=''; c$('catFilter').value='';
       calcPersistAll();
       calcRenderAll();
     });
@@ -8803,7 +8913,7 @@
         '<input type="text" data-exp-i="' + i + '" value="' + escapeHtml(t) + '">' +
         '<button class="btn-light btn-sm" type="button" data-exp="up" data-i="' + i + '">↑</button>' +
         '<button class="btn-light btn-sm" type="button" data-exp="down" data-i="' + i + '">↓</button>' +
-        '<button class="btn-danger-light btn-sm" type="button" data-exp="rm" data-i="' + i + '">✕</button>' +
+        '<button class="btn-danger-light btn-sm" type="button" data-exp="rm" data-i="' + i + '" aria-label="Удалить"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
       '</div>';
     }).join('');
   }
@@ -8879,7 +8989,7 @@
                 '<div class="exp-sum-box"><small>Сумма</small><strong data-exp-s>' + (s === null ? '—' : calcFmtRub(s)) + '</strong></div>' +
                 '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:4px;">' +
                   '<label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:var(--text-dark);"><input type="checkbox" data-exp-f="done" style="width:18px; height:18px;" ' + (r.done ? 'checked' : '') + '> Куплено</label>' +
-                  '<button class="btn-danger-light btn-sm" type="button" data-exp="delRow" data-id="' + escapeHtml(r.id) + '">✕</button>' +
+                  '<button class="btn-danger-light btn-sm" type="button" data-exp="delRow" data-id="' + escapeHtml(r.id) + '" aria-label="Удалить"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
                 '</div>' +
               '</div>';
             }).join('') +
@@ -9423,7 +9533,7 @@
     var assortHtml = '';
     if (perProduct.length) {
       assortHtml =
-        '<div class="panel-card" style="margin-bottom:16px;">' +
+        '<div class="panel-card shop-cost-summary" style="margin-bottom:16px;">' +
           '<div class="panel-head" style="margin-bottom:10px;">' +
             '<h2>Расход и затраты по ассортименту</h2>' +
             '<span style="font-size:12px; color:var(--text-dark-muted);">Нажмите на позицию, чтобы раскрыть состав</span>' +
@@ -9501,13 +9611,13 @@
             g.rows.map(function(r) {
               var s = shopRowSum(r);
               return '<div class="exp-row' + (s === null ? ' warn' : '') + '" data-shop-row="' + escapeHtml(r.id) + '">' +
-                '<div><label>Количество</label><input type="text" inputmode="decimal" data-shop-f="qty" value="' + escapeHtml(r.qty) + '"></div>' +
-                '<div><label>Единица</label><input type="text" list="exp-units" data-shop-f="unit" value="' + escapeHtml(r.unit) + '"></div>' +
-                '<div><label>Цена за ед., ₽</label><input type="text" inputmode="decimal" data-shop-f="price" value="' + escapeHtml(r.price) + '" placeholder="Авто из CSV"></div>' +
+                '<div><label>Количество</label><input type="text" inputmode="decimal" data-shop-f="qty" aria-label="Количество" value="' + escapeHtml(r.qty) + '"></div>' +
+                '<div><label>Единица</label><input type="text" list="exp-units" data-shop-f="unit" aria-label="Единица измерения" value="' + escapeHtml(r.unit) + '"></div>' +
+                '<div><label>Цена за ед., ₽</label><input type="text" inputmode="decimal" data-shop-f="price" aria-label="Цена за единицу, ₽" value="' + escapeHtml(r.price) + '" placeholder="Авто из CSV"></div>' +
                 '<div class="exp-sum-box"><small>Сумма</small><strong data-shop-s>' + (s === null ? '—' : calcFmtRub(s)) + '</strong></div>' +
                 '<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:4px;">' +
                   '<label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; color:var(--text-dark);"><input type="checkbox" data-shop-f="done" style="width:18px; height:18px;" ' + (r.done ? 'checked' : '') + '> Куплено</label>' +
-                  '<button class="btn-danger-light btn-sm" type="button" data-shop="delRow" data-id="' + escapeHtml(r.id) + '" title="Удалить строку">✕</button>' +
+                  '<button class="btn-danger-light btn-sm" type="button" data-shop="delRow" data-id="' + escapeHtml(r.id) + '" title="Удалить строку"><svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg></button>' +
                 '</div>' +
               '</div>';
             }).join('') +
@@ -10896,10 +11006,10 @@
             <button
               type="button"
               data-remove-idx="${index}"
-              title="Удалить строку"
-              class="text-stone-400 hover:text-red-600 px-1.5 py-1 rounded transition cursor-pointer text-xs font-bold"
+              title="Удалить строку" aria-label="Удалить строку"
+              class="btn-danger-light btn-sm"
             >
-              ✕
+              <svg class="pult-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
             </button>
           </td>
         `;
@@ -10920,7 +11030,7 @@
             <input
               type="text"
               data-dict-idx="${idx}"
-              data-dict-field="pattern"
+              data-dict-field="pattern" aria-label="Ключевое слово в рецепте"
               value="${escapeHtml(rule.pattern)}"
               class="w-full rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs font-mono text-stone-900 outline-none focus:border-meat-600"
             />
@@ -10930,7 +11040,7 @@
             <input
               type="text"
               data-dict-idx="${idx}"
-              data-dict-field="${state.labelTone}"
+              data-dict-field="${state.labelTone}" aria-label="Формулировка на этикетке"
               value="${escapeHtml(state.labelTone === 'soft' ? rule.soft : rule.gost)}"
               class="w-full rounded-lg border border-stone-300 bg-white px-2 py-1 text-xs text-stone-900 outline-none focus:border-meat-600"
             />
@@ -11924,6 +12034,7 @@
   }
 
   renderCampaignScreen();
+  pultRecordRoute(true);
   loadHandleFromIDB().then(function(savedHandle) {
     if (savedHandle && savedHandle.name) {
       fileHandle = savedHandle;
