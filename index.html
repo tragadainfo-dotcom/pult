@@ -1614,6 +1614,24 @@
     #sec-labels .lbl-mobile-links a { justify-content:center; }
   }
 
+  .checklist-icon {display:inline-flex;align-items:center;justify-content:center;width:40px;min-height:40px;flex:none;padding:0}
+  .checklist-row {display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--bg-card-alt);border-radius:8px;min-width:0}
+  .checklist-label {display:flex;align-items:center;gap:10px;flex:1;min-width:0;cursor:pointer;padding:5px 4px;color:var(--text-dark);font-size:13.5px}
+  .checklist-label input,.cal-task input {flex:none;width:17px;height:17px}
+  .checklist-text {display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+  .checklist-date {font-size:12px;color:var(--text-dark-muted)}
+  .checklist-row.is-done .checklist-name,.cal-task.is-done .cal-task-name {text-decoration:line-through;opacity:.6}
+  .cal-task {display:flex;align-items:center;gap:9px;min-height:36px;cursor:pointer;overflow-wrap:anywhere}
+  #modal-checklist .form-grid input {box-sizing:border-box;width:100%;min-width:0;max-width:100%}
+  #modal-checklist .checklist-actions {display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+  @media (max-width:680px) {
+    #checklist-box .checklist-icon {width:40px;min-height:44px;flex:none}
+    .checklist-label,.cal-task {min-height:44px}
+    #modal-checklist {padding:8px}
+    #modal-checklist > .modal {width:100%;padding:12px;max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+    #modal-checklist input {font-size:16px;min-height:44px}
+    #modal-checklist button {min-height:44px}
+  }
   #sec-calendar { scroll-margin-top:68px; }
   #sec-calendar .cal-controls { display:flex; flex-wrap:wrap; gap:8px; }
   #sec-calendar #cal-today:disabled { opacity:.55; cursor:default; }
@@ -1984,7 +2002,7 @@
 
           <div class="panel-card">
             <div class="panel-head">
-              <h2>Чек-лист этапов партии</h2>
+              <h2>Чек-лист этапов партии</h2><button class="btn-light btn-sm checklist-icon" type="button" data-action="add-check-stage" title="Добавить задачу" aria-label="Добавить задачу"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
             </div>
             <div id="checklist-box" style="display:grid; gap:8px;"></div>
           </div>
@@ -3165,6 +3183,21 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="modal-checklist">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="check-task-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 id="check-task-title">Новая задача</h3>
+      <button class="btn-light btn-sm" type="button" data-action="close-modal" data-modal="modal-checklist" aria-label="Закрыть">✕</button>
+    </div>
+    <form id="check-task-form" class="form-grid">
+      <input type="hidden" id="check-task-id" />
+      <div><label for="check-task-text">Задача</label><input id="check-task-text" type="text" required maxlength="250" placeholder="Что нужно сделать?" /></div>
+      <div><label for="check-task-date">Дата выполнения</label><input id="check-task-date" type="date" required /></div>
+      <div class="checklist-actions"><button class="btn-light" type="button" data-action="close-modal" data-modal="modal-checklist">Отмена</button><button class="btn-primary" type="submit">Сохранить</button></div>
+    </form>
+  </div>
+</div>
+
 <!-- Модальное окно: Создание / редактирование заказа -->
 <div class="modal-backdrop" id="modal-order">
   <div class="modal">
@@ -3317,6 +3350,7 @@
       </div>
 
       <h4 class="help-sec-title">4. График, выдача и деньги</h4>
+      <p><strong>Чек-лист:</strong> нажмите «+», введите задачу и дату. Она появится в календаре партии. Отметки выполнения синхронизированы.</p>
       <p><strong>Календарь и график:</strong> проверьте даты посола, готовки и выдачи. «Скачать весь график (.ics)» сохраняет файл, который можно открыть в календаре.</p>
       <p><strong>Выдача и факт. вес:</strong> внесите реальный вес, проверьте статус выдачи и отметку оплаты. «По себестоимости» меняет расчёт заказа и документа для клиента.</p>
       <div class="help-note"><strong>На «Обзоре»:</strong> фактическая выручка считается по введённому весу, а не по поступившим оплатам. «Прибыль» здесь равна выручке минус сумма закупки. Отдельный «Учёт расходов» в этот показатель не входит.</div>
@@ -3479,6 +3513,7 @@
   </div>
 </div>
 
+<div id="lbl-print-area" class="hidden"></div>
 <script>
 (function() {
   var STORAGE_KEY = 'po_domashnemu_app_v10';
@@ -3609,7 +3644,7 @@
       shoppingRows: Array.isArray(c.shoppingRows) ? c.shoppingRows.map(function(sr) { return Object.assign({}, sr); }) : [],
       dismissedShoppingKeys: Array.isArray(c.dismissedShoppingKeys) ? c.dismissedShoppingKeys.filter(function(key) { return typeof key === 'string' && key.length > 0; }) : [],
       checklist: Array.isArray(c.checklist) ? c.checklist.map(function(ch, cIdx) {
-        return { id: String(ch.id || ('chk_' + cIdx)), text: String(ch.text || ''), done: Boolean(ch.done) };
+        return { id: String(ch.id || ('chk_' + cIdx)), text: String(ch.text || ''), date: validChecklistDate(ch.date), done: Boolean(ch.done) };
       }) : [],
       products: normProducts,
       orders: normOrders
@@ -5334,13 +5369,14 @@
 
     var cl = document.getElementById('checklist-box');
     cl.innerHTML = camp.checklist.length ? camp.checklist.map(function(item) {
-      return (
-        '<label style="display:flex; align-items:center; gap:10px; padding:10px 12px; background:var(--bg-card-alt); border-radius:8px; cursor:pointer; color:var(--text-dark); font-size:13.5px;">' +
-          '<input type="checkbox" data-role="check-stage" data-id="' + escapeHtml(item.id) + '" ' + (item.done ? 'checked' : '') + ' style="width:17px; height:17px;" />' +
-          '<span style="' + (item.done ? 'text-decoration:line-through; opacity:0.6;' : '') + '">' + escapeHtml(item.text) + '</span>' +
-        '</label>'
-      );
-    }).join('') : '<div style="color:var(--text-dark-muted); font-size:13px;">Чек-лист пуст — контрольные точки автоматически формируются в разделе «Календарь и график».</div>';
+      var id = escapeHtml(item.id);
+      return '<div class="checklist-row' + (item.done ? ' is-done' : '') + '">' +
+        '<label class="checklist-label"><input type="checkbox" data-role="check-stage" data-id="' + id + '" ' + (item.done ? 'checked' : '') + ' />' +
+        '<span class="checklist-text"><span class="checklist-name">' + escapeHtml(item.text) + '</span>' +
+        (validChecklistDate(item.date) ? '<time class="checklist-date" datetime="' + escapeHtml(item.date) + '">' + escapeHtml(item.date.split('-').reverse().join('.')) + '</time>' : '') + '</span></label>' +
+        '<button type="button" class="btn-light btn-sm checklist-icon" data-action="edit-check-stage" data-id="' + id + '" title="Редактировать задачу" aria-label="Редактировать задачу"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11z"/></svg></button>' +
+        '<button type="button" class="btn-light btn-sm checklist-icon" data-action="delete-check-stage" data-id="' + id + '" title="Удалить задачу" aria-label="Удалить задачу"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"/></svg></button></div>';
+    }).join('') : '<div style="color:var(--text-dark-muted); font-size:13px;">Добавьте задачу с датой, чтобы она появилась в календаре партии.</div>';
   }
 
   function renderProductsPiecesTable(camp, stats) {
@@ -5607,10 +5643,51 @@
       events.push({ date: date, title: 'Выдача заказов (' + custs.length + ')', desc: 'Клиенты: ' + custs.join(', '), action: 'Выдача заказов', note: 'Заказов: ' + custs.length });
     });
 
+    (camp.checklist || []).forEach(function(item) {
+      var date = validChecklistDate(item.date);
+      if (date && item.text) events.push({date:date,title:item.text,desc:camp.name,action:'Задачи чек-листа',taskId:item.id,done:!!item.done});
+    });
     events.sort(function(a, b) { return a.date.localeCompare(b.date); });
     return events;
   }
 
+  function validChecklistDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+    var d = new Date(value + 'T00:00:00Z');
+    return !isNaN(d.getTime()) && d.toISOString().slice(0,10) === value ? value : '';
+  }
+  function openChecklistTask(id) {
+    var camp = getActiveCampaign();
+    if (!camp) return;
+    var item = id ? camp.checklist.find(function(x) { return x.id === id; }) : null;
+    if (id && !item) return;
+    var form = document.getElementById('check-task-form');
+    form.dataset.campaignId = camp.id;
+    document.getElementById('check-task-title').textContent = item ? 'Редактирование задачи' : 'Новая задача';
+    document.getElementById('check-task-id').value = item ? item.id : '';
+    document.getElementById('check-task-text').value = item ? item.text : '';
+    document.getElementById('check-task-date').value = (item && validChecklistDate(item.date)) || calendarToday();
+    openModal('modal-checklist');
+    document.getElementById('check-task-text').focus();
+  }
+  document.getElementById('check-task-form').addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var camp = getActiveCampaign();
+    if (!camp || camp.id !== ev.currentTarget.dataset.campaignId) { closeModal('modal-checklist'); return; }
+    var id = document.getElementById('check-task-id').value;
+    var text = document.getElementById('check-task-text').value.trim();
+    var date = validChecklistDate(document.getElementById('check-task-date').value);
+    if (!text || !date) { showToast('Укажите задачу и дату'); return; }
+    if (id) {
+      var item = camp.checklist.find(function(x) { return x.id === id; });
+      if (!item) return;
+      item.text = text; item.date = date;
+    } else {
+      camp.checklist.push({id:'chk_' + (window.crypto && typeof window.crypto.randomUUID === 'function' ? window.crypto.randomUUID() : Date.now() + '_' + Math.random().toString(36).slice(2)), text:text, date:date, done:false});
+    }
+    persistState(); closeModal('modal-checklist'); renderAll();
+    showToast(id ? 'Задача обновлена' : 'Задача добавлена в календарь');
+  });
   function calendarToday() {
     var now = new Date();
     return [now.getFullYear(), String(now.getMonth() + 1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
@@ -5651,6 +5728,7 @@
         '<ul class="cal-events">' + Array.from(actions).map(function(group) {
           return '<li class="cal-event"><strong>' + escapeHtml(group[0]) + '</strong>' +
             group[1].map(function(e) {
+              if (e.taskId) return '<label class="cal-task' + (e.done ? ' is-done' : '') + '"><input type="checkbox" data-role="check-stage" data-id="' + escapeHtml(e.taskId) + '" ' + (e.done ? 'checked' : '') + ' /><span class="cal-task-name">' + escapeHtml(e.title) + '</span></label>';
               return '<div class="cal-event-details">' + escapeHtml(e.desc) +
                 (e.note ? ' <span class="cal-note">' + escapeHtml(e.note) + '</span>' : '') + '</div>';
             }).join('') + '</li>';
@@ -6133,14 +6211,19 @@
     var camp = getActiveCampaign();
     var events = buildScheduleEvents(camp);
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Po-Domashnemu//Production//RU'];
+    function icsText(text) {
+      return String(text || '').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+    }
     events.forEach(function(ev, i) {
       var d = ev.date.replace(/-/g, '');
       lines.push('BEGIN:VEVENT');
-      lines.push('UID:pd-' + camp.id + '-' + i + '@podomashnemu');
+      lines.push('UID:pd-' + encodeURIComponent(camp.id) + '-' + (ev.taskId ? encodeURIComponent(ev.taskId) : i) + '@podomashnemu');
       lines.push('DTSTART;VALUE=DATE:' + d);
-      lines.push('DTEND;VALUE=DATE:' + d);
-      lines.push('SUMMARY:' + ev.title);
-      lines.push('DESCRIPTION:' + ev.desc.replace(/\n/g, ' '));
+      var nextDay = new Date(ev.date + 'T00:00:00Z');
+      nextDay.setUTCDate(nextDay.getUTCDate() + 1);
+      lines.push('DTEND;VALUE=DATE:' + (isNaN(nextDay.getTime()) ? d : nextDay.toISOString().slice(0,10).replace(/-/g,'')));
+      lines.push('SUMMARY:' + icsText(ev.title));
+      lines.push('DESCRIPTION:' + icsText(ev.desc + (ev.taskId && ev.done ? ' (выполнено)' : '')));
       lines.push('END:VEVENT');
     });
     lines.push('END:VCALENDAR');
@@ -6703,6 +6786,15 @@
     else if (action === 'download-order-pdf') downloadCurrentOrderPdf();
     else if (action === 'copy-order-text') copyCurrentOrderText();
     else if (action === 'gcal-order') openGoogleCalOrder(btn.getAttribute('data-id'));
+    else if (action === 'add-check-stage') openChecklistTask('');
+    else if (action === 'edit-check-stage') openChecklistTask(btn.getAttribute('data-id'));
+    else if (action === 'delete-check-stage') {
+      if (!camp) return;
+      var stage = camp.checklist.find(function(x) { return x.id === btn.getAttribute('data-id'); });
+      if (!stage || !window.confirm('Удалить задачу «' + stage.text + '» из чек-листа и календаря?')) return;
+      camp.checklist = camp.checklist.filter(function(x) { return x.id !== stage.id; });
+      persistState(); renderAll(); showToast('Задача удалена');
+    }
     else if (action === 'calendar-today') jumpToCalendarDay();
     else if (action === 'gcal-day') openGoogleCalDay(btn.getAttribute('data-date'));
     else if (action === 'download-ics') downloadCampaignICS();
@@ -6732,6 +6824,7 @@
       var file = el.files && el.files[0];
       handleFileInputChange(file);
     } else if (el.getAttribute('data-role') === 'check-stage') {
+      if (!camp) return;
       var cid = el.getAttribute('data-id');
       var item = camp.checklist.find(function(x) { return x.id === cid; });
       if (item) item.done = el.checked;
@@ -11493,6 +11586,5 @@
   });
 })();
 </script>
-<div id="lbl-print-area" class="hidden"></div>
 </body>
 </html>
