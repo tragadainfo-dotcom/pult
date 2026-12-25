@@ -4,8 +4,6 @@ on:
     branches: [main]
     paths:
       - .github/workflows/pult-push-test.yml
-  schedule:
-    - cron: '2-59/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +14,7 @@ jobs:
   tick:
     if: github.repository == 'tragadainfo-dotcom/pult' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 5
     steps:
       - name: One-time test of notification scheduler
         env:
@@ -24,6 +22,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$(date -u +%Y%m%d%H%M)" > "202612250800" ]]; then echo 'Test window closed'; exit 0; fi
+          target=1798175400
+          now=$(date -u +%s)
+          if (( now > target + 60 )); then echo 'Test window closed: runner started late'; exit 0; fi
+          if (( now < target )); then sleep "$(( target - now ))"; fi
+          echo "Scheduled 2026-12-25 08:10:00 MSK; actual $(date -u +%FT%TZ)"
           test -n "$PULT_RELEASE_TOKEN"
           printf 'Authorization: Bearer %s\n' "$PULT_RELEASE_TOKEN" | curl --silent --show-error --fail-with-body --max-time 30 --request POST --header @- 'https://pult-aleksey-private.youngswordfish.chatgpt.site/api/push-test/tick'
